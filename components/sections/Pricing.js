@@ -2,6 +2,9 @@ import { useState } from 'react';
 import { useLang } from '../../context/LangContext';
 import styles from '../../styles/Pricing.module.css';
 
+// Apparence de la section : 'dark' (fond bleu nuit, cartes) ou 'light' (fond clair, cartes)
+const LOOK = 'dark';
+
 export default function Pricing() {
   const { t } = useLang();
   const categories = t('pricing.categories');
@@ -10,7 +13,7 @@ export default function Pricing() {
   if (!Array.isArray(categories)) return null;
 
   return (
-    <section className={styles.section} id="tarifs">
+    <section className={styles.section} id="tarifs" data-look={LOOK}>
       <div className={styles.container}>
         <p className={styles.eyebrow}>{t('pricing.eyebrow')}</p>
         <h2 className={styles.title}>{t('pricing.title')}</h2>
@@ -29,21 +32,27 @@ export default function Pricing() {
           ))}
         </div>
 
-        {/* Table active */}
-        <div className={styles.tableWrap}>
-          <table className={styles.table}>
-            <tbody>
-              {categories[activeTab].rows.map((row, j) => (
-                <tr key={j} className={styles.row}>
-                  <td className={styles.rowLabel}>{row.label}</td>
-                  <td className={styles.rowPrice}>{row.price}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        {/* Formules de l'onglet actif : nom en gros, détails en pastilles, prix bien visible */}
+        <div className={styles.list}>
+          {categories[activeTab].rows.map((row, j) => {
+            const [name, ...details] = String(row.label).split('·').map((x) => x.trim()).filter(Boolean);
+            return (
+              <div key={j} className={styles.item}>
+                <div className={styles.itemText}>
+                  <p className={styles.itemName}>{name}</p>
+                  {details.length > 0 && (
+                    <ul className={styles.itemDetails}>
+                      {details.map((d, k) => <li key={k}>{d}</li>)}
+                    </ul>
+                  )}
+                </div>
+                <p className={styles.itemPrice}>{row.price}</p>
+              </div>
+            );
+          })}
         </div>
         <p className={styles.note2}>{t('pricing.note1')}</p>
-        <p className={styles.note1}>ℹ️ {t('pricing.note2')}</p>
+        <p className={styles.note1}>{t('pricing.note2')}</p>
 
         {/* CTA */}
         <div className={styles.cta}>

@@ -60,7 +60,7 @@ export default function Contact() {
         <div className={styles.mapCol}>
           <iframe
             title="Whale Diving — Saint-Gilles-les-Bains"
-            src="https://www.google.com/maps/embed?pb=!1m10!1m8!1m3!1d930.8578059941437!2d55.22309!3d-21.0554324!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sfr!2sfr!4v1787497277180!5m2!1sfr!2sfr" 
+            src="https://maps.google.com/maps?q=Port%20de%20plaisance%2C%20Saint-Gilles-les-Bains%2C%20La%20R%C3%A9union&z=15&hl=fr&output=embed"
             width="100%"
             height="100%"
             style={{ border: 0 }}

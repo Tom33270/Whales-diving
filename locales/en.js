@@ -53,7 +53,7 @@ const en = {
         emoji: '📋',
         title: 'Courses',
         description: `From Level 1 to Level 3, build your skills with internationally recognised ANMP courses. Nitrox and further courses on request.`,
-        price: 'From €270',
+        price: 'From €180',
       },
       {
         slug: 'cetaces',
@@ -75,15 +75,15 @@ const en = {
       {
         title: 'Whale & Dolphin Trips',
         rows: [
-          { label: '1 person · 3h · low whale season (max. 6 people)', price: '€90' },
-          { label: '1 person · 3h · high whale season (Jul–Sep) · private trip possible', price: '€120' },
+          { label: 'Low season · dolphins · 2h30 · 6 people max · per person', price: '€90' },
+          { label: 'Whale season · Jul–Sep · 3h · 6 people max · private trip possible', price: '€120' },
         ],
       },
       {
         title: 'Discovery & First Dive',
         rows: [
-          { label: 'Discovery dive · 30 min · 6m max · Try scuba diving', price: '€90' },
-          { label: 'First dive (initiation) · 60 min · 6m max · alternative to the discovery dive · counts as the first dive of your PE12 or Level 1', price: '€120' },
+          { label: 'Discovery dive · 20-30 min · 6m max · Try scuba diving', price: '€90' },
+          { label: 'First dive (initiation) · 40-50 min · 6m max · alternative to the discovery dive · counts as the first dive of your PE12 or Level 1', price: '€120' },
         ],
       },
       {

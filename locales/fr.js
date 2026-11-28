@@ -53,7 +53,7 @@ const fr = {
         emoji: '📋',
         title: 'Formations',
         description: ` Du Niveau 1 au Niveau 3, développez vos compétences avec des formations ANMP reconnues à l'international. Nitrox et formations complémentaires sur demande.`,
-        price: 'À partir de 270€',
+        price: 'À partir de 180€',
       },
       {
         slug: 'cetaces',
@@ -75,15 +75,15 @@ const fr = {
       {
         title: 'Sortie Cétacés',
         rows: [
-          { label: '1 personne · 3h · basse saison baleine (6 pers. max)', price: '90€' },
-          { label: '1 personne · 3h · haute saison baleine (juil.–sept.) · sortie privée possible', price: '120€' },
+          { label: 'Basse saison · dauphins · 2h30 · 6 pers. max · par personne', price: '90€' },
+          { label: 'Haute saison baleines · juil.–sept. · 3h · 6 pers. max · sortie privée possible', price: '120€' },
         ],
       },
       {
         title: 'Baptême & Initiation',
         rows: [
-          { label: 'Baptême · 30 min · 6m max · Découverte de la plongée', price: '90€' },
-          { label: "Initiation · 60 min · 6m max · alternative au baptême · compte comme la 1re plongée de votre PE12 ou de votre Niveau 1", price: '120€' },
+          { label: 'Baptême · 20-30 min · 6m max · Découverte de la plongée', price: '90€' },
+          { label: "Initiation · 40-50 min · 6m max · alternative au baptême · compte comme la 1re plongée de votre PE12 ou de votre Niveau 1", price: '120€' },
         ],
       },
       {

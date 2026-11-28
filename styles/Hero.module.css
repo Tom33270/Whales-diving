@@ -183,8 +183,9 @@
     width: 260px;
   }
 
+  /* le texte commence sous le logo : plus de chevauchement avec le titre */
   .content {
-    padding-top: 12rem;
+    padding-top: calc(72px + 260px + 1rem);
   }
 }
 
@@ -193,7 +194,7 @@
   @media (max-width: 480px) {
   .content {
     margin-left: 0;
-    padding: 10rem 1rem 3rem;
+    padding: calc(64px + 200px + 0.5rem) 1rem 3rem;
     max-width: 100%;
     width: 100%;
   }

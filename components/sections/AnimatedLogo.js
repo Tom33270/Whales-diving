@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import Head from 'next/head';
 import styles from '../../styles/AnimatedLogo.module.css';
 
 /**
@@ -132,10 +131,11 @@ export default function AnimatedLogo({ className = '', showHud = true }) {
     // lignes fines entre les points, crochets, coordonnées GPS qui défilent et nom du lieu dessous
     function hud(t){
       lx.clearRect(0, 0, W, H);
-      if (!showHud || T.length < 2) return;   // version compacte (pied de page) : sans les points GPS
+      // version compacte (pied de page) et téléphone/tablette : sans les points GPS, pour ne jamais gêner le titre
+      if (!showHud || W < 380 || T.length < 2) return;
       const fs = W < 700 ? 9 : 11, pts = T.map(p => pos(p, t));
       lx.textBaseline = "middle"; lx.lineWidth = 1;
-      const ink = a => `rgba(13,33,55,${a})`;   // texte et lignes en bleu nuit
+      const ink = a => `rgba(255,255,255,${a})`;   // texte et lignes en blanc, sans cadre
       for (let m = 0; m < pts.length; m++) { const A = pts[m], B = pts[(m + 1) % pts.length];
         lx.strokeStyle = `rgba(255,255,255,${0.4*Math.min(A.a + 0.3, B.a + 0.3, 1)})`; lx.beginPath(); lx.moveTo(A.x, A.y); lx.lineTo(B.x, B.y); lx.stroke(); }
       pts.forEach((q, n) => {
@@ -149,11 +149,11 @@ export default function AnimatedLogo({ className = '', showHud = true }) {
         const coords = `${Math.abs(lat).toFixed(4)}°S  ${lon.toFixed(4)}°E`;
         lx.font = `${fs}px "IBM Plex Mono", ui-monospace, Menlo, monospace`;
         const w1 = lx.measureText(coords).width, tx = Math.max(12, Math.min(q.x + 14, W - w1 - 12));
-        lx.fillStyle = `rgba(190,205,219,${0.6*al})`;   // petit fond clair pour lire le texte sur le logo
-        lx.fillRect(tx - 4, q.y - fs*1.4, w1 + 8, fs*2.85);
+        lx.shadowColor = 'rgba(13,33,55,0.9)'; lx.shadowBlur = 4;   // ombre douce à la place du cadre gris
         lx.fillStyle = ink(0.62*al); lx.fillText(coords, tx, q.y - fs*0.65);
         lx.font = `500 ${fs}px "IBM Plex Mono", ui-monospace, Menlo, monospace`;
         lx.fillStyle = ink(0.92*al); lx.fillText(pl.name.toUpperCase(), tx, q.y + fs*0.75);
+        lx.shadowBlur = 0;
       });
     }
 
@@ -194,9 +194,6 @@ export default function AnimatedLogo({ className = '', showHud = true }) {
 
   return (
     <>
-      <Head>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" />
-      </Head>
       <div className={`${styles.wrap} ${className}`} ref={hostRef} role="img" aria-label="Whale Diving">
         <canvas ref={plogoRef} className={styles.canvas} aria-hidden="true" />
         <canvas ref={linesRef} className={styles.canvas} aria-hidden="true" />

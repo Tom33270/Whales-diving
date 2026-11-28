@@ -68,7 +68,7 @@ export default function Footer() {
           <button
             type="button"
             className={styles.legalLink}
-            style={{ background: 'none', border: 0, padding: 0, textAlign: 'left', cursor: 'pointer', font: 'inherit' }}
+            style={{ background: 'none', border: 0, padding: 0, textAlign: 'left', cursor: 'pointer', fontFamily: 'inherit' }}
             onClick={() => window.dispatchEvent(new Event('wd-cookies-open'))}
           >
             Cookies

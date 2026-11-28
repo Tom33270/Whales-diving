@@ -53,7 +53,7 @@ const es = {
         emoji: '📋',
         title: 'Formaciones',
         description: `Del Nivel 1 al Nivel 3, desarrolla tus competencias con formaciones ANMP reconocidas internacionalmente. Nitrox y otras formaciones bajo petición.`,
-        price: 'Desde 270€',
+        price: 'Desde 180€',
       },
       {
         slug: 'cetaces',
@@ -75,15 +75,15 @@ const es = {
       {
         title: 'Salidas con cetáceos',
         rows: [
-          { label: '1 persona · 3h · temporada baja de ballenas (máx. 6 personas)', price: '90€' },
-          { label: '1 persona · 3h · temporada alta de ballenas (jul.–sept.) · salida privada posible', price: '120€' },
+          { label: 'Temporada baja · delfines · 2h30 · 6 personas máx. · por persona', price: '90€' },
+          { label: 'Temporada de ballenas · jul.–sept. · 3h · 6 personas máx. · salida privada posible', price: '120€' },
         ],
       },
       {
         title: 'Bautismo e Iniciación',
         rows: [
-          { label: 'Bautismo · 30 min · 6m máx. · Descubrimiento del buceo', price: '90€' },
-          { label: 'Iniciación · 60 min · 6m máx. · alternativa al bautismo · cuenta como la 1.ª inmersión de tu PE12 o de tu Nivel 1', price: '120€' },
+          { label: 'Bautismo · 20-30 min · 6m máx. · Descubrimiento del buceo', price: '90€' },
+          { label: 'Iniciación · 40-50 min · 6m máx. · alternativa al bautismo · cuenta como la 1.ª inmersión de tu PE12 o de tu Nivel 1', price: '120€' },
         ],
       },
       {
