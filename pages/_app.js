@@ -46,12 +46,12 @@ export default function App({ Component, pageProps }) {
         return false;
       }
       // Appels : compte le clic sur un bouton « Appeler » (tel:) comme conversion Google Ads.
-      // Étiquette de la conversion « appel » à coller ici quand elle existe dans Google Ads ; vide = rien n'est envoyé.
-      var WD_CALL_LABEL = '';
+      // Conversion Google Ads « Appel depuis le site », séparée de la conversion WhatsApp.
+      var WD_CALL_LABEL = 'J_w3CNvt68EdEP-buq9E';
       document.addEventListener('click', function (e) {
         var a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
         if (!a || !window.wdAdsOn || !WD_CALL_LABEL) return;
-        gtag('event', 'conversion', { 'send_to': 'AW-18353131007/' + WD_CALL_LABEL });
+        gtag('event', 'conversion', { 'send_to': 'AW-18353131007/' + WD_CALL_LABEL, 'value': 1.0, 'currency': 'USD' });
       });
     `
           }}
