@@ -10,7 +10,7 @@ const es = {
 
   hero: {
     gift_label: 'BONO REGALO',
-    gift_noel: 'En Navidad, regala un encuentro con el océano.',
+    gift_noel: 'en Navidad',
     gift_title: 'Regala un encuentro con el océano.',
     gift_text: 'Listo en 24 h',
     title: 'Sumérgete en\nlo extraordinario',

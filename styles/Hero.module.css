@@ -256,11 +256,12 @@
   text-decoration: none;
   box-shadow: 0 6px 20px rgba(238, 46, 96, 0.35);
 }
-.noel__txt { display: flex; flex-direction: column; text-align: left; }
-.noel strong { font-weight: 800; font-size: 1.45rem; line-height: 1.1; letter-spacing: 0.04em; }
-.noel__txt > span { font-size: 0.95rem; margin-top: 0.15rem; }
-.noel small { font-size: 0.7rem; opacity: 0.9; margin-top: 0.2rem; }
-.noel svg { flex-shrink: 0; width: 46px; height: 46px; padding: 9px; border-radius: 50%; background: #fff; }
+.noel__txt { display: flex; flex-direction: column; text-align: left; min-width: 0; }
+.noel strong { font-weight: 800; font-size: 1.3rem; line-height: 1.15; letter-spacing: 0.03em; white-space: nowrap; }
+.noel strong em { font-style: normal; font-weight: 500; font-size: 0.85rem; letter-spacing: 0; }
+.noel__txt > span { font-size: clamp(0.8rem, 3.7vw, 0.95rem); margin-top: 0.1rem; white-space: nowrap; }
+.noel small { font-size: 0.7rem; opacity: 0.9; margin-top: 0.15rem; }
+.noel svg { flex-shrink: 0; width: 42px; height: 42px; padding: 8px; border-radius: 50%; background: #fff; }
 .noel__arrow { font-weight: 700; margin-left: 0.15rem; }
 @media (max-width: 480px) {
   .noel { display: flex; }
