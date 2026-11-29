@@ -116,7 +116,7 @@ export default function AnimatedLogo({ className = '', showHud = true }) {
       // Cap La Houssaye glisse du haut de la queue jusqu'au coin du E de WHALE ; La Réunion descend du haut du D au bas du g de Diving.
       const glide = (x0, y0, x1, y1, period, ph) => ({hx: box.x + box.w*x0, hy: box.y + box.h*y0, k: 0, l: 1, sp: 1,
         path: [box.x + box.w*x1, box.y + box.h*y1, period, ph]});
-      T = [glide(0.21, 0.57, 0.80, 0.96, 7, 0.1), glide(0.14, 0.47, 0.24, 0.07, 9.5, 0.6), glide(0.66, 0.03, 0.89, 0.45, 8, 0.25)];
+      T = [glide(0.21, 0.57, 0.80, 0.96, 9, 0.1), glide(0.14, 0.47, 0.24, 0.07, 12, 0.6), glide(0.66, 0.03, 0.89, 0.45, 10.5, 0.25)];
       if (T.some(p => !p)) T = T.filter(Boolean);
       T.forEach(p => { p.sp = Math.min(p.sp, 0.7); });
     }
