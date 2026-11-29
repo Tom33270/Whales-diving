@@ -113,10 +113,10 @@ export default function AnimatedLogo({ className = '', showHud = true }) {
           p.hy > box.y + box.h*y0 && p.hy < box.y + box.h*y1 && p.hx > box.x + box.w*x0 && p.hx < box.x + box.w*x1);
         return c.length ? c[(Math.random()*c.length)|0] : null; };
       // Saint-Gilles va du W de WHALE au haut de la queue, à gauche.
-      // Cap La Houssaye glisse du haut de la queue jusqu'au coin du E de WHALE ; La Réunion va du D au g de Diving.
+      // Cap La Houssaye glisse du haut de la queue jusqu'au coin du E de WHALE ; La Réunion descend du haut du D au bas du g de Diving.
       const glide = (x0, y0, x1, y1, period, ph) => ({hx: box.x + box.w*x0, hy: box.y + box.h*y0, k: 0, l: 1, sp: 1,
         path: [box.x + box.w*x1, box.y + box.h*y1, period, ph]});
-      T = [glide(0.20, 0.66, 0.82, 0.67, 11, 0), glide(0.14, 0.47, 0.24, 0.07, 9.5, 0.6), glide(0.66, 0.03, 0.89, 0.45, 8, 0.25)];
+      T = [glide(0.21, 0.57, 0.80, 0.96, 7, 0.1), glide(0.14, 0.47, 0.24, 0.07, 9.5, 0.6), glide(0.66, 0.03, 0.89, 0.45, 8, 0.25)];
       if (T.some(p => !p)) T = T.filter(Boolean);
       T.forEach(p => { p.sp = Math.min(p.sp, 0.7); });
     }
@@ -145,12 +145,11 @@ export default function AnimatedLogo({ className = '', showHud = true }) {
       lx.clearRect(-pad, 0, W + 2*pad, H);
       if (!showHud || T.length < 2) return;   // version compacte (pied de page) : sans les points GPS
       const fs = phone ? 7 : W < 700 ? 9 : 11, pts = T.map(p => pos(p, t));
-      lx.textBaseline = "middle"; lx.lineWidth = 1;
+      lx.textBaseline = "middle"; lx.lineWidth = 0.75;
       const ink = a => `rgba(255,255,255,${a})`;   // texte et lignes en blanc, sans cadre
-      lx.setLineDash([3, 4]);   // tracé discret en pointillés, comme une route sur une carte marine
+      // tracé fin et plein, comme une route tirée au crayon sur une carte marine
       for (let m = 0; m < pts.length; m++) { const A = pts[m], B = pts[(m + 1) % pts.length];
-        lx.strokeStyle = `rgba(255,255,255,${0.26*Math.min(A.a + 0.3, B.a + 0.3, 1)})`; lx.beginPath(); lx.moveTo(A.x, A.y); lx.lineTo(B.x, B.y); lx.stroke(); }
-      lx.setLineDash([]);
+        lx.strokeStyle = `rgba(255,255,255,${0.3*Math.min(A.a + 0.3, B.a + 0.3, 1)})`; lx.beginPath(); lx.moveTo(A.x, A.y); lx.lineTo(B.x, B.y); lx.stroke(); }
       pts.forEach((q, n) => {
         const pl = CFG.places[n], al = Math.min(1, q.a + 0.45); if (!pl || al < 0.1) return;
         lx.fillStyle = ink(0.9*al); lx.fillRect(q.x - 1.5, q.y - 1.5, 3, 3);
