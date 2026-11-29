@@ -10,7 +10,7 @@ import styles from '../styles/ActivityDetail.module.css';
 
 // Page bon cadeau (exemple du 29/11/2026, en français pour l'instant).
 // Règles de Paco : « offrir une rencontre avec l'océan », prêt en 24 h, valable 12 mois, report sans frais,
-// paiement par Wero ou lien Revolut envoyé par Paco, l'initiation en premier.
+// paiement par virement bancaire ou Wero, baptême puis initiation (Paco, 29/11).
 const c = {
   eyebrow: 'Bon cadeau',
   title: "Offrez une rencontre avec l'océan",
@@ -19,7 +19,7 @@ const c = {
   lead: 'Pour Noël, un anniversaire ou sans raison. Trois étapes, tout se fait sur WhatsApp.',
   points: [
     ['💬', '1. Vous écrivez à Paco', 'sur WhatsApp'],
-    ['🧭', '2. Paco vous conseille la bonne activité', 'et vous envoie le lien de paiement (Wero ou Revolut)'],
+    ['🧭', '2. Paco vous conseille la bonne activité', 'et vous dit comment payer (virement ou Wero)'],
     ['✉', '3. Vous recevez le bon en 24 h,', 'à imprimer ou à envoyer'],
   ],
   highlights: [
@@ -36,7 +36,7 @@ const c = {
   faqTitle: 'Vos questions',
   faq: [
     ['Je suis pressé, c\'est pour bientôt', 'Le bon est prêt en 24 h après le paiement. Vous le recevez sur WhatsApp, à imprimer ou à transférer.'],
-    ['Comment je paie ?', 'Par Wero ou par un lien de paiement Revolut que Paco vous envoie.'],
+    ['Comment je paie ?', 'Par virement bancaire ou par Wero.'],
     ['Combien de temps est-il valable ?', '12 mois. La personne choisit sa date avec Paco.'],
     ["Et s'il fait mauvais le jour prévu ?", 'On reporte, sans frais.'],
   ],
@@ -47,10 +47,10 @@ export default function BonCadeau() {
   const { lang } = useLang();
   const common = (activites[lang] || activites.fr).common;
   const cards = [
-    { name: 'Initiation', price: `${tarifs.initiation}€`, features: ['Pour plonger à 2 ou à plusieurs', '40 à 50 minutes, 6 m max', 'Sans aucune expérience'] },
     { name: 'Baptême', price: `${tarifs.bapteme}€`, features: ['Seul avec Paco', '20 à 30 minutes, 6 m max', 'Dès 8 ans'] },
-    { name: 'Sortie cétacés', price: `${tarifs.cetaces_hors_saison} à ${tarifs.cetaces_haute_saison}€`, features: ["Dauphins toute l'année", 'Baleines de juillet à septembre', "Avec mise à l'eau"] },
-    { name: 'Niveau 1', price: `${tarifs.niveau_1}€`, features: ['5 plongées, jusqu\'à 20 m', 'Carte internationale', 'Cours théorique et matériel inclus'] },
+    { name: 'Initiation', price: `${tarifs.initiation}€`, featured: true, features: ['Pour plonger à 2 ou à plusieurs', '40 à 50 minutes, 6 m max', 'Sans aucune expérience'] },
+    { name: 'Sortie cétacés', price: `${tarifs.cetaces_hors_saison}€`, note: `* ${tarifs.cetaces_haute_saison}€ en haute saison, de juillet à septembre`, features: ["Dauphins toute l'année", 'Baleines de juillet à septembre', "Avec mise à l'eau"] },
+    { name: 'Niveau 1', price: `${tarifs.niveau_1}€`, features: ["5 plongées, jusqu'à 20 m", 'Certification internationale', 'Cours théorique et matériel inclus'] },
   ];
 
   return (
@@ -78,12 +78,13 @@ export default function BonCadeau() {
             <h2 className={styles.section__title}>{c.cardsTitle}</h2>
             <div className={styles.pricing__grid}>
               {cards.map((card, i) => (
-                <div key={i} className={`${styles.pricing__card} ${i === 0 ? styles.pricing__card__featured : ''}`}>
-                  {i === 0 && <div className={styles.pricing__badge}>{c.badge}</div>}
+                <div key={i} className={`${styles.pricing__card} ${card.featured ? styles.pricing__card__featured : ''}`}>
+                  {card.featured && <div className={styles.pricing__badge}>{c.badge}</div>}
                   <div className={styles.pricing__header}>
                     <h3>{card.name}</h3>
-                    <span className={styles.pricing__price}>{card.price}</span>
+                    <span className={styles.pricing__price}>{card.price}{card.note ? '*' : ''}</span>
                   </div>
+                  {card.note && <p style={{ fontSize: '0.8rem', opacity: 0.75, margin: '-0.4rem 0 0.9rem' }}>{card.note}</p>}
                   <ul className={styles.pricing__features}>
                     {card.features.map((f, j) => <li key={j}><Icon name="check" /> {f}</li>)}
                   </ul>
