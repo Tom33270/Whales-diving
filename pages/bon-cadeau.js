@@ -31,6 +31,7 @@ const c = {
   cardsTitle: 'Ce que vous pouvez offrir',
   badge: 'Le conseil de Paco',
   cta: 'Offrir ce bon',
+  heroCta: 'Demander un bon cadeau',
   modelTitle: 'Le bon que vous recevez',
   modelText: 'Paco le remplit avec le prénom de la personne, le vôtre et l\'activité choisie.',
   faqTitle: 'Vos questions',
@@ -67,7 +68,7 @@ export default function BonCadeau() {
 
       <Navbar />
 
-      <ActivityHero image="/images/bon-cadeau-hero.jpg" c={c} common={common} />
+      <ActivityHero image="/images/bon-cadeau-hero.jpg" c={c} common={{ ...common, whatsapp: c.heroCta }} />
 
       <main>
         <ActivityIntro c={c} />
