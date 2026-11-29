@@ -19,7 +19,8 @@ const fr = {
     lead: "Votre première plongée, sans aucune expérience, avec Paco à vos côtés. Deux formules au choix : le baptême ou l'initiation.",
     points: [
       ['🤿', 'Baptême :', "seul avec Paco, 20 à 30 min sous l'eau, 6 m max"],
-      ['👥', 'Ou initiation :', 'pour plonger à plusieurs (2 ou plus), 40 à 50 min, 6 m max'],
+      ['ou', 'OU'],
+      ['👥', 'Initiation :', 'pour plonger à plusieurs (2 ou plus), 40 à 50 min, 6 m max'],
       ['🎓', "L'initiation compte", 'comme la 1re plongée de votre PE12 ou de votre Niveau 1'],
     ],
     highlights: [
@@ -176,7 +177,8 @@ const en = {
     lead: 'Your first dive, no experience needed, with Paco by your side. Two options: the discovery dive or the initiation.',
     points: [
       ['🤿', 'Discovery dive:', 'one-to-one with Paco, 20 to 30 min underwater, 6 m max'],
-      ['👥', 'Or initiation:', 'to dive together (2 or more), 40 to 50 min, 6 m max'],
+      ['ou', 'OR'],
+      ['👥', 'Initiation:', 'to dive together (2 or more), 40 to 50 min, 6 m max'],
       ['🎓', 'The initiation counts', 'as the first dive of your PE12 or Level 1'],
     ],
     highlights: [
@@ -333,7 +335,8 @@ const es = {
     lead: 'Tu primera inmersión, sin ninguna experiencia, con Paco a tu lado. Dos fórmulas a elegir: bautismo o iniciación.',
     points: [
       ['🤿', 'Bautismo:', 'a solas con Paco, 20 a 30 min bajo el agua, 6 m máx.'],
-      ['👥', 'O iniciación:', 'para bucear en grupo (2 o más), 40 a 50 min, 6 m máx.'],
+      ['ou', 'O'],
+      ['👥', 'Iniciación:', 'para bucear en grupo (2 o más), 40 a 50 min, 6 m máx.'],
       ['🎓', 'La iniciación cuenta', 'como la 1.ª inmersión de tu PE12 o de tu Nivel 1'],
     ],
     highlights: [

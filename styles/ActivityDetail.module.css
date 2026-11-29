@@ -659,3 +659,26 @@
 .faq__item summary::after { content: '+'; color: var(--color-teal); font-weight: 700; }
 .faq__item[open] summary::after { content: '–'; }
 .faq__item p { margin: 0.6rem 0 0; color: var(--color-grey); line-height: 1.55; font-size: 0.95rem; }
+
+/* « OU » entre le baptême et l'initiation : un choix, pas une suite */
+.points li.points__or {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font-family: var(--font-display, inherit);
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  color: var(--color-pink, #EE2E60);
+}
+.points li.points__or::before,
+.points li.points__or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(13, 33, 55, 0.15);
+}
