@@ -15,7 +15,7 @@ const fr = {
     gift_text: 'Prêt en 24 h',
     title: 'Plongez dans\nl\'extraordinaire',
     subtitle:
-      `Centre de plongée à Saint-Gilles-les-Bains : baptêmes, formations et sorties dauphins avec un moniteur diplômé d'État.`,
+      `Centre de plongée à Saint-Gilles-les-Bains : baptêmes, formations et sorties cétacés avec un moniteur diplômé d'État.`,
     cta_call: 'Appeler Paco',
     cta_instagram: 'Instagram',
     location: 'Saint-Gilles-les-Bains · La Réunion',
@@ -96,7 +96,7 @@ const fr = {
         ],
       },
       {
-        title: 'Sortie Cétacés',
+        title: 'Sorties cétacés',
         rows: [
           { label: 'Basse saison · dauphins · 2h30 · 6 pers. max · par personne', price: '90€' },
           { label: 'Haute saison baleines · juil.–sept. · 3h · 6 pers. max · sortie privée possible', price: '120€' },

@@ -15,7 +15,7 @@ const en = {
     gift_text: 'Ready within 24 hours',
     title: 'Dive into\nthe extraordinary',
     subtitle:
-      'Dive centre in Saint-Gilles-les-Bains: first dives, courses and dolphin trips with a state-certified instructor.',
+      'Dive centre in Saint-Gilles-les-Bains: first dives, courses and whale & dolphin trips with a state-certified instructor.',
     cta_call: 'Call Paco',
     cta_instagram: 'Instagram',
     location: 'Saint-Gilles-les-Bains · Réunion Island',

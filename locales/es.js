@@ -15,7 +15,7 @@ const es = {
     gift_text: 'Listo en 24 h',
     title: 'Sumérgete en\nlo extraordinario',
     subtitle:
-      'Centro de buceo en Saint-Gilles-les-Bains: bautismos, formaciones y salidas con delfines con un monitor titulado de Estado.',
+      'Centro de buceo en Saint-Gilles-les-Bains: bautismos, formaciones y salidas con cetáceos con un monitor titulado de Estado.',
     cta_call: 'Llamar a Paco',
     cta_instagram: 'Instagram',
     location: 'Saint-Gilles-les-Bains · Isla de la Reunión',
