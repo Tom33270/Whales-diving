@@ -102,7 +102,7 @@ const fr = {
     eyebrow: '📋 Formations',
     title: 'Obtenez votre certification à La Réunion',
     subtitle: 'Formations ANMP · Reconnaissance internationale · Moniteur DEJEPS E3',
-    introTitle: 'Des formations reconnues à l'international',
+    introTitle: "Des formations reconnues à l'international",
     lead: 'Des certifications ANMP reconnues dans le monde entier.',
     points: [
       ['🌍', 'Valable partout :', 'certification ANMP reconnue à l\'international'],
