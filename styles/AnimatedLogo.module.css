@@ -2,6 +2,11 @@
 .wrap {
   position: relative;
   width: 100%;
+  aspect-ratio: 1 / 1.12;   /* un peu plus haut que large : la place des bulles au-dessus du logo */
+}
+
+/* Pied de page : petit logo, sans les bateaux */
+.compact {
   aspect-ratio: 1 / 1;
 }
 

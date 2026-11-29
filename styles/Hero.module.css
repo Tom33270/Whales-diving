@@ -46,8 +46,8 @@
   position: absolute;
   right: clamp(1rem, 4vw, 5rem);
   top: 50%;
-  transform: translateY(-46%);
-  width: min(500px, 36vw);
+  transform: translateY(-48%);
+  width: min(620px, 42vw);   /* logo agrandi (29/11) */
   z-index: 2;
   pointer-events: none;
 }
@@ -180,12 +180,12 @@
     right: auto;
     left: 50%;
     transform: translateX(-50%);
-    width: 260px;
+    width: 400px;
   }
 
   /* le texte commence sous le logo : plus de chevauchement avec le titre */
   .content {
-    padding-top: calc(72px + 260px + 1rem);
+    padding-top: calc(72px + 448px + 1rem);
   }
 }
 
@@ -194,7 +194,7 @@
   @media (max-width: 480px) {
   .content {
     margin-left: 0;
-    padding: calc(64px + 200px + 0.5rem) 1rem 3rem;
+    padding: calc(48px + min(88vw, 340px) * 1.12 + 0.25rem) 1rem 3rem;
     max-width: 100%;
     width: 100%;
   }
@@ -202,11 +202,11 @@
 
   /* Téléphone : le logo animé passe au-dessus du titre, sans pousser les boutons */
   .logoAnime {
-    top: 64px;
+    top: 48px;   /* les bulles montent jusque sous la barre du haut */
     right: auto;
     left: 50%;
     transform: translateX(-50%);
-    width: 200px;
+    width: min(88vw, 340px);   /* logo presque en pleine largeur (29/11) */
   }
 
   .title {
