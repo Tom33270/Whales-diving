@@ -248,17 +248,16 @@
   margin: 0 0 1.25rem;
   padding: 0.65rem 1rem;
   border-radius: 12px;
-  background: linear-gradient(135deg, #452B67 0%, #6a3fa0 50%, #452B67 100%);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: #EE2E60;
   color: #fff;
   font-weight: 400;
   font-size: 0.95rem;
   line-height: 1.35;
   text-decoration: none;
-  box-shadow: 0 6px 20px rgba(69, 43, 103, 0.45);
+  box-shadow: 0 6px 20px rgba(238, 46, 96, 0.35);
 }
 .noel strong { font-weight: 700; }
-.noel svg { flex-shrink: 0; width: 22px; height: 22px; }
+.noel svg { flex-shrink: 0; width: 38px; height: 38px; padding: 7px; border-radius: 50%; background: #fff; }
 .noel__arrow { font-weight: 700; margin-left: 0.15rem; }
 @media (max-width: 480px) {
   .noel { display: flex; }

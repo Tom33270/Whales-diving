@@ -23,7 +23,7 @@ export default function Hero() {
         </h1>
         <p className={styles.subtitle}>{t('hero.subtitle')}</p>
         <a href={waUrl('cadeau', lang)} target="_blank" rel="noopener noreferrer" className={styles.noel}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4" rx="1" /><path d="M5 12v8.500h14V12M12 8v12.500M12 8c-1.500-3.500-5-4-5-1.800C7 7.500 9.500 8 12 8zM12 8c1.500-3.500 5-4 5-1.800C17 7.500 14.500 8 12 8z" /></svg>
+          <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><g stroke="#452B67"><rect x="3.5" y="8" width="17" height="4" rx="1" /><path d="M5 12v8.500h14V12" /></g><path stroke="#EE2E60" d="M12 8v12.500M12 8c-1.500-3.500-5-4-5-1.800C7 7.500 9.500 8 12 8zM12 8c1.500-3.500 5-4 5-1.800C17 7.500 14.500 8 12 8z" /></svg>
           <span><strong>{noel ? t('hero.gift_noel') : t('hero.gift_title')}</strong> {t('hero.gift_text')}</span>
         </a>
         <div className={styles.ctas}>

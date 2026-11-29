@@ -9,8 +9,8 @@ const en = {
   },
 
   hero: {
-    gift_noel: 'Give an ocean experience for Christmas.',
-    gift_title: 'Give an ocean experience.',
+    gift_noel: 'Give an unforgettable experience for Christmas.',
+    gift_title: 'Give an unforgettable experience.',
     gift_text: 'Gift voucher ready in 10 minutes',
     title: 'Dive into\nthe extraordinary',
     subtitle:
