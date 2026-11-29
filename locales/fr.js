@@ -142,7 +142,7 @@ Les baleineaux, eux, sont allaités par leur mère pendant leur séjour dans les
 
 
 Après leur séjour dans les eaux chaudes de l'océan Indien, les baleines repartent vers leurs zones d'alimentation australes.`,
-  text2: `PROTOCOLE DE MISE À L'EAU CAP :
+  text2: `PROTOCOLE DE MISE À L'EAU C.A.P. :
 
 
 
@@ -154,7 +154,7 @@ Chez Whale Diving, nous avons choisi de privilégier l'observation et le respect
 
 
 
-Avant chaque mise à l'eau, un briefing permet de comprendre le comportement des cétacés et les règles d'approche. Nous appliquons le protocole CAP — Comprendre, Approcher, Protéger afin de limiter au maximum le dérangement des animaux et de favoriser une observation respectueuse.
+Avant chaque mise à l'eau, un briefing permet de comprendre le comportement des cétacés et les règles d'approche. Nous appliquons le protocole C.A.P. — Comprendre, Approcher, Protéger afin de limiter au maximum le dérangement des animaux et de favoriser une observation respectueuse.
 
 
 

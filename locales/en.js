@@ -142,7 +142,7 @@ Calves are nursed by their mothers during their stay in the tropical waters.
 
 
 After their stay in the warm waters of the Indian Ocean, the whales head back to their southern feeding grounds.`,
-    text2: `CAP IN-WATER PROTOCOL:
+    text2: `C.A.P. IN-WATER PROTOCOL:
 
 
 
@@ -154,7 +154,7 @@ At Whale Diving, we chose to put observation and respect for the animals first.
 
 
 
-Before every in-water encounter, a briefing explains how cetaceans behave and the rules of approach. We follow the CAP protocol — Understand, Approach, Protect — to keep disturbance to a minimum and encourage respectful observation.
+Before every in-water encounter, a briefing explains how cetaceans behave and the rules of approach. We follow the C.A.P. protocol — Understand, Approach, Protect — to keep disturbance to a minimum and encourage respectful observation.
 
 
 

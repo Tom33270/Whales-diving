@@ -142,7 +142,7 @@ Los ballenatos son amamantados por su madre durante su estancia en las aguas tro
 
 
 Tras su estancia en las aguas cálidas del océano Índico, las ballenas regresan a sus zonas de alimentación australes.`,
-    text2: `PROTOCOLO DE INMERSIÓN CAP:
+    text2: `PROTOCOLO DE INMERSIÓN C.A.P.:
 
 
 
@@ -154,7 +154,7 @@ En Whale Diving hemos elegido dar prioridad a la observación y al respeto de lo
 
 
 
-Antes de cada inmersión, un briefing explica el comportamiento de los cetáceos y las reglas de aproximación. Aplicamos el protocolo CAP — Comprender, Acercarse, Proteger — para limitar al máximo la molestia a los animales y favorecer una observación respetuosa.
+Antes de cada inmersión, un briefing explica el comportamiento de los cetáceos y las reglas de aproximación. Aplicamos el protocolo C.A.P. — Comprender, Acercarse, Proteger — para limitar al máximo la molestia a los animales y favorecer una observación respetuosa.
 
 
 
