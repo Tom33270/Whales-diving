@@ -104,6 +104,7 @@ const en = {
           { label: 'Supervised Diver 40m (PE40) · 4 dives · certification + theory included', price: '€320' },
           { label: 'Autonomous Diver 20m (PA20) · 6 dives · certification + theory included', price: '€480' },
           { label: 'Nitrox · 2 dives · enriched air · certification + theory included', price: '€180' },
+          { label: 'Level 3 · autonomous diver 60m · contact us for more information', price: 'On request' },
         ],
       },
     ],

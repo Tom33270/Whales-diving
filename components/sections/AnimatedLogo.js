@@ -131,8 +131,7 @@ export default function AnimatedLogo({ className = '', showHud = true }) {
     // lignes fines entre les points, crochets, coordonnées GPS qui défilent et nom du lieu dessous
     function hud(t){
       lx.clearRect(0, 0, W, H);
-      // version compacte (pied de page) et téléphone/tablette : sans les points GPS, pour ne jamais gêner le titre
-      if (!showHud || W < 380 || T.length < 2) return;
+      if (!showHud || T.length < 2) return;   // version compacte (pied de page) : sans les points GPS
       const fs = W < 700 ? 9 : 11, pts = T.map(p => pos(p, t));
       lx.textBaseline = "middle"; lx.lineWidth = 1;
       const ink = a => `rgba(255,255,255,${a})`;   // texte et lignes en blanc, sans cadre

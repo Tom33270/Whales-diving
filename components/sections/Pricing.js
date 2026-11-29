@@ -46,7 +46,7 @@ export default function Pricing() {
                     </ul>
                   )}
                 </div>
-                <p className={styles.itemPrice}>{row.price}</p>
+                <p className={`${styles.itemPrice} ${/\d/.test(row.price) ? '' : styles.itemPriceText}`}>{row.price}</p>
               </div>
             );
           })}

@@ -104,6 +104,7 @@ const fr = {
           { label: 'Plongeur Encadré 40m (PE40) · 4 plongées  · certification + cours théoriques inclus', price: '320€' },
           { label: 'Plongeur Autonome 20m (PA20) · 6 plongées  · certification + cours théoriques inclus', price: '480€' }, 
           { label: 'Nitrox Simple · 2 plongées · air enrichi  · certification + cours théoriques inclus', price: '180€' },
+          { label: "Niveau 3 · plongeur autonome 60m · contactez-nous pour plus d'informations", price: 'Sur demande' },
         ],
       },
     ],
