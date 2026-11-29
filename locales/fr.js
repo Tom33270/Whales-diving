@@ -9,6 +9,8 @@ const fr = {
   },
 
   hero: {
+    noel_title: 'Offrez une plongée à Noël.',
+    noel_text: 'Bon cadeau prêt en 10 minutes',
     title: 'Plongez dans\nl\'extraordinaire',
     subtitle:
       `Centre de plongée à Saint-Gilles-les-Bains : baptêmes, formations et sorties dauphins avec un moniteur diplômé d'État.`,
@@ -70,7 +72,7 @@ const fr = {
     title: 'Des prix clairs, tout compris',
     subtitle: `Tous les tarifs sont indiqués TTC. Matériel fourni selon l'activité.`,
     note1:'* Pour toutes autres formations ou spécialité - sur demande',
-    note2: 'Tarifs valables en 2026 · Certification incluse dans les formations · Matériel fourni',
+    note2: 'Tarifs en vigueur · Certification incluse dans les formations · Matériel fourni',
     categories: [
       {
         title: 'Sortie Cétacés',

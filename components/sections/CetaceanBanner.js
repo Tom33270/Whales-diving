@@ -1,4 +1,5 @@
 import Icon, { ico } from '../Icon';
+import { waUrl, waTrack } from '../../lib/whatsapp';
 import { useLang } from '../../context/LangContext';
 import sections from '../../locales/sections';
 import styles from '../../styles/CetaceanBanner.module.css';
@@ -76,7 +77,7 @@ export default function CetaceanBanner() {
         </div>
 
         <a
-          href="https://wa.me/262693873336"
+          href={waUrl('cetaces', lang)}
           target="_blank"
           rel="noopener noreferrer"
           className={`${styles.btn} ${styles.cta}`}

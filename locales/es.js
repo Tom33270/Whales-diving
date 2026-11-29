@@ -9,6 +9,8 @@ const es = {
   },
 
   hero: {
+    noel_title: 'Regala una inmersión en Navidad.',
+    noel_text: 'Bono regalo listo en 10 minutos',
     title: 'Sumérgete en\nlo extraordinario',
     subtitle:
       'Centro de buceo en Saint-Gilles-les-Bains: bautismos, formaciones y salidas con delfines con un monitor titulado de Estado.',
@@ -70,7 +72,7 @@ const es = {
     title: 'Precios claros, todo incluido',
     subtitle: `Todos los precios incluyen impuestos. Material incluido según la actividad.`,
     note1: '* Para cualquier otra formación o especialidad - bajo petición',
-    note2: 'Precios válidos en 2026 · Certificación incluida en las formaciones · Material incluido',
+    note2: 'Precios vigentes · Certificación incluida en las formaciones · Material incluido',
     categories: [
       {
         title: 'Salidas con cetáceos',

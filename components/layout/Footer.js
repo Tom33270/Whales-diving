@@ -1,11 +1,12 @@
 import Icon, { ico } from '../Icon';
+import { waUrl, waTrack } from '../../lib/whatsapp';
 import Link from 'next/link';
 import { useLang } from '../../context/LangContext';
 import AnimatedLogo from '../sections/AnimatedLogo';
 import styles from '../../styles/Footer.module.css';
 
 export default function Footer() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const links = t('footer.links');
 
   return (
@@ -33,7 +34,7 @@ export default function Footer() {
               +262 6 93 87 33 36
             </a>
             <a
-              href="https://wa.me/262693873336"
+              href={waUrl('general', lang)}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.waChip}

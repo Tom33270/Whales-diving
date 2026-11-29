@@ -9,6 +9,8 @@ const en = {
   },
 
   hero: {
+    noel_title: 'Give a dive for Christmas.',
+    noel_text: 'Gift voucher ready in 10 minutes',
     title: 'Dive into\nthe extraordinary',
     subtitle:
       'Dive centre in Saint-Gilles-les-Bains: first dives, courses and dolphin trips with a state-certified instructor.',
@@ -70,7 +72,7 @@ const en = {
     title: 'Clear prices, all inclusive',
     subtitle: `All prices include VAT. Equipment provided depending on the activity.`,
     note1: '* For any other course or speciality - on request',
-    note2: 'Prices valid in 2026 · Certification included in courses · Equipment provided',
+    note2: 'Current prices · Certification included in courses · Equipment provided',
     categories: [
       {
         title: 'Whale & Dolphin Trips',
