@@ -9,9 +9,10 @@ const es = {
   },
 
   hero: {
+    gift_label: 'BONO REGALO',
     gift_noel: 'En Navidad, regala un encuentro con el océano.',
     gift_title: 'Regala un encuentro con el océano.',
-    gift_text: 'Bono regalo listo en 24 h',
+    gift_text: 'Listo en 24 h',
     title: 'Sumérgete en\nlo extraordinario',
     subtitle:
       'Centro de buceo en Saint-Gilles-les-Bains: bautismos, formaciones y salidas con delfines con un monitor titulado de Estado.',

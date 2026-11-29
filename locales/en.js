@@ -9,9 +9,10 @@ const en = {
   },
 
   hero: {
+    gift_label: 'GIFT VOUCHER',
     gift_noel: 'This Christmas, give an encounter with the ocean.',
     gift_title: 'Give an encounter with the ocean.',
-    gift_text: 'Gift voucher ready within 24 hours',
+    gift_text: 'Ready within 24 hours',
     title: 'Dive into\nthe extraordinary',
     subtitle:
       'Dive centre in Saint-Gilles-les-Bains: first dives, courses and dolphin trips with a state-certified instructor.',
