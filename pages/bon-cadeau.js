@@ -67,7 +67,7 @@ export default function BonCadeau() {
 
       <Navbar />
 
-      <ActivityHero image="/images/cetaces.jpg" c={c} common={common} />
+      <ActivityHero image="/images/bon-cadeau-hero.jpg" c={c} common={common} />
 
       <main>
         <ActivityIntro c={c} />
