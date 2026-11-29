@@ -126,10 +126,10 @@ const fr = {
         included: ['5 plongées en mer', "Certification ANMP reconnue à l'international", 'Cours théorique', 'Carnet de plongée', 'Matériel fourni'],
       },
       n2: {
-        title: 'Niveau 2 (PA20 + PE40) / Advanced Open Water', duration: '10 plongées',
+        title: 'Niveau 2 (PA20 + PE40)', duration: '10 plongées',
         pourQui: "Après le Niveau 1 : plus d'autonomie et plus de profondeur",
         apprendre: ["PA20 : autonome jusqu'à 20 m", "PE40 : encadré jusqu'à 40 m", 'Notions de décompression', "Sauvetage et remontées d'urgence"],
-        equivalent: 'Advanced Open Water',
+        equivalent: '',
         included: ['10 plongées en mer', "Certification ANMP reconnue à l'international", 'Cours théorique', 'Matériel fourni'],
       },
       pe40: {
@@ -289,10 +289,10 @@ const en = {
         included: ['5 sea dives', 'Internationally recognised ANMP certification', 'Theory lessons', 'Logbook', 'Equipment provided'],
       },
       n2: {
-        title: 'Level 2 (PA20 + PE40) / Advanced Open Water', duration: '10 dives',
+        title: 'Level 2 (PA20 + PE40)', duration: '10 dives',
         pourQui: 'After Level 1: more independence and more depth',
         apprendre: ['PA20: independent down to 20 m', 'PE40: guided down to 40 m', 'Decompression basics', 'Rescue and emergency ascents'],
-        equivalent: 'Advanced Open Water',
+        equivalent: '',
         included: ['10 sea dives', 'Internationally recognised ANMP certification', 'Theory lessons', 'Equipment provided'],
       },
       pe40: {
@@ -452,10 +452,10 @@ const es = {
         included: ['5 inmersiones en el mar', 'Certificación ANMP reconocida internacionalmente', 'Clases teóricas', 'Cuaderno de buceo', 'Material incluido'],
       },
       n2: {
-        title: 'Nivel 2 (PA20 + PE40) / Advanced Open Water', duration: '10 inmersiones',
+        title: 'Nivel 2 (PA20 + PE40)', duration: '10 inmersiones',
         pourQui: 'Después del Nivel 1: más autonomía y más profundidad',
         apprendre: ['PA20: autónomo hasta 20 m', 'PE40: guiado hasta 40 m', 'Nociones de descompresión', 'Rescate y ascensos de emergencia'],
-        equivalent: 'Advanced Open Water',
+        equivalent: '',
         included: ['10 inmersiones en el mar', 'Certificación ANMP reconocida internacionalmente', 'Clases teóricas', 'Material incluido'],
       },
       pe40: {

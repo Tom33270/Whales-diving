@@ -88,7 +88,7 @@ const es = {
         rows: [
           { label: 'Buceador Guiado 12m (PE12) · 3 inmersiones · certificación + clases teóricas incluidas', price: '270€' },
           { label: 'Nivel 1 (PE20) / Open Water 20m · 5 inmersiones · certificación + clases teóricas incluidas', price: '450€' },
-          { label: 'Nivel 2 (PA20 + PE40) / Advanced Open Water · 10 inmersiones · certificación + cuaderno de buceo incluidos', price: '800€' },
+          { label: 'Nivel 2 (PA20 + PE40) · 10 inmersiones · certificación + cuaderno de buceo incluidos', price: '800€' },
           { label: 'Buceador Autónomo 20m (PA20) · 6 inmersiones · certificación + clases teóricas incluidas', price: '480€' },
           { label: 'Buceador Guiado 40m (PE40) · 4 inmersiones · certificación + clases teóricas incluidas', price: '320€' },
           { label: 'Nitrox · 2 inmersiones · aire enriquecido · certificación + clases teóricas incluidas', price: '180€' },
