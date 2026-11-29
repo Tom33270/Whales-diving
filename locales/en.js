@@ -87,12 +87,12 @@ const en = {
         title: 'Courses',
         rows: [
           { label: 'Supervised Diver 12m (PE12) · 3 dives · certification + theory included', price: '€270' },
-          { label: 'Level 1 / Open Water 20m · 5 dives · certification + theory included', price: '€450' },
-          { label: 'Level 2 / Advanced Open Water · 10 dives · certification + logbook included', price: '€800' },
-          { label: 'Supervised Diver 40m (PE40) · 4 dives · certification + theory included', price: '€320' },
+          { label: 'Level 1 (PE20) / Open Water 20m · 5 dives · certification + theory included', price: '€450' },
+          { label: 'Level 2 (PA20 + PE40) / Advanced Open Water · 10 dives · certification + logbook included', price: '€800' },
           { label: 'Autonomous Diver 20m (PA20) · 6 dives · certification + theory included', price: '€480' },
+          { label: 'Supervised Diver 40m (PE40) · 4 dives · certification + theory included', price: '€320' },
           { label: 'Nitrox · 2 dives · enriched air · certification + theory included', price: '€180' },
-          { label: 'Level 3 · autonomous diver 60m · contact us for more information', price: 'On request' },
+          { label: 'Level 3 (PA60) · autonomous diver 60m · contact us for more information', price: 'On request' },
         ],
       },
       {

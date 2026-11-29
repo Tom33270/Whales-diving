@@ -113,15 +113,20 @@ const fr = {
     chooseTitle: 'Choisissez votre formation',
     labels: { pourQui: 'Pour qui', apprendre: 'Vous apprenez', inclus: 'Inclus', equivalent: 'Équivalent', reserve: 'Réserver cette formation' },
     items: {
+      n3: {
+        title: 'Niveau 3 (PA60)', duration: '', onDemand: 'Sur demande',
+        pourQui: "Plongeur autonome jusqu'à 60 m. Formation organisée sur demande : écrivez à Paco pour en parler.",
+        reserve: 'Demander des infos',
+      },
       n1: {
-        title: 'Niveau 1 / Open Water 20m', duration: '5 plongées',
+        title: 'Niveau 1 (PE20) / Open Water 20m', duration: '5 plongées',
         pourQui: "Débutants : vos premières vraies plongées, jusqu'à 20 m avec un moniteur (PE20)",
         apprendre: ['Utiliser votre matériel', 'Maîtriser votre flottabilité', "Communiquer sous l'eau", 'Les bons réflexes de sécurité'],
         equivalent: 'Open Water',
         included: ['5 plongées en mer', "Certification ANMP reconnue à l'international", 'Cours théorique', 'Carnet de plongée', 'Matériel fourni'],
       },
       n2: {
-        title: 'Niveau 2 / Advanced Open Water', duration: '10 plongées',
+        title: 'Niveau 2 (PA20 + PE40) / Advanced Open Water', duration: '10 plongées',
         pourQui: "Après le Niveau 1 : plus d'autonomie et plus de profondeur",
         apprendre: ["PA20 : autonome jusqu'à 20 m", "PE40 : encadré jusqu'à 40 m", 'Notions de décompression', "Sauvetage et remontées d'urgence"],
         equivalent: 'Advanced Open Water',
@@ -142,7 +147,7 @@ const fr = {
         included: ['6 plongées en mer', 'Orientation sous-marine', 'Organisation et préparation de la plongée', 'Gestion de la sécurité en autonomie', 'Certification ANMP internationale', 'Cours théorique', 'Matériel fourni'],
       },
       pe12: {
-        title: 'Plongeur Encadré 12m', duration: '3 plongées',
+        title: 'Plongeur Encadré 12m (PE12)', duration: '3 plongées',
         pourQui: "Peu de temps ? 3 plongées pour être certifié jusqu'à 12 m",
         apprendre: ['Les techniques de base', "Plonger encadré jusqu'à 12 m", 'Finir le Niveau 1 plus tard avec 2 plongées'],
         equivalent: 'plongeur débutant international',
@@ -271,15 +276,20 @@ const en = {
     chooseTitle: 'Choose your course',
     labels: { pourQui: 'For whom', apprendre: 'You learn', inclus: 'Included', equivalent: 'Equivalent', reserve: 'Book this course' },
     items: {
+      n3: {
+        title: 'Level 3 (PA60)', duration: '', onDemand: 'On request',
+        pourQui: 'Autonomous diver down to 60 m. Organised on request: message Paco to talk it through.',
+        reserve: 'Ask for details',
+      },
       n1: {
-        title: 'Level 1 / Open Water 20m', duration: '5 dives',
+        title: 'Level 1 (PE20) / Open Water 20m', duration: '5 dives',
         pourQui: 'Beginners: your first real dives, down to 20 m with an instructor (PE20)',
         apprendre: ['Using your equipment', 'Mastering your buoyancy', 'Communicating underwater', 'The right safety reflexes'],
         equivalent: 'Open Water',
         included: ['5 sea dives', 'Internationally recognised ANMP certification', 'Theory lessons', 'Logbook', 'Equipment provided'],
       },
       n2: {
-        title: 'Level 2 / Advanced Open Water', duration: '10 dives',
+        title: 'Level 2 (PA20 + PE40) / Advanced Open Water', duration: '10 dives',
         pourQui: 'After Level 1: more independence and more depth',
         apprendre: ['PA20: independent down to 20 m', 'PE40: guided down to 40 m', 'Decompression basics', 'Rescue and emergency ascents'],
         equivalent: 'Advanced Open Water',
@@ -300,7 +310,7 @@ const en = {
         included: ['6 sea dives', 'Underwater navigation', 'Dive planning and organisation', 'Independent safety management', 'International ANMP certification', 'Theory lessons', 'Equipment provided'],
       },
       pe12: {
-        title: 'Supervised Diver 12m', duration: '3 dives',
+        title: 'Supervised Diver 12m (PE12)', duration: '3 dives',
         pourQui: 'Short on time? 3 dives to get certified down to 12 m',
         apprendre: ['The basic techniques', 'Guided diving down to 12 m', 'Finish your Level 1 later with 2 more dives'],
         equivalent: 'international beginner diver',
@@ -429,15 +439,20 @@ const es = {
     chooseTitle: 'Elige tu formación',
     labels: { pourQui: 'Para quién', apprendre: 'Aprendes', inclus: 'Incluido', equivalent: 'Equivalente', reserve: 'Reservar esta formación' },
     items: {
+      n3: {
+        title: 'Nivel 3 (PA60)', duration: '', onDemand: 'Bajo petición',
+        pourQui: 'Buceador autónomo hasta 60 m. Formación organizada bajo petición: escribe a Paco para hablarlo.',
+        reserve: 'Pedir información',
+      },
       n1: {
-        title: 'Nivel 1 / Open Water 20m', duration: '5 inmersiones',
+        title: 'Nivel 1 (PE20) / Open Water 20m', duration: '5 inmersiones',
         pourQui: 'Principiantes: tus primeras inmersiones de verdad, hasta 20 m con un monitor (PE20)',
         apprendre: ['Usar tu equipo', 'Dominar tu flotabilidad', 'Comunicarte bajo el agua', 'Los buenos reflejos de seguridad'],
         equivalent: 'Open Water',
         included: ['5 inmersiones en el mar', 'Certificación ANMP reconocida internacionalmente', 'Clases teóricas', 'Cuaderno de buceo', 'Material incluido'],
       },
       n2: {
-        title: 'Nivel 2 / Advanced Open Water', duration: '10 inmersiones',
+        title: 'Nivel 2 (PA20 + PE40) / Advanced Open Water', duration: '10 inmersiones',
         pourQui: 'Después del Nivel 1: más autonomía y más profundidad',
         apprendre: ['PA20: autónomo hasta 20 m', 'PE40: guiado hasta 40 m', 'Nociones de descompresión', 'Rescate y ascensos de emergencia'],
         equivalent: 'Advanced Open Water',
@@ -458,7 +473,7 @@ const es = {
         included: ['6 inmersiones en el mar', 'Orientación submarina', 'Organización y preparación de la inmersión', 'Gestión autónoma de la seguridad', 'Certificación ANMP internacional', 'Clases teóricas', 'Material incluido'],
       },
       pe12: {
-        title: 'Buceador Guiado 12m', duration: '3 inmersiones',
+        title: 'Buceador Guiado 12m (PE12)', duration: '3 inmersiones',
         pourQui: '¿Poco tiempo? 3 inmersiones para certificarte hasta 12 m',
         apprendre: ['Las técnicas básicas', 'Bucear guiado hasta 12 m', 'Terminar el Nivel 1 más tarde con 2 inmersiones'],
         equivalent: 'buceador principiante internacional',

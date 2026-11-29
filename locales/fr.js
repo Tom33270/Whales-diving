@@ -86,13 +86,13 @@ const fr = {
       {
         title: 'Formations',
         rows: [
-          { label: 'Plongeur Encadré 12m · 3 plongées  · certification + cours théoriques inclus', price: '270€' },
-          { label: 'Niveau 1 / Open Water 20m · 5 plongées · certification + cours théoriques inclus', price: '450€' },
-          { label: 'Niveau 2 / Advanced Open Water · 10 plongées · certification + carnet de plongée inclus', price: '800€' },
-          { label: 'Plongeur Encadré 40m (PE40) · 4 plongées  · certification + cours théoriques inclus', price: '320€' },
+          { label: 'Plongeur Encadré 12m (PE12) · 3 plongées  · certification + cours théoriques inclus', price: '270€' },
+          { label: 'Niveau 1 (PE20) / Open Water 20m · 5 plongées · certification + cours théoriques inclus', price: '450€' },
+          { label: 'Niveau 2 (PA20 + PE40) / Advanced Open Water · 10 plongées · certification + carnet de plongée inclus', price: '800€' },
           { label: 'Plongeur Autonome 20m (PA20) · 6 plongées  · certification + cours théoriques inclus', price: '480€' }, 
+          { label: 'Plongeur Encadré 40m (PE40) · 4 plongées  · certification + cours théoriques inclus', price: '320€' },
           { label: 'Nitrox Simple · 2 plongées · air enrichi  · certification + cours théoriques inclus', price: '180€' },
-          { label: "Niveau 3 · plongeur autonome 60m · contactez-nous pour plus d'informations", price: 'Sur demande' },
+          { label: "Niveau 3 (PA60) · plongeur autonome 60m · contactez-nous pour plus d'informations", price: 'Sur demande' },
         ],
       },
       {
