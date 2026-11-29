@@ -14,21 +14,20 @@ const fr = {
   bapteme: {
     eyebrow: '🤿 Baptême & Initiation',
     title: "Votre première respiration sous l'eau",
-    subtitle: 'Dès 8 ans · 6m de profondeur max · Encadrement privé avec Paco',
+    subtitle: 'Dès 8 ans · 6m de profondeur max · Seul ou à plusieurs',
     introTitle: 'Une découverte en toute sécurité',
-    lead: 'Votre première plongée, sans aucune expérience, avec Paco à vos côtés.',
+    lead: "Votre première plongée, sans aucune expérience, avec Paco à vos côtés. Deux formules au choix : le baptême ou l'initiation.",
     points: [
-      ['🤿', 'Baptême :', "20 à 30 min sous l'eau, 6 m max"],
-      ['⏱️', 'Initiation :', '40 à 50 min, plus de temps pour profiter'],
+      ['🤿', 'Baptême :', "seul avec Paco, 20 à 30 min sous l'eau, 6 m max"],
+      ['ou', 'OU'],
+      ['👥', 'Initiation :', 'pour plonger à plusieurs (2 ou plus), 40 à 50 min, 6 m max'],
       ['🎓', "L'initiation compte", 'comme la 1re plongée de votre PE12 ou de votre Niveau 1'],
-      ['🐠', 'Les récifs coralliens', 'de Saint-Gilles-les-Bains'],
-      ['😊', 'À votre rythme :', "Paco s'adapte à votre confort"],
     ],
     highlights: [
       ['👶', 'Dès 8 ans', 'Accessible à toute la famille'],
-      ['👥', 'Seul avec Paco', 'Initiation possible à deux'],
+      ['👥', 'Seul ou à plusieurs', 'Baptême seul avec Paco, initiation à plusieurs'],
       ['🎓', 'Moniteur DEJEPS', "Diplôme d'État E3"],
-      ['🛡️', 'Matériel fourni', 'Combinaison, masque, bouteille'],
+      ['🛡️', 'Matériel fourni', 'Combinaison, masque, palmes'],
     ],
     faqTitle: 'Vos questions avant de vous lancer',
     faq: [
@@ -41,8 +40,8 @@ const fr = {
     pricingTitle: 'Formules baptême',
     badge: 'Recommandé',
     cards: [
-      { name: 'Baptême', features: ['20 à 30 minutes en immersion', 'Profondeur max 6m', 'Matériel complet fourni', 'Briefing sécurité inclus', 'Accompagnement Paco'] },
-      { name: 'Initiation', features: ['40 à 50 minutes en immersion', 'Profondeur max 6m', 'Matériel complet fourni', 'Briefing sécurité inclus', 'Compte comme la 1re plongée de votre PE12 ou de votre Niveau 1', 'Plonger à 2 possible'] },
+      { name: 'Baptême', features: ['20 à 30 minutes en immersion', 'Profondeur max 6m', 'Matériel complet fourni', 'Briefing sécurité inclus', 'Seul avec Paco'] },
+      { name: 'Initiation', features: ['40 à 50 minutes en immersion', 'Profondeur max 6m', 'Matériel complet fourni', 'Briefing sécurité inclus', 'Compte comme la 1re plongée de votre PE12 ou de votre Niveau 1', 'Pour plonger à 2 ou à plusieurs'] },
     ],
   },
   exploration: {
@@ -70,24 +69,24 @@ const fr = {
   cetaces: {
     eyebrow: '🐋 Sorties cétacés',
     title: 'Nager avec les baleines et les dauphins',
-    subtitle: "Dauphins toute l'année · Baleines juillet à septembre · Protocole CAP",
+    subtitle: "Dauphins toute l'année · Baleines juillet à septembre · Protocole C.A.P.",
     introTitle: 'Une rencontre unique, dans le respect',
     lead: "Les dauphins toute l'année, les baleines à bosse de juillet à septembre.",
     points: [
       ['🐋', 'Baleines à bosse :', "juillet à septembre, pendant l'hiver austral, pour mettre bas et se reproduire"],
       ['🐬', 'Dauphins :', "présents toute l'année, curieux, ils suivent souvent le bateau"],
       ['🚤', 'Sortie en mer de 2h30 à 3 h,', '6 personnes max'],
-      ['🛡️', 'Protocole CAP', "et attestation d'observation CEDTM"],
+      ['🛡️', 'Protocole C.A.P.', "et attestation d'observation CEDTM"],
       ['🤝', 'Les animaux décident :', 'jamais de poursuite'],
     ],
     highlights: [
       ['🐋', 'Baleines à bosse', 'Juillet à septembre — haute saison'],
       ['🐬', 'Dauphins spinners', "Présents toute l'année"],
-      ['🛡️', 'Protocole CAP', 'Attestation CEDTM officielle'],
+      ['🛡️', 'Protocole C.A.P.', 'Attestation CEDTM officielle'],
       ['⏱️', '2h30 à 3 h', 'Sortie en mer · 6 pers. max'],
     ],
     capEyebrow: 'Éthique & respect',
-    capTitle: 'Le protocole CAP',
+    capTitle: 'Le protocole C.A.P.',
     cap: [
       ['C', 'Comprendre', "Briefing avant la sortie : comportement des cétacés et règles d'approche."],
       ['A', 'Approcher', 'En douceur, moteur coupé, à distance réglementaire. Jamais de poursuite : les animaux choisissent le contact.'],
@@ -103,7 +102,7 @@ const fr = {
     eyebrow: '📋 Formations',
     title: 'Obtenez votre certification à La Réunion',
     subtitle: 'Formations ANMP · Reconnaissance internationale · Moniteur DEJEPS E3',
-    introTitle: 'Des formations reconnues internationalement',
+    introTitle: "Des formations reconnues à l'international",
     lead: 'Des certifications ANMP reconnues dans le monde entier.',
     points: [
       ['🌍', 'Valable partout :', 'certification ANMP reconnue à l\'international'],
@@ -114,18 +113,23 @@ const fr = {
     chooseTitle: 'Choisissez votre formation',
     labels: { pourQui: 'Pour qui', apprendre: 'Vous apprenez', inclus: 'Inclus', equivalent: 'Équivalent', reserve: 'Réserver cette formation' },
     items: {
+      n3: {
+        title: 'Niveau 3 (PA60)', duration: '', onDemand: 'Sur demande',
+        pourQui: "Plongeur autonome jusqu'à 60 m. Formation organisée sur demande : écrivez à Paco pour en parler.",
+        reserve: 'Demander des infos',
+      },
       n1: {
-        title: 'Niveau 1 / Open Water 20m', duration: '5 plongées',
+        title: 'Niveau 1 (PE20) / Open Water 20m', duration: '5 plongées',
         pourQui: "Débutants : vos premières vraies plongées, jusqu'à 20 m avec un moniteur (PE20)",
-        apprendre: ['Utiliser votre matériel', 'Respiration et flottabilité', "Communiquer sous l'eau", 'Les bons réflexes de sécurité'],
+        apprendre: ['Utiliser votre matériel', 'Maîtriser votre flottabilité', "Communiquer sous l'eau", 'Les bons réflexes de sécurité'],
         equivalent: 'Open Water',
         included: ['5 plongées en mer', "Certification ANMP reconnue à l'international", 'Cours théorique', 'Carnet de plongée', 'Matériel fourni'],
       },
       n2: {
-        title: 'Niveau 2 / Advanced Open Water', duration: '10 plongées',
+        title: 'Niveau 2 (PA20 + PE40)', duration: '10 plongées',
         pourQui: "Après le Niveau 1 : plus d'autonomie et plus de profondeur",
         apprendre: ["PA20 : autonome jusqu'à 20 m", "PE40 : encadré jusqu'à 40 m", 'Notions de décompression', "Sauvetage et remontées d'urgence"],
-        equivalent: 'Advanced Open Water',
+        equivalent: '',
         included: ['10 plongées en mer', "Certification ANMP reconnue à l'international", 'Cours théorique', 'Matériel fourni'],
       },
       pe40: {
@@ -143,7 +147,7 @@ const fr = {
         included: ['6 plongées en mer', 'Orientation sous-marine', 'Organisation et préparation de la plongée', 'Gestion de la sécurité en autonomie', 'Certification ANMP internationale', 'Cours théorique', 'Matériel fourni'],
       },
       pe12: {
-        title: 'Plongeur Encadré 12m', duration: '3 plongées',
+        title: 'Plongeur Encadré 12m (PE12)', duration: '3 plongées',
         pourQui: "Peu de temps ? 3 plongées pour être certifié jusqu'à 12 m",
         apprendre: ['Les techniques de base', "Plonger encadré jusqu'à 12 m", 'Finir le Niveau 1 plus tard avec 2 plongées'],
         equivalent: 'plongeur débutant international',
@@ -173,21 +177,20 @@ const en = {
   bapteme: {
     eyebrow: '🤿 Discovery & First Dive',
     title: 'Your first breath underwater',
-    subtitle: 'From age 8 · 6m max depth · Private guiding with Paco',
+    subtitle: 'From age 8 · 6m max depth · Alone or together',
     introTitle: 'A safe first experience',
-    lead: 'Your first dive, no experience needed, with Paco by your side.',
+    lead: 'Your first dive, no experience needed, with Paco by your side. Two options: the discovery dive or the initiation.',
     points: [
-      ['🤿', 'Discovery dive:', '20 to 30 min underwater, 6 m max'],
-      ['⏱️', 'First dive (initiation):', '40 to 50 min, more time to enjoy it'],
+      ['🤿', 'Discovery dive:', 'one-to-one with Paco, 20 to 30 min underwater, 6 m max'],
+      ['ou', 'OR'],
+      ['👥', 'Initiation:', 'to dive together (2 or more), 40 to 50 min, 6 m max'],
       ['🎓', 'The initiation counts', 'as the first dive of your PE12 or Level 1'],
-      ['🐠', 'The coral reefs', 'of Saint-Gilles-les-Bains'],
-      ['😊', 'At your own pace:', 'Paco adapts to your comfort'],
     ],
     highlights: [
       ['👶', 'From age 8', 'For the whole family'],
-      ['👥', 'Just you and Paco', 'Initiation possible for two'],
+      ['👥', 'Alone or together', 'Discovery dive one-to-one with Paco, initiation as a group'],
       ['🎓', 'DEJEPS instructor', 'French State Diploma E3'],
-      ['🛡️', 'Equipment provided', 'Wetsuit, mask, tank'],
+      ['🛡️', 'Equipment provided', 'Wetsuit, mask, fins'],
     ],
     faqTitle: 'Your questions before you start',
     faq: [
@@ -200,8 +203,8 @@ const en = {
     pricingTitle: 'Discovery dive options',
     badge: 'Recommended',
     cards: [
-      { name: 'Discovery dive', features: ['20 to 30 minutes underwater', 'Max depth 6m', 'Full equipment provided', 'Safety briefing included', 'Guided by Paco'] },
-      { name: 'Initiation', features: ['40 to 50 minutes underwater', 'Max depth 6m', 'Full equipment provided', 'Safety briefing included', 'Counts as the first dive of your PE12 or Level 1', 'Can be done as a pair'] },
+      { name: 'Discovery dive', features: ['20 to 30 minutes underwater', 'Max depth 6m', 'Full equipment provided', 'Safety briefing included', 'One-to-one with Paco'] },
+      { name: 'Initiation', features: ['40 to 50 minutes underwater', 'Max depth 6m', 'Full equipment provided', 'Safety briefing included', 'Counts as the first dive of your PE12 or Level 1', 'To dive as two or more'] },
     ],
   },
   exploration: {
@@ -229,24 +232,24 @@ const en = {
   cetaces: {
     eyebrow: '🐋 Whale & dolphin trips',
     title: 'Swim with whales and dolphins',
-    subtitle: 'Dolphins all year · Whales July to September · CAP protocol',
+    subtitle: 'Dolphins all year · Whales July to September · C.A.P. protocol',
     introTitle: 'A unique, respectful encounter',
     lead: 'Dolphins all year round, humpback whales from July to September.',
     points: [
       ['🐋', 'Humpback whales:', 'July to September, during the austral winter, to give birth and breed'],
       ['🐬', 'Dolphins:', 'here all year, curious, they often follow the boat'],
       ['🚤', '2.5 to 3-hour boat trip,', '6 people max'],
-      ['🛡️', 'CAP protocol', 'and CEDTM observation certificate'],
+      ['🛡️', 'C.A.P. protocol', 'and CEDTM observation certificate'],
       ['🤝', 'The animals decide:', 'we never chase them'],
     ],
     highlights: [
       ['🐋', 'Humpback whales', 'July to September — high season'],
       ['🐬', 'Spinner dolphins', 'Here all year round'],
-      ['🛡️', 'CAP protocol', 'Official CEDTM certificate'],
+      ['🛡️', 'C.A.P. protocol', 'Official CEDTM certificate'],
       ['⏱️', '2.5 to 3 hours', 'At sea · 6 people max'],
     ],
     capEyebrow: 'Ethics & respect',
-    capTitle: 'The CAP protocol',
+    capTitle: 'The C.A.P. protocol',
     cap: [
       ['U', 'Understand', 'Briefing before the trip: cetacean behaviour and approach rules.'],
       ['A', 'Approach', 'Gently, engine off, at the regulatory distance. No chasing: the animals choose the contact.'],
@@ -273,18 +276,23 @@ const en = {
     chooseTitle: 'Choose your course',
     labels: { pourQui: 'For whom', apprendre: 'You learn', inclus: 'Included', equivalent: 'Equivalent', reserve: 'Book this course' },
     items: {
+      n3: {
+        title: 'Level 3 (PA60)', duration: '', onDemand: 'On request',
+        pourQui: 'Autonomous diver down to 60 m. Organised on request: message Paco to talk it through.',
+        reserve: 'Ask for details',
+      },
       n1: {
-        title: 'Level 1 / Open Water 20m', duration: '5 dives',
+        title: 'Level 1 (PE20) / Open Water 20m', duration: '5 dives',
         pourQui: 'Beginners: your first real dives, down to 20 m with an instructor (PE20)',
-        apprendre: ['Using your equipment', 'Breathing and buoyancy', 'Communicating underwater', 'The right safety reflexes'],
+        apprendre: ['Using your equipment', 'Mastering your buoyancy', 'Communicating underwater', 'The right safety reflexes'],
         equivalent: 'Open Water',
         included: ['5 sea dives', 'Internationally recognised ANMP certification', 'Theory lessons', 'Logbook', 'Equipment provided'],
       },
       n2: {
-        title: 'Level 2 / Advanced Open Water', duration: '10 dives',
+        title: 'Level 2 (PA20 + PE40)', duration: '10 dives',
         pourQui: 'After Level 1: more independence and more depth',
         apprendre: ['PA20: independent down to 20 m', 'PE40: guided down to 40 m', 'Decompression basics', 'Rescue and emergency ascents'],
-        equivalent: 'Advanced Open Water',
+        equivalent: '',
         included: ['10 sea dives', 'Internationally recognised ANMP certification', 'Theory lessons', 'Equipment provided'],
       },
       pe40: {
@@ -302,7 +310,7 @@ const en = {
         included: ['6 sea dives', 'Underwater navigation', 'Dive planning and organisation', 'Independent safety management', 'International ANMP certification', 'Theory lessons', 'Equipment provided'],
       },
       pe12: {
-        title: 'Supervised Diver 12m', duration: '3 dives',
+        title: 'Supervised Diver 12m (PE12)', duration: '3 dives',
         pourQui: 'Short on time? 3 dives to get certified down to 12 m',
         apprendre: ['The basic techniques', 'Guided diving down to 12 m', 'Finish your Level 1 later with 2 more dives'],
         equivalent: 'international beginner diver',
@@ -332,21 +340,20 @@ const es = {
   bapteme: {
     eyebrow: '🤿 Bautismo e Iniciación',
     title: 'Tu primera respiración bajo el agua',
-    subtitle: 'Desde 8 años · 6m de profundidad máx. · Atención privada con Paco',
+    subtitle: 'Desde 8 años · 6m de profundidad máx. · Solo o en grupo',
     introTitle: 'Un descubrimiento con total seguridad',
-    lead: 'Tu primera inmersión, sin ninguna experiencia, con Paco a tu lado.',
+    lead: 'Tu primera inmersión, sin ninguna experiencia, con Paco a tu lado. Dos fórmulas a elegir: bautismo o iniciación.',
     points: [
-      ['🤿', 'Bautismo:', '20 a 30 min bajo el agua, 6 m máx.'],
-      ['⏱️', 'Iniciación:', '40 a 50 min, más tiempo para disfrutar'],
+      ['🤿', 'Bautismo:', 'a solas con Paco, 20 a 30 min bajo el agua, 6 m máx.'],
+      ['ou', 'O'],
+      ['👥', 'Iniciación:', 'para bucear en grupo (2 o más), 40 a 50 min, 6 m máx.'],
       ['🎓', 'La iniciación cuenta', 'como la 1.ª inmersión de tu PE12 o de tu Nivel 1'],
-      ['🐠', 'Los arrecifes de coral', 'de Saint-Gilles-les-Bains'],
-      ['😊', 'A tu ritmo:', 'Paco se adapta a tu comodidad'],
     ],
     highlights: [
       ['👶', 'Desde 8 años', 'Para toda la familia'],
-      ['👥', 'Solo con Paco', 'Iniciación posible en pareja'],
+      ['👥', 'Solo o en grupo', 'Bautismo a solas con Paco, iniciación en grupo'],
       ['🎓', 'Monitor DEJEPS', 'Diploma de Estado E3'],
-      ['🛡️', 'Material incluido', 'Traje, máscara, botella'],
+      ['🛡️', 'Material incluido', 'Traje, máscara, aletas'],
     ],
     faqTitle: 'Tus preguntas antes de empezar',
     faq: [
@@ -359,8 +366,8 @@ const es = {
     pricingTitle: 'Opciones de bautismo',
     badge: 'Recomendado',
     cards: [
-      { name: 'Bautismo', features: ['20 a 30 minutos bajo el agua', 'Profundidad máx. 6m', 'Material completo incluido', 'Briefing de seguridad incluido', 'Acompañamiento de Paco'] },
-      { name: 'Iniciación', features: ['40 a 50 minutos bajo el agua', 'Profundidad máx. 6m', 'Material completo incluido', 'Briefing de seguridad incluido', 'Cuenta como la 1.ª inmersión de tu PE12 o de tu Nivel 1', 'Posible bucear en pareja'] },
+      { name: 'Bautismo', features: ['20 a 30 minutos bajo el agua', 'Profundidad máx. 6m', 'Material completo incluido', 'Briefing de seguridad incluido', 'A solas con Paco'] },
+      { name: 'Iniciación', features: ['40 a 50 minutos bajo el agua', 'Profundidad máx. 6m', 'Material completo incluido', 'Briefing de seguridad incluido', 'Cuenta como la 1.ª inmersión de tu PE12 o de tu Nivel 1', 'Para bucear dos o más'] },
     ],
   },
   exploration: {
@@ -388,24 +395,24 @@ const es = {
   cetaces: {
     eyebrow: '🐋 Salidas con cetáceos',
     title: 'Nadar con ballenas y delfines',
-    subtitle: 'Delfines todo el año · Ballenas de julio a septiembre · Protocolo CAP',
+    subtitle: 'Delfines todo el año · Ballenas de julio a septiembre · Protocolo C.A.P.',
     introTitle: 'Un encuentro único y respetuoso',
     lead: 'Delfines todo el año, ballenas jorobadas de julio a septiembre.',
     points: [
       ['🐋', 'Ballenas jorobadas:', 'de julio a septiembre, durante el invierno austral, para dar a luz y reproducirse'],
       ['🐬', 'Delfines:', 'presentes todo el año, curiosos, a menudo siguen el barco'],
       ['🚤', 'Salida en barco de 2h30 a 3 h,', '6 personas máx.'],
-      ['🛡️', 'Protocolo CAP', 'y certificado de observación CEDTM'],
+      ['🛡️', 'Protocolo C.A.P.', 'y certificado de observación CEDTM'],
       ['🤝', 'Los animales deciden:', 'nunca los perseguimos'],
     ],
     highlights: [
       ['🐋', 'Ballenas jorobadas', 'Julio a septiembre — temporada alta'],
       ['🐬', 'Delfines spinner', 'Presentes todo el año'],
-      ['🛡️', 'Protocolo CAP', 'Certificado oficial CEDTM'],
+      ['🛡️', 'Protocolo C.A.P.', 'Certificado oficial CEDTM'],
       ['⏱️', '2h30 a 3 horas', 'En el mar · 6 personas máx.'],
     ],
     capEyebrow: 'Ética y respeto',
-    capTitle: 'El protocolo CAP',
+    capTitle: 'El protocolo C.A.P.',
     cap: [
       ['C', 'Comprender', 'Briefing antes de la salida: comportamiento de los cetáceos y reglas de aproximación.'],
       ['A', 'Acercarse', 'Con suavidad, motor apagado, a la distancia reglamentaria. Sin persecución: los animales eligen el contacto.'],
@@ -432,18 +439,23 @@ const es = {
     chooseTitle: 'Elige tu formación',
     labels: { pourQui: 'Para quién', apprendre: 'Aprendes', inclus: 'Incluido', equivalent: 'Equivalente', reserve: 'Reservar esta formación' },
     items: {
+      n3: {
+        title: 'Nivel 3 (PA60)', duration: '', onDemand: 'Bajo petición',
+        pourQui: 'Buceador autónomo hasta 60 m. Formación organizada bajo petición: escribe a Paco para hablarlo.',
+        reserve: 'Pedir información',
+      },
       n1: {
-        title: 'Nivel 1 / Open Water 20m', duration: '5 inmersiones',
+        title: 'Nivel 1 (PE20) / Open Water 20m', duration: '5 inmersiones',
         pourQui: 'Principiantes: tus primeras inmersiones de verdad, hasta 20 m con un monitor (PE20)',
-        apprendre: ['Usar tu equipo', 'Respiración y flotabilidad', 'Comunicarte bajo el agua', 'Los buenos reflejos de seguridad'],
+        apprendre: ['Usar tu equipo', 'Dominar tu flotabilidad', 'Comunicarte bajo el agua', 'Los buenos reflejos de seguridad'],
         equivalent: 'Open Water',
         included: ['5 inmersiones en el mar', 'Certificación ANMP reconocida internacionalmente', 'Clases teóricas', 'Cuaderno de buceo', 'Material incluido'],
       },
       n2: {
-        title: 'Nivel 2 / Advanced Open Water', duration: '10 inmersiones',
+        title: 'Nivel 2 (PA20 + PE40)', duration: '10 inmersiones',
         pourQui: 'Después del Nivel 1: más autonomía y más profundidad',
         apprendre: ['PA20: autónomo hasta 20 m', 'PE40: guiado hasta 40 m', 'Nociones de descompresión', 'Rescate y ascensos de emergencia'],
-        equivalent: 'Advanced Open Water',
+        equivalent: '',
         included: ['10 inmersiones en el mar', 'Certificación ANMP reconocida internacionalmente', 'Clases teóricas', 'Material incluido'],
       },
       pe40: {
@@ -461,7 +473,7 @@ const es = {
         included: ['6 inmersiones en el mar', 'Orientación submarina', 'Organización y preparación de la inmersión', 'Gestión autónoma de la seguridad', 'Certificación ANMP internacional', 'Clases teóricas', 'Material incluido'],
       },
       pe12: {
-        title: 'Buceador Guiado 12m', duration: '3 inmersiones',
+        title: 'Buceador Guiado 12m (PE12)', duration: '3 inmersiones',
         pourQui: '¿Poco tiempo? 3 inmersiones para certificarte hasta 12 m',
         apprendre: ['Las técnicas básicas', 'Bucear guiado hasta 12 m', 'Terminar el Nivel 1 más tarde con 2 inmersiones'],
         equivalent: 'buceador principiante internacional',

@@ -41,7 +41,9 @@ export function ActivityHero({ image, c, common }) {
 export function Points({ points }) {
   return (
     <ul className={styles.points}>
-      {points.map(([e, b, t], i) => (
+      {points.map(([e, b, t], i) => e === 'ou' ? (
+        <li key={i} className={styles.points__or} aria-label={b}><span>{b}</span></li>
+      ) : (
         <li key={i}><span className={styles.points__icon}><Icon e={e} /></span><span><strong>{b}</strong>{t ? ` ${t}` : ''}</span></li>
       ))}
     </ul>

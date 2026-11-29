@@ -55,8 +55,11 @@ export default function CetaceanBanner() {
             <div className={styles.cap}>
               <p className={styles.cap__title}>{w.capTitle}</p>
               <div className={styles.cap__row}>
-                {w.cap.map(([letter, word]) => (
-                  <span key={word} className={styles.cap__item}><b>{letter}</b>{word}</span>
+                {w.cap.map(([icon, word]) => (
+                  <span key={word} className={styles.cap__item}>
+                    <span className={styles.cap__icon}><Icon name={icon} /></span>
+                    <span className={styles.cap__word}><b>{word[0]}</b>{word.slice(1)}</span>
+                  </span>
                 ))}
               </div>
               <p className={styles.cap__note}>{w.capNote}</p>

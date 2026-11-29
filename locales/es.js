@@ -15,7 +15,7 @@ const es = {
     gift_text: 'Listo en 24 h',
     title: 'Sumérgete en\nlo extraordinario',
     subtitle:
-      'Centro de buceo en Saint-Gilles-les-Bains: bautismos, formaciones y salidas con delfines con un monitor titulado de Estado.',
+      'Centro de buceo en Saint-Gilles-les-Bains: bautismos, formaciones y salidas con cetáceos con un monitor titulado de Estado.',
     cta_call: 'Llamar a Paco',
     cta_instagram: 'Instagram',
     location: 'Saint-Gilles-les-Bains · Isla de la Reunión',
@@ -79,20 +79,20 @@ const es = {
       {
         title: 'Bautismo e Iniciación',
         rows: [
-          { label: 'Bautismo · 20-30 min · 6m máx. · Descubrimiento del buceo', price: '90€' },
-          { label: 'Iniciación · 40-50 min · 6m máx. · alternativa al bautismo · cuenta como la 1.ª inmersión de tu PE12 o de tu Nivel 1', price: '120€' },
+          { label: 'Bautismo · 20-30 min · 6m máx. · a solas con Paco', price: '90€' },
+          { label: 'Iniciación · 40-50 min · 6m máx. · dos o más · cuenta como la 1.ª inmersión de tu PE12 o de tu Nivel 1', price: '120€' },
         ],
       },
       {
         title: 'Formaciones',
         rows: [
           { label: 'Buceador Guiado 12m (PE12) · 3 inmersiones · certificación + clases teóricas incluidas', price: '270€' },
-          { label: 'Nivel 1 / Open Water 20m · 5 inmersiones · certificación + clases teóricas incluidas', price: '450€' },
-          { label: 'Nivel 2 / Advanced Open Water · 10 inmersiones · certificación + cuaderno de buceo incluidos', price: '800€' },
-          { label: 'Buceador Guiado 40m (PE40) · 4 inmersiones · certificación + clases teóricas incluidas', price: '320€' },
+          { label: 'Nivel 1 (PE20) / Open Water 20m · 5 inmersiones · certificación + clases teóricas incluidas', price: '450€' },
+          { label: 'Nivel 2 (PA20 + PE40) · 10 inmersiones · certificación + cuaderno de buceo incluidos', price: '800€' },
           { label: 'Buceador Autónomo 20m (PA20) · 6 inmersiones · certificación + clases teóricas incluidas', price: '480€' },
+          { label: 'Buceador Guiado 40m (PE40) · 4 inmersiones · certificación + clases teóricas incluidas', price: '320€' },
           { label: 'Nitrox · 2 inmersiones · aire enriquecido · certificación + clases teóricas incluidas', price: '180€' },
-          { label: 'Nivel 3 · buceador autónomo 60m · contáctanos para más información', price: 'Bajo petición' },
+          { label: 'Nivel 3 (PA60) · buceador autónomo 60m · contáctanos para más información', price: 'Bajo petición' },
         ],
       },
       {
@@ -142,7 +142,7 @@ Los ballenatos son amamantados por su madre durante su estancia en las aguas tro
 
 
 Tras su estancia en las aguas cálidas del océano Índico, las ballenas regresan a sus zonas de alimentación australes.`,
-    text2: `PROTOCOLO DE INMERSIÓN CAP:
+    text2: `PROTOCOLO DE INMERSIÓN C.A.P.:
 
 
 
@@ -154,7 +154,7 @@ En Whale Diving hemos elegido dar prioridad a la observación y al respeto de lo
 
 
 
-Antes de cada inmersión, un briefing explica el comportamiento de los cetáceos y las reglas de aproximación. Aplicamos el protocolo CAP — Comprender, Acercarse, Proteger — para limitar al máximo la molestia a los animales y favorecer una observación respetuosa.
+Antes de cada inmersión, un briefing explica el comportamiento de los cetáceos y las reglas de aproximación. Aplicamos el protocolo C.A.P. — Comprender, Acercarse, Proteger — para limitar al máximo la molestia a los animales y favorecer una observación respetuosa.
 
 
 

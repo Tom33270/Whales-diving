@@ -15,7 +15,7 @@ const en = {
     gift_text: 'Ready within 24 hours',
     title: 'Dive into\nthe extraordinary',
     subtitle:
-      'Dive centre in Saint-Gilles-les-Bains: first dives, courses and dolphin trips with a state-certified instructor.',
+      'Dive centre in Saint-Gilles-les-Bains: first dives, courses and whale & dolphin trips with a state-certified instructor.',
     cta_call: 'Call Paco',
     cta_instagram: 'Instagram',
     location: 'Saint-Gilles-les-Bains · Réunion Island',
@@ -79,20 +79,20 @@ const en = {
       {
         title: 'Discovery & First Dive',
         rows: [
-          { label: 'Discovery dive · 20-30 min · 6m max · Try scuba diving', price: '€90' },
-          { label: 'First dive (initiation) · 40-50 min · 6m max · alternative to the discovery dive · counts as the first dive of your PE12 or Level 1', price: '€120' },
+          { label: 'Discovery dive · 20-30 min · 6m max · one-to-one with Paco', price: '€90' },
+          { label: 'First dive (initiation) · 40-50 min · 6m max · for two or more · counts as the first dive of your PE12 or Level 1', price: '€120' },
         ],
       },
       {
         title: 'Courses',
         rows: [
           { label: 'Supervised Diver 12m (PE12) · 3 dives · certification + theory included', price: '€270' },
-          { label: 'Level 1 / Open Water 20m · 5 dives · certification + theory included', price: '€450' },
-          { label: 'Level 2 / Advanced Open Water · 10 dives · certification + logbook included', price: '€800' },
-          { label: 'Supervised Diver 40m (PE40) · 4 dives · certification + theory included', price: '€320' },
+          { label: 'Level 1 (PE20) / Open Water 20m · 5 dives · certification + theory included', price: '€450' },
+          { label: 'Level 2 (PA20 + PE40) · 10 dives · certification + logbook included', price: '€800' },
           { label: 'Autonomous Diver 20m (PA20) · 6 dives · certification + theory included', price: '€480' },
+          { label: 'Supervised Diver 40m (PE40) · 4 dives · certification + theory included', price: '€320' },
           { label: 'Nitrox · 2 dives · enriched air · certification + theory included', price: '€180' },
-          { label: 'Level 3 · autonomous diver 60m · contact us for more information', price: 'On request' },
+          { label: 'Level 3 (PA60) · autonomous diver 60m · contact us for more information', price: 'On request' },
         ],
       },
       {
@@ -142,7 +142,7 @@ Calves are nursed by their mothers during their stay in the tropical waters.
 
 
 After their stay in the warm waters of the Indian Ocean, the whales head back to their southern feeding grounds.`,
-    text2: `CAP IN-WATER PROTOCOL:
+    text2: `C.A.P. IN-WATER PROTOCOL:
 
 
 
@@ -154,7 +154,7 @@ At Whale Diving, we chose to put observation and respect for the animals first.
 
 
 
-Before every in-water encounter, a briefing explains how cetaceans behave and the rules of approach. We follow the CAP protocol — Understand, Approach, Protect — to keep disturbance to a minimum and encourage respectful observation.
+Before every in-water encounter, a briefing explains how cetaceans behave and the rules of approach. We follow the C.A.P. protocol — Understand, Approach, Protect — to keep disturbance to a minimum and encourage respectful observation.
 
 
 

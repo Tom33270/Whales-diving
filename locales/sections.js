@@ -16,7 +16,7 @@ const fr = {
     southSub: 'Été austral · elles se nourrissent de krill',
     arrow: 'Migration',
     months: ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'],
-    seasonLabel: 'Baleines à La Réunion',
+    seasonLabel: 'Migration des baleines à La Réunion',
     rulesTitle: 'Ce que dit la réglementation',
     rulesSub: 'Arrêté préfectoral de La Réunion · 2025',
     rules: [
@@ -27,8 +27,8 @@ const fr = {
       ['👥', "6 personnes max. à l'eau", '+ le moniteur · bouée de signalisation en surface · 30 min'],
       ['🚫', 'Réserve marine', "aucune mise à l'eau · pas d'approche à moins de 100 m"],
     ],
-    capTitle: 'Notre protocole CAP',
-    cap: [['C', 'Comprendre'], ['A', 'Approcher'], ['P', 'Protéger']],
+    capTitle: 'Notre protocole C.A.P.',
+    cap: [['bulb', 'Comprendre'], ['compass', 'Approcher'], ['shield', 'Protéger']],
     capNote: 'On propose une rencontre. Les animaux décident : jamais de poursuite.',
   },
   paco: {
@@ -71,7 +71,7 @@ const en = {
     southSub: 'Austral summer · they feed on krill',
     arrow: 'Migration',
     months: ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'],
-    seasonLabel: 'Whales in Réunion',
+    seasonLabel: 'Whale migration in Réunion',
     rulesTitle: 'What the rules say',
     rulesSub: 'Réunion prefectural order · 2025',
     rules: [
@@ -82,8 +82,8 @@ const en = {
       ['👥', '6 people max. in the water', '+ the instructor · surface marker buoy · 30 min'],
       ['🚫', 'Marine reserve', 'no swimming with whales · no approach closer than 100 m'],
     ],
-    capTitle: 'Our CAP protocol',
-    cap: [['U', 'Understand'], ['A', 'Approach'], ['P', 'Protect']],
+    capTitle: 'Our C.A.P. protocol',
+    cap: [['bulb', 'Understand'], ['compass', 'Approach'], ['shield', 'Protect']],
     capNote: 'We offer an encounter. The animals decide: we never chase them.',
   },
   paco: {
@@ -126,7 +126,7 @@ const es = {
     southSub: 'Verano austral · se alimentan de krill',
     arrow: 'Migración',
     months: ['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'],
-    seasonLabel: 'Ballenas en La Reunión',
+    seasonLabel: 'Migración de las ballenas en La Reunión',
     rulesTitle: 'Lo que dice la normativa',
     rulesSub: 'Orden prefectoral de La Reunión · 2025',
     rules: [
@@ -137,8 +137,8 @@ const es = {
       ['👥', '6 personas máx. en el agua', '+ el monitor · boya de señalización en superficie · 30 min'],
       ['🚫', 'Reserva marina', 'prohibido meterse al agua · prohibido acercarse a menos de 100 m'],
     ],
-    capTitle: 'Nuestro protocolo CAP',
-    cap: [['C', 'Comprender'], ['A', 'Acercarse'], ['P', 'Proteger']],
+    capTitle: 'Nuestro protocolo C.A.P.',
+    cap: [['bulb', 'Comprender'], ['compass', 'Acercarse'], ['shield', 'Proteger']],
     capNote: 'Proponemos un encuentro. Los animales deciden: nunca los perseguimos.',
   },
   paco: {

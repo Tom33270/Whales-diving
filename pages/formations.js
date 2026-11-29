@@ -9,7 +9,8 @@ import activites from '../locales/activites';
 import { ActivityHero, ActivityIntro, BackLink, WhatsappBtn } from '../components/activity/ActivityParts';
 import styles from '../styles/ActivityDetail.module.css';
 
-const ORDER = ['n1', 'n2', 'pe40', 'pa20', 'pe12', 'nitrox'];
+// Ordre des profondeurs : 12 m, 20 m, puis Niveau 2 et ses deux moitiés, Nitrox, et le Niveau 3 sur demande
+const ORDER = ['pe12', 'n1', 'n2', 'pa20', 'pe40', 'nitrox', 'n3'];
 const PRICE = { n1: 'niveau_1', n2: 'niveau_2', pe40: 'pe40', pa20: 'pa20', pe12: 'pe12', nitrox: 'nitrox' };
 
 export default function Formations() {
@@ -65,10 +66,10 @@ export default function Formations() {
                   </div>
                   <div className={styles.formationDetail__price}>
                     <span className={styles.formationDetail__duration}>{f.duration}</span>
-                    <strong>{tarifs[PRICE[active]]}€</strong>
+                    <strong>{f.onDemand || `${tarifs[PRICE[active]]}€`}</strong>
                   </div>
                 </div>
-                <div className={styles.formationDetail__cols}>
+                {!f.onDemand && <div className={styles.formationDetail__cols}>
                   <div>
                     <p className={styles.formationDetail__label}>{L.apprendre}</p>
                     <ul className={styles.formationDetail__list}>
@@ -81,9 +82,9 @@ export default function Formations() {
                       {f.included.map((item, i) => <li key={i}><Icon name="check" /> {item}</li>)}
                     </ul>
                   </div>
-                </div>
+                </div>}
                 {f.equivalent && <p className={styles.formationDetail__eq}><Icon name="globe" /> {L.equivalent} : {f.equivalent}</p>}
-                <WhatsappBtn>{L.reserve}</WhatsappBtn>
+                <WhatsappBtn>{f.reserve || L.reserve}</WhatsappBtn>
               </div>
             )}
           </div>

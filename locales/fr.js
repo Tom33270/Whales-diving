@@ -15,7 +15,7 @@ const fr = {
     gift_text: 'Prêt en 24 h',
     title: 'Plongez dans\nl\'extraordinaire',
     subtitle:
-      `Centre de plongée à Saint-Gilles-les-Bains : baptêmes, formations et sorties dauphins avec un moniteur diplômé d'État.`,
+      `Centre de plongée à Saint-Gilles-les-Bains : baptêmes, formations et sorties cétacés avec un moniteur diplômé d'État.`,
     cta_call: 'Appeler Paco',
     cta_instagram: 'Instagram',
     location: 'Saint-Gilles-les-Bains · La Réunion',
@@ -79,24 +79,24 @@ const fr = {
       {
         title: 'Baptême & Initiation',
         rows: [
-          { label: 'Baptême · 20-30 min · 6m max · Découverte de la plongée', price: '90€' },
-          { label: "Initiation · 40-50 min · 6m max · alternative au baptême · compte comme la 1re plongée de votre PE12 ou de votre Niveau 1", price: '120€' },
+          { label: 'Baptême · 20-30 min · 6m max · seul avec Paco', price: '90€' },
+          { label: "Initiation · 40-50 min · 6m max · à 2 ou à plusieurs · compte comme la 1re plongée de votre PE12 ou de votre Niveau 1", price: '120€' },
         ],
       },
       {
         title: 'Formations',
         rows: [
-          { label: 'Plongeur Encadré 12m · 3 plongées  · certification + cours théoriques inclus', price: '270€' },
-          { label: 'Niveau 1 / Open Water 20m · 5 plongées · certification + cours théoriques inclus', price: '450€' },
-          { label: 'Niveau 2 / Advanced Open Water · 10 plongées · certification + carnet de plongée inclus', price: '800€' },
-          { label: 'Plongeur Encadré 40m (PE40) · 4 plongées  · certification + cours théoriques inclus', price: '320€' },
+          { label: 'Plongeur Encadré 12m (PE12) · 3 plongées  · certification + cours théoriques inclus', price: '270€' },
+          { label: 'Niveau 1 (PE20) / Open Water 20m · 5 plongées · certification + cours théoriques inclus', price: '450€' },
+          { label: 'Niveau 2 (PA20 + PE40) · 10 plongées · certification + carnet de plongée inclus', price: '800€' },
           { label: 'Plongeur Autonome 20m (PA20) · 6 plongées  · certification + cours théoriques inclus', price: '480€' }, 
+          { label: 'Plongeur Encadré 40m (PE40) · 4 plongées  · certification + cours théoriques inclus', price: '320€' },
           { label: 'Nitrox Simple · 2 plongées · air enrichi  · certification + cours théoriques inclus', price: '180€' },
-          { label: "Niveau 3 · plongeur autonome 60m · contactez-nous pour plus d'informations", price: 'Sur demande' },
+          { label: "Niveau 3 (PA60) · plongeur autonome 60m · contactez-nous pour plus d'informations", price: 'Sur demande' },
         ],
       },
       {
-        title: 'Sortie Cétacés',
+        title: 'Sorties cétacés',
         rows: [
           { label: 'Basse saison · dauphins · 2h30 · 6 pers. max · par personne', price: '90€' },
           { label: 'Haute saison baleines · juil.–sept. · 3h · 6 pers. max · sortie privée possible', price: '120€' },
@@ -142,7 +142,7 @@ Les baleineaux, eux, sont allaités par leur mère pendant leur séjour dans les
 
 
 Après leur séjour dans les eaux chaudes de l'océan Indien, les baleines repartent vers leurs zones d'alimentation australes.`,
-  text2: `PROTOCOLE DE MISE À L'EAU CAP :
+  text2: `PROTOCOLE DE MISE À L'EAU C.A.P. :
 
 
 
@@ -154,7 +154,7 @@ Chez Whale Diving, nous avons choisi de privilégier l'observation et le respect
 
 
 
-Avant chaque mise à l'eau, un briefing permet de comprendre le comportement des cétacés et les règles d'approche. Nous appliquons le protocole CAP — Comprendre, Approcher, Protéger afin de limiter au maximum le dérangement des animaux et de favoriser une observation respectueuse.
+Avant chaque mise à l'eau, un briefing permet de comprendre le comportement des cétacés et les règles d'approche. Nous appliquons le protocole C.A.P. — Comprendre, Approcher, Protéger afin de limiter au maximum le dérangement des animaux et de favoriser une observation respectueuse.
 
 
 
