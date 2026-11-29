@@ -51,7 +51,7 @@ export default function Exploration() {
               })}
             </div>
             <div className={styles.pricing__cta}>
-              <WhatsappBtn>{ico(common.bookWhatsapp)}</WhatsappBtn>
+              <WhatsappBtn>{common.bookWhatsapp}</WhatsappBtn>
             </div>
           </div>
         </section>

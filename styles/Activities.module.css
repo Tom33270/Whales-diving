@@ -9,9 +9,8 @@
   position: absolute;
   inset: 0;
   background:
-    url('/images/logo-animation.png') 88% 7% / min(360px, 70vw) auto no-repeat,
-    radial-gradient(circle 280px at 82% 15%, rgba(205, 218, 230, 0.5), rgba(205, 218, 230, 0) 100%);
-  opacity: 0.7;
+    linear-gradient(180deg, rgba(13, 33, 55, 0.55) 0%, rgba(13, 33, 55, 0.25) 40%, rgba(13, 33, 55, 0.6) 100%);
+  opacity: 1;
   z-index: 0;
   pointer-events: none;
 }
@@ -189,9 +188,38 @@
     grid-template-columns: 1fr;
   }
 }
-/* Téléphone : le logo en fond se fait discret pour ne pas gêner la lecture */
+
+
+/* ── Téléphone : les 4 activités d'un coup d'œil (28/11) ─────────── */
 @media (max-width: 540px) {
-  .section::before {
-    opacity: 0.22;
+  .subtitle { margin-bottom: 1.75rem; }
+
+  /* Grille 2 × 2 : photo, nom, prix ; la description est sur la page de l'activité */
+  .section[data-look='grille'] .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .section[data-look='grille'] .card__img { height: 120px; }
+  .section[data-look='grille'] .card__body { padding: 0.75rem; }
+  .section[data-look='grille'] .card__title { font-size: 1.2rem; line-height: 1.1; margin-bottom: 0.25rem; }
+  .section[data-look='grille'] .card__desc { display: none; }
+  .section[data-look='grille'] .card__price { padding: 0.5rem 0.4rem; margin-top: auto; }
+  .section[data-look='grille'] .card__priceFrom { font-size: 0.62rem; }
+  .section[data-look='grille'] .card__priceValue { font-size: 1.6rem; }
+
+  /* Cartes à faire glisser : une carte et le bord de la suivante */
+  .section[data-look='glisser'] .grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 0.9rem;
+    margin: 0 -1.5rem;
+    padding: 0 1.5rem 0.75rem;
+    scrollbar-width: none;
+  }
+  .section[data-look='glisser'] .grid::-webkit-scrollbar { display: none; }
+  .section[data-look='glisser'] .grid > a {
+    flex: 0 0 80%;
+    scroll-snap-align: center;
   }
 }

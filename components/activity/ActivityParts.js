@@ -1,14 +1,20 @@
 import Icon, { ico } from '../Icon';
+import { PhoneIcon, WaIcon } from '../BrandIcons';
 import Link from 'next/link';
+import { useRouter } from 'next/router';
+import { useLang } from '../../context/LangContext';
+import { waUrl, waTopic, waTrack } from '../../lib/whatsapp';
 import content from '../../content.config';
 import styles from '../../styles/ActivityDetail.module.css';
 
 const { contact } = content;
-const track = () => { if (typeof window !== 'undefined' && window.gtag_report_conversion) window.gtag_report_conversion('https://wa.me/262693873336'); };
-
 export function WhatsappBtn({ children, className }) {
+  const { lang } = useLang();
+  const { pathname } = useRouter();
+  const url = waUrl(waTopic(pathname), lang);
   return (
-    <a href={contact.whatsapp_url} target="_blank" rel="noopener noreferrer" className={`${styles.btn} ${className || styles.btn__whatsapp}`} onClick={track}>
+    <a href={url} target="_blank" rel="noopener noreferrer" className={`${styles.btn} ${className || styles.btn__whatsapp}`} onClick={() => waTrack(url)}>
+      <WaIcon />
       {children}
     </a>
   );
@@ -24,8 +30,8 @@ export function ActivityHero({ image, c, common }) {
         <h1 className={styles.hero__title}>{c.title}</h1>
         <p className={styles.hero__subtitle}>{c.subtitle}</p>
         <div className={styles.hero__ctas}>
-          <a href={contact.telephone_url} className={`${styles.btn} ${styles.btn__primary}`}>{ico(common.call)}</a>
-          <WhatsappBtn>{ico(common.whatsapp)}</WhatsappBtn>
+          <a href={contact.telephone_url} className={`${styles.btn} ${styles.btn__primary}`}><PhoneIcon />{common.call}</a>
+          <WhatsappBtn>{common.whatsapp}</WhatsappBtn>
         </div>
       </div>
     </section>

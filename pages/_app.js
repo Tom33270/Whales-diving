@@ -53,6 +53,8 @@ export default function App({ Component, pageProps }) {
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#0D2137" />
+        <link rel="preload" href="/fonts/bebas-neue.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
 
         {/* Open Graph global */}
         <meta property="og:site_name" content="Whale Diving" />
@@ -122,7 +124,7 @@ export default function App({ Component, pageProps }) {
                       "name": "Exploration encadrée",
                       "description": "Plongées d'exploration sur les sites de Saint-Gilles-les-Bains"
                     },
-                    "price": "60",
+                    "price": "65",
                     "priceCurrency": "EUR"
                   },
                   {
@@ -132,7 +134,7 @@ export default function App({ Component, pageProps }) {
                       "name": "Formation plongée",
                       "description": "Formations N1, N2, PE40, PA20, Nitrox — certifications ANMP"
                     },
-                    "price": "260",
+                    "price": "180",
                     "priceCurrency": "EUR"
                   },
                   {

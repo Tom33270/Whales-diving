@@ -3,10 +3,10 @@
 
 const fr = {
   common: {
-    call: '📞 Appeler Paco',
-    whatsapp: '💬 WhatsApp',
+    call: 'Appeler Paco',
+    whatsapp: 'WhatsApp',
     reserve: 'Réserver',
-    bookWhatsapp: '💬 Réserver sur WhatsApp',
+    bookWhatsapp: 'Réserver sur WhatsApp',
     back: '← Voir toutes les activités',
     pricing: 'Tarifs',
     perDive: '/plongée',
@@ -18,23 +18,31 @@ const fr = {
     introTitle: 'Une découverte en toute sécurité',
     lead: 'Votre première plongée, sans aucune expérience, avec Paco à vos côtés.',
     points: [
-      ['🤿', 'Baptême :', "30 min sous l'eau, 6 m max"],
-      ['⏱️', 'Initiation :', '60 min, plus de temps pour profiter'],
+      ['🤿', 'Baptême :', "20 à 30 min sous l'eau, 6 m max"],
+      ['⏱️', 'Initiation :', '40 à 50 min, plus de temps pour profiter'],
       ['🎓', "L'initiation compte", 'comme la 1re plongée de votre PE12 ou de votre Niveau 1'],
       ['🐠', 'Les récifs coralliens', 'de Saint-Gilles-les-Bains'],
       ['😊', 'À votre rythme :', "Paco s'adapte à votre confort"],
     ],
     highlights: [
       ['👶', 'Dès 8 ans', 'Accessible à toute la famille'],
-      ['👥', '6 personnes max', 'Encadrement personnalisé'],
+      ['👥', 'Seul avec Paco', 'Initiation possible à deux'],
       ['🎓', 'Moniteur DEJEPS', "Diplôme d'État E3"],
       ['🛡️', 'Matériel fourni', 'Combinaison, masque, bouteille'],
+    ],
+    faqTitle: 'Vos questions avant de vous lancer',
+    faq: [
+      ['Je ne sais pas bien nager', "Ce n'est pas un problème pour un baptême. Si l'eau vous impressionne, faites d'abord quelques séances en piscine pour vous sentir à l'aise."],
+      ["J'ai peur", "C'est normal : on a peur de ce qu'on ne connaît pas. Avant de plonger, Paco vous explique tout, étape par étape. Quand on comprend ce qui va se passer, la peur retombe."],
+      ['Où est le rendez-vous ?', 'Au port de plaisance de Saint-Gilles-les-Bains.'],
+      ["Qu'est-ce que j'apporte ?", 'Un chapeau, des lunettes de soleil et une petite serviette pour après la plongée. Tout le matériel de plongée est fourni.'],
+      ["Et s'il fait mauvais ?", 'On reporte, sans frais.'],
     ],
     pricingTitle: 'Formules baptême',
     badge: 'Recommandé',
     cards: [
-      { name: 'Baptême', features: ['30 minutes en immersion', 'Profondeur max 6m', 'Matériel complet fourni', 'Briefing sécurité inclus', 'Accompagnement Paco'] },
-      { name: 'Initiation', features: ['60 minutes en immersion', 'Profondeur max 6m', 'Matériel complet fourni', 'Briefing sécurité inclus', 'Compte comme la 1re plongée de votre PE12 ou de votre Niveau 1', 'Plonger à 2 possible'] },
+      { name: 'Baptême', features: ['20 à 30 minutes en immersion', 'Profondeur max 6m', 'Matériel complet fourni', 'Briefing sécurité inclus', 'Accompagnement Paco'] },
+      { name: 'Initiation', features: ['40 à 50 minutes en immersion', 'Profondeur max 6m', 'Matériel complet fourni', 'Briefing sécurité inclus', 'Compte comme la 1re plongée de votre PE12 ou de votre Niveau 1', 'Plonger à 2 possible'] },
     ],
   },
   exploration: {
@@ -68,7 +76,7 @@ const fr = {
     points: [
       ['🐋', 'Baleines à bosse :', "juillet à septembre, pendant l'hiver austral, pour mettre bas et se reproduire"],
       ['🐬', 'Dauphins :', "présents toute l'année, curieux, ils suivent souvent le bateau"],
-      ['🚤', 'Sortie en mer de 3 h,', '6 personnes max'],
+      ['🚤', 'Sortie en mer de 2h30 à 3 h,', '6 personnes max'],
       ['🛡️', 'Protocole CAP', "et attestation d'observation CEDTM"],
       ['🤝', 'Les animaux décident :', 'jamais de poursuite'],
     ],
@@ -76,7 +84,7 @@ const fr = {
       ['🐋', 'Baleines à bosse', 'Juillet à septembre — haute saison'],
       ['🐬', 'Dauphins spinners', "Présents toute l'année"],
       ['🛡️', 'Protocole CAP', 'Attestation CEDTM officielle'],
-      ['⏱️', '3 heures', 'Sortie en mer · 6 pers. max'],
+      ['⏱️', '2h30 à 3 h', 'Sortie en mer · 6 pers. max'],
     ],
     capEyebrow: 'Éthique & respect',
     capTitle: 'Le protocole CAP',
@@ -87,7 +95,7 @@ const fr = {
     ],
     pricingTitle: 'Réservez votre sortie',
     rows: [
-      { label: 'Hors saison baleine', sub: '1 personne · 3h · 6 pers. max · Dauphins' },
+      { label: 'Hors saison baleine', sub: '1 personne · 2h30 · 6 pers. max · Dauphins' },
       { label: 'Haute saison baleine', sub: 'Juillet à septembre · Sortie privée possible' },
     ],
   },
@@ -104,7 +112,7 @@ const fr = {
       ['🗣️', 'Cours en français,', 'anglais ou espagnol'],
     ],
     chooseTitle: 'Choisissez votre formation',
-    labels: { pourQui: 'Pour qui', apprendre: 'Vous apprenez', inclus: 'Inclus', equivalent: 'Équivalent', reserve: '💬 Réserver cette formation' },
+    labels: { pourQui: 'Pour qui', apprendre: 'Vous apprenez', inclus: 'Inclus', equivalent: 'Équivalent', reserve: 'Réserver cette formation' },
     items: {
       n1: {
         title: 'Niveau 1 / Open Water 20m', duration: '5 plongées',
@@ -154,10 +162,10 @@ const fr = {
 
 const en = {
   common: {
-    call: '📞 Call Paco',
-    whatsapp: '💬 WhatsApp',
+    call: 'Call Paco',
+    whatsapp: 'WhatsApp',
     reserve: 'Book',
-    bookWhatsapp: '💬 Book on WhatsApp',
+    bookWhatsapp: 'Book on WhatsApp',
     back: '← See all activities',
     pricing: 'Pricing',
     perDive: '/dive',
@@ -169,23 +177,31 @@ const en = {
     introTitle: 'A safe first experience',
     lead: 'Your first dive, no experience needed, with Paco by your side.',
     points: [
-      ['🤿', 'Discovery dive:', '30 min underwater, 6 m max'],
-      ['⏱️', 'First dive (initiation):', '60 min, more time to enjoy it'],
+      ['🤿', 'Discovery dive:', '20 to 30 min underwater, 6 m max'],
+      ['⏱️', 'First dive (initiation):', '40 to 50 min, more time to enjoy it'],
       ['🎓', 'The initiation counts', 'as the first dive of your PE12 or Level 1'],
       ['🐠', 'The coral reefs', 'of Saint-Gilles-les-Bains'],
       ['😊', 'At your own pace:', 'Paco adapts to your comfort'],
     ],
     highlights: [
       ['👶', 'From age 8', 'For the whole family'],
-      ['👥', '6 people max', 'Personal guiding'],
+      ['👥', 'Just you and Paco', 'Initiation possible for two'],
       ['🎓', 'DEJEPS instructor', 'French State Diploma E3'],
       ['🛡️', 'Equipment provided', 'Wetsuit, mask, tank'],
+    ],
+    faqTitle: 'Your questions before you start',
+    faq: [
+      ["I'm not a strong swimmer", "That's not a problem for a discovery dive. If water makes you nervous, try a few pool sessions first to feel comfortable."],
+      ["I'm scared", "That's normal: we fear what we don't know. Before the dive, Paco explains everything step by step. Once you understand what will happen, the fear fades."],
+      ['Where do we meet?', 'At the marina (port de plaisance) in Saint-Gilles-les-Bains.'],
+      ['What should I bring?', 'A hat, sunglasses and a small towel for after the dive. All diving equipment is provided.'],
+      ['What if the weather is bad?', 'We reschedule, at no cost.'],
     ],
     pricingTitle: 'Discovery dive options',
     badge: 'Recommended',
     cards: [
-      { name: 'Discovery dive', features: ['30 minutes underwater', 'Max depth 6m', 'Full equipment provided', 'Safety briefing included', 'Guided by Paco'] },
-      { name: 'Initiation', features: ['60 minutes underwater', 'Max depth 6m', 'Full equipment provided', 'Safety briefing included', 'Counts as the first dive of your PE12 or Level 1', 'Can be done as a pair'] },
+      { name: 'Discovery dive', features: ['20 to 30 minutes underwater', 'Max depth 6m', 'Full equipment provided', 'Safety briefing included', 'Guided by Paco'] },
+      { name: 'Initiation', features: ['40 to 50 minutes underwater', 'Max depth 6m', 'Full equipment provided', 'Safety briefing included', 'Counts as the first dive of your PE12 or Level 1', 'Can be done as a pair'] },
     ],
   },
   exploration: {
@@ -219,7 +235,7 @@ const en = {
     points: [
       ['🐋', 'Humpback whales:', 'July to September, during the austral winter, to give birth and breed'],
       ['🐬', 'Dolphins:', 'here all year, curious, they often follow the boat'],
-      ['🚤', '3-hour boat trip,', '6 people max'],
+      ['🚤', '2.5 to 3-hour boat trip,', '6 people max'],
       ['🛡️', 'CAP protocol', 'and CEDTM observation certificate'],
       ['🤝', 'The animals decide:', 'we never chase them'],
     ],
@@ -227,7 +243,7 @@ const en = {
       ['🐋', 'Humpback whales', 'July to September — high season'],
       ['🐬', 'Spinner dolphins', 'Here all year round'],
       ['🛡️', 'CAP protocol', 'Official CEDTM certificate'],
-      ['⏱️', '3 hours', 'At sea · 6 people max'],
+      ['⏱️', '2.5 to 3 hours', 'At sea · 6 people max'],
     ],
     capEyebrow: 'Ethics & respect',
     capTitle: 'The CAP protocol',
@@ -238,7 +254,7 @@ const en = {
     ],
     pricingTitle: 'Book your trip',
     rows: [
-      { label: 'Low whale season', sub: '1 person · 3h · 6 people max · Dolphins' },
+      { label: 'Low whale season', sub: '1 person · 2h30 · 6 people max · Dolphins' },
       { label: 'High whale season', sub: 'July to September · Private trip possible' },
     ],
   },
@@ -255,7 +271,7 @@ const en = {
       ['🗣️', 'Taught in French,', 'English or Spanish'],
     ],
     chooseTitle: 'Choose your course',
-    labels: { pourQui: 'For whom', apprendre: 'You learn', inclus: 'Included', equivalent: 'Equivalent', reserve: '💬 Book this course' },
+    labels: { pourQui: 'For whom', apprendre: 'You learn', inclus: 'Included', equivalent: 'Equivalent', reserve: 'Book this course' },
     items: {
       n1: {
         title: 'Level 1 / Open Water 20m', duration: '5 dives',
@@ -305,10 +321,10 @@ const en = {
 
 const es = {
   common: {
-    call: '📞 Llamar a Paco',
-    whatsapp: '💬 WhatsApp',
+    call: 'Llamar a Paco',
+    whatsapp: 'WhatsApp',
     reserve: 'Reservar',
-    bookWhatsapp: '💬 Reservar por WhatsApp',
+    bookWhatsapp: 'Reservar por WhatsApp',
     back: '← Ver todas las actividades',
     pricing: 'Precios',
     perDive: '/inmersión',
@@ -320,23 +336,31 @@ const es = {
     introTitle: 'Un descubrimiento con total seguridad',
     lead: 'Tu primera inmersión, sin ninguna experiencia, con Paco a tu lado.',
     points: [
-      ['🤿', 'Bautismo:', '30 min bajo el agua, 6 m máx.'],
-      ['⏱️', 'Iniciación:', '60 min, más tiempo para disfrutar'],
+      ['🤿', 'Bautismo:', '20 a 30 min bajo el agua, 6 m máx.'],
+      ['⏱️', 'Iniciación:', '40 a 50 min, más tiempo para disfrutar'],
       ['🎓', 'La iniciación cuenta', 'como la 1.ª inmersión de tu PE12 o de tu Nivel 1'],
       ['🐠', 'Los arrecifes de coral', 'de Saint-Gilles-les-Bains'],
       ['😊', 'A tu ritmo:', 'Paco se adapta a tu comodidad'],
     ],
     highlights: [
       ['👶', 'Desde 8 años', 'Para toda la familia'],
-      ['👥', '6 personas máx.', 'Atención personalizada'],
+      ['👥', 'Solo con Paco', 'Iniciación posible en pareja'],
       ['🎓', 'Monitor DEJEPS', 'Diploma de Estado E3'],
       ['🛡️', 'Material incluido', 'Traje, máscara, botella'],
+    ],
+    faqTitle: 'Tus preguntas antes de empezar',
+    faq: [
+      ['No sé nadar muy bien', 'No es un problema para un bautismo. Si el agua te impresiona, haz antes algunas sesiones en piscina para sentirte a gusto.'],
+      ['Tengo miedo', 'Es normal: tememos lo que no conocemos. Antes de bucear, Paco te lo explica todo, paso a paso. Cuando entiendes lo que va a pasar, el miedo baja.'],
+      ['¿Dónde quedamos?', 'En el puerto deportivo de Saint-Gilles-les-Bains.'],
+      ['¿Qué tengo que llevar?', 'Un sombrero, gafas de sol y una toalla pequeña para después de la inmersión. Todo el material de buceo está incluido.'],
+      ['¿Y si hace mal tiempo?', 'Se aplaza, sin coste.'],
     ],
     pricingTitle: 'Opciones de bautismo',
     badge: 'Recomendado',
     cards: [
-      { name: 'Bautismo', features: ['30 minutos bajo el agua', 'Profundidad máx. 6m', 'Material completo incluido', 'Briefing de seguridad incluido', 'Acompañamiento de Paco'] },
-      { name: 'Iniciación', features: ['60 minutos bajo el agua', 'Profundidad máx. 6m', 'Material completo incluido', 'Briefing de seguridad incluido', 'Cuenta como la 1.ª inmersión de tu PE12 o de tu Nivel 1', 'Posible bucear en pareja'] },
+      { name: 'Bautismo', features: ['20 a 30 minutos bajo el agua', 'Profundidad máx. 6m', 'Material completo incluido', 'Briefing de seguridad incluido', 'Acompañamiento de Paco'] },
+      { name: 'Iniciación', features: ['40 a 50 minutos bajo el agua', 'Profundidad máx. 6m', 'Material completo incluido', 'Briefing de seguridad incluido', 'Cuenta como la 1.ª inmersión de tu PE12 o de tu Nivel 1', 'Posible bucear en pareja'] },
     ],
   },
   exploration: {
@@ -370,7 +394,7 @@ const es = {
     points: [
       ['🐋', 'Ballenas jorobadas:', 'de julio a septiembre, durante el invierno austral, para dar a luz y reproducirse'],
       ['🐬', 'Delfines:', 'presentes todo el año, curiosos, a menudo siguen el barco'],
-      ['🚤', 'Salida en barco de 3 h,', '6 personas máx.'],
+      ['🚤', 'Salida en barco de 2h30 a 3 h,', '6 personas máx.'],
       ['🛡️', 'Protocolo CAP', 'y certificado de observación CEDTM'],
       ['🤝', 'Los animales deciden:', 'nunca los perseguimos'],
     ],
@@ -378,7 +402,7 @@ const es = {
       ['🐋', 'Ballenas jorobadas', 'Julio a septiembre — temporada alta'],
       ['🐬', 'Delfines spinner', 'Presentes todo el año'],
       ['🛡️', 'Protocolo CAP', 'Certificado oficial CEDTM'],
-      ['⏱️', '3 horas', 'En el mar · 6 personas máx.'],
+      ['⏱️', '2h30 a 3 horas', 'En el mar · 6 personas máx.'],
     ],
     capEyebrow: 'Ética y respeto',
     capTitle: 'El protocolo CAP',
@@ -389,7 +413,7 @@ const es = {
     ],
     pricingTitle: 'Reserva tu salida',
     rows: [
-      { label: 'Temporada baja de ballenas', sub: '1 persona · 3h · 6 personas máx. · Delfines' },
+      { label: 'Temporada baja de ballenas', sub: '1 persona · 2h30 · 6 personas máx. · Delfines' },
       { label: 'Temporada alta de ballenas', sub: 'Julio a septiembre · Salida privada posible' },
     ],
   },
@@ -406,7 +430,7 @@ const es = {
       ['🗣️', 'Clases en francés,', 'inglés o español'],
     ],
     chooseTitle: 'Elige tu formación',
-    labels: { pourQui: 'Para quién', apprendre: 'Aprendes', inclus: 'Incluido', equivalent: 'Equivalente', reserve: '💬 Reservar esta formación' },
+    labels: { pourQui: 'Para quién', apprendre: 'Aprendes', inclus: 'Incluido', equivalent: 'Equivalente', reserve: 'Reservar esta formación' },
     items: {
       n1: {
         title: 'Nivel 1 / Open Water 20m', duration: '5 inmersiones',

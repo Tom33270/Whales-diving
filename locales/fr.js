@@ -9,6 +9,10 @@ const fr = {
   },
 
   hero: {
+    gift_label: 'BON CADEAU',
+    gift_noel: 'à Noël',
+    gift_title: 'Offrez une rencontre avec l\'océan.',
+    gift_text: 'Prêt en 24 h',
     title: 'Plongez dans\nl\'extraordinaire',
     subtitle:
       `Centre de plongée à Saint-Gilles-les-Bains : baptêmes, formations et sorties dauphins avec un moniteur diplômé d'État.`,
@@ -42,18 +46,11 @@ const fr = {
         price: 'À partir de 90€',
       },
       {
-        slug: 'exploration',
-        emoji: '🌊',
-        title: 'Exploration encadrée',
-        description: `Explorez les plus beaux sites de plongée de La Réunion, en petits groupes et encadré par un moniteur diplômé d'État.`,
-        price: 'À partir de 65€',
-      },
-      {
         slug: 'formations',
         emoji: '📋',
         title: 'Formations',
         description: ` Du Niveau 1 au Niveau 3, développez vos compétences avec des formations ANMP reconnues à l'international. Nitrox et formations complémentaires sur demande.`,
-        price: 'À partir de 270€',
+        price: 'À partir de 180€',
       },
       {
         slug: 'cetaces',
@@ -61,6 +58,13 @@ const fr = {
         title: 'Sorties cétacés',
         description: `Dauphins toute l'année et Baleines de juillet à septembre Sorties avec mise à l'eau dans le respect des animaux.`,
         price: 'À partir de 90€',
+      },
+      {
+        slug: 'exploration',
+        emoji: '🌊',
+        title: 'Exploration encadrée',
+        description: `Explorez les plus beaux sites de plongée de La Réunion, en petits groupes et encadré par un moniteur diplômé d'État.`,
+        price: 'À partir de 65€',
       },
     ],
   },
@@ -70,29 +74,13 @@ const fr = {
     title: 'Des prix clairs, tout compris',
     subtitle: `Tous les tarifs sont indiqués TTC. Matériel fourni selon l'activité.`,
     note1:'* Pour toutes autres formations ou spécialité - sur demande',
-    note2: 'Tarifs valables en 2026 · Certification incluse dans les formations · Matériel fourni',
+    note2: 'Tarifs en vigueur · Certification incluse dans les formations · Matériel fourni',
     categories: [
-      {
-        title: 'Sortie Cétacés',
-        rows: [
-          { label: '1 personne · 3h · basse saison baleine (6 pers. max)', price: '90€' },
-          { label: '1 personne · 3h · haute saison baleine (juil.–sept.) · sortie privée possible', price: '120€' },
-        ],
-      },
       {
         title: 'Baptême & Initiation',
         rows: [
-          { label: 'Baptême · 30 min · 6m max · Découverte de la plongée', price: '90€' },
-          { label: "Initiation · 60 min · 6m max · alternative au baptême · compte comme la 1re plongée de votre PE12 ou de votre Niveau 1", price: '120€' },
-        ],
-      },
-      {
-        title: 'Exploration encadrée',
-        rows: [
-          { label: '1 plongée', price: '65€' },
-          { label: '3 plongées', price: '180€' },
-          { label: '6 plongées', price: '345€' },
-          { label: '10 plongées', price: '550€' },
+          { label: 'Baptême · 20-30 min · 6m max · Découverte de la plongée', price: '90€' },
+          { label: "Initiation · 40-50 min · 6m max · alternative au baptême · compte comme la 1re plongée de votre PE12 ou de votre Niveau 1", price: '120€' },
         ],
       },
       {
@@ -104,6 +92,23 @@ const fr = {
           { label: 'Plongeur Encadré 40m (PE40) · 4 plongées  · certification + cours théoriques inclus', price: '320€' },
           { label: 'Plongeur Autonome 20m (PA20) · 6 plongées  · certification + cours théoriques inclus', price: '480€' }, 
           { label: 'Nitrox Simple · 2 plongées · air enrichi  · certification + cours théoriques inclus', price: '180€' },
+          { label: "Niveau 3 · plongeur autonome 60m · contactez-nous pour plus d'informations", price: 'Sur demande' },
+        ],
+      },
+      {
+        title: 'Sortie Cétacés',
+        rows: [
+          { label: 'Basse saison · dauphins · 2h30 · 6 pers. max · par personne', price: '90€' },
+          { label: 'Haute saison baleines · juil.–sept. · 3h · 6 pers. max · sortie privée possible', price: '120€' },
+        ],
+      },
+      {
+        title: 'Exploration encadrée',
+        rows: [
+          { label: '1 plongée', price: '65€' },
+          { label: '3 plongées', price: '180€' },
+          { label: '6 plongées', price: '345€' },
+          { label: '10 plongées', price: '550€' },
         ],
       },
     ],

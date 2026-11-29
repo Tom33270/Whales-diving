@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useLang } from '../../context/LangContext';
 import styles from '../../styles/Navbar.module.css';
+import { PhoneIcon } from '../BrandIcons';
 
 export default function Navbar() {
   const { t, lang, setLang } = useLang();
@@ -71,7 +72,7 @@ export default function Navbar() {
         {/* Droite : CTA */}
         <div className={styles.right}>
           <a href="tel:+262693873336" className={styles.ctaBtn}>
-            {t('nav.contact')}
+            <PhoneIcon size={15} />{t('nav.contact')}
           </a>
         </div>
 
@@ -101,7 +102,7 @@ export default function Navbar() {
             </a>
           ))}
           <a href="tel:+262693873336" className={styles.mobileCta}>
-            <Icon name="phone" /> Appeler Paco
+            <PhoneIcon /> Appeler Paco
           </a>
         </div>
       )}

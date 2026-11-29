@@ -183,8 +183,9 @@
     width: 260px;
   }
 
+  /* le texte commence sous le logo : plus de chevauchement avec le titre */
   .content {
-    padding-top: 12rem;
+    padding-top: calc(72px + 260px + 1rem);
   }
 }
 
@@ -193,7 +194,7 @@
   @media (max-width: 480px) {
   .content {
     margin-left: 0;
-    padding: 10rem 1rem 3rem;
+    padding: calc(64px + 200px + 0.5rem) 1rem 3rem;
     max-width: 100%;
     width: 100%;
   }
@@ -238,4 +239,30 @@
   }
 
   
+}
+/* Bandeau bons cadeaux de Noël (jusqu'au 24/12) */
+.noel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1.25rem;
+  padding: 0.65rem 1rem;
+  border-radius: 12px;
+  background: #EE2E60;
+  color: #fff;
+  font-weight: 400;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(238, 46, 96, 0.35);
+}
+.noel__txt { display: flex; flex-direction: column; text-align: left; min-width: 0; }
+.noel strong { font-weight: 800; font-size: 1.3rem; line-height: 1.15; letter-spacing: 0.03em; white-space: nowrap; }
+.noel strong em { font-style: normal; font-weight: 500; font-size: 0.85rem; letter-spacing: 0; }
+.noel__txt > span { font-size: clamp(0.8rem, 3.7vw, 0.95rem); margin-top: 0.1rem; white-space: nowrap; }
+.noel small { font-size: 0.7rem; opacity: 0.9; margin-top: 0.15rem; }
+.noel svg { flex-shrink: 0; width: 42px; height: 42px; padding: 8px; border-radius: 50%; background: #fff; }
+.noel__arrow { font-weight: 700; margin-left: 0.15rem; }
+@media (max-width: 480px) {
+  .noel { display: flex; }
 }

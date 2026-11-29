@@ -2,12 +2,15 @@ import Link from 'next/link';
 import { useLang } from '../../context/LangContext';
 import styles from '../../styles/Activities.module.css';
 
+// Présentation sur téléphone : 'grille' (2 × 2, tout visible d'un coup) ou 'glisser' (cartes à faire défiler du doigt)
+const LOOK = 'grille';
+
 export default function Activities() {
   const { t } = useLang();
   const items = t('activities.items');
 
   return (
-    <section className={styles.section} id="activites">
+    <section className={styles.section} id="activites" data-look={LOOK}>
       <div className={styles.container}>
         <p className={styles.eyebrow}>{t('activities.eyebrow')}</p>
         <h2 className={styles.title}>{t('activities.title')}</h2>

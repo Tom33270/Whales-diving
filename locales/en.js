@@ -9,6 +9,10 @@ const en = {
   },
 
   hero: {
+    gift_label: 'GIFT VOUCHER',
+    gift_noel: 'for Christmas',
+    gift_title: 'Give an encounter with the ocean.',
+    gift_text: 'Ready within 24 hours',
     title: 'Dive into\nthe extraordinary',
     subtitle:
       'Dive centre in Saint-Gilles-les-Bains: first dives, courses and dolphin trips with a state-certified instructor.',
@@ -42,18 +46,11 @@ const en = {
         price: 'From €90',
       },
       {
-        slug: 'exploration',
-        emoji: '🌊',
-        title: 'Guided Exploration',
-        description: `Explore the best dive sites of Réunion Island in small groups, guided by a state-certified instructor.`,
-        price: 'From €65',
-      },
-      {
         slug: 'formations',
         emoji: '📋',
         title: 'Courses',
         description: `From Level 1 to Level 3, build your skills with internationally recognised ANMP courses. Nitrox and further courses on request.`,
-        price: 'From €270',
+        price: 'From €180',
       },
       {
         slug: 'cetaces',
@@ -61,6 +58,13 @@ const en = {
         title: 'Whale & Dolphin Trips',
         description: `Dolphins all year round and humpback whales from July to September. In-water encounters with respect for the animals.`,
         price: 'From €90',
+      },
+      {
+        slug: 'exploration',
+        emoji: '🌊',
+        title: 'Guided Exploration',
+        description: `Explore the best dive sites of Réunion Island in small groups, guided by a state-certified instructor.`,
+        price: 'From €65',
       },
     ],
   },
@@ -70,29 +74,13 @@ const en = {
     title: 'Clear prices, all inclusive',
     subtitle: `All prices include VAT. Equipment provided depending on the activity.`,
     note1: '* For any other course or speciality - on request',
-    note2: 'Prices valid in 2026 · Certification included in courses · Equipment provided',
+    note2: 'Current prices · Certification included in courses · Equipment provided',
     categories: [
-      {
-        title: 'Whale & Dolphin Trips',
-        rows: [
-          { label: '1 person · 3h · low whale season (max. 6 people)', price: '€90' },
-          { label: '1 person · 3h · high whale season (Jul–Sep) · private trip possible', price: '€120' },
-        ],
-      },
       {
         title: 'Discovery & First Dive',
         rows: [
-          { label: 'Discovery dive · 30 min · 6m max · Try scuba diving', price: '€90' },
-          { label: 'First dive (initiation) · 60 min · 6m max · alternative to the discovery dive · counts as the first dive of your PE12 or Level 1', price: '€120' },
-        ],
-      },
-      {
-        title: 'Guided Exploration',
-        rows: [
-          { label: '1 dive', price: '€65' },
-          { label: '3 dives', price: '€180' },
-          { label: '6 dives', price: '€345' },
-          { label: '10 dives', price: '€550' },
+          { label: 'Discovery dive · 20-30 min · 6m max · Try scuba diving', price: '€90' },
+          { label: 'First dive (initiation) · 40-50 min · 6m max · alternative to the discovery dive · counts as the first dive of your PE12 or Level 1', price: '€120' },
         ],
       },
       {
@@ -104,6 +92,23 @@ const en = {
           { label: 'Supervised Diver 40m (PE40) · 4 dives · certification + theory included', price: '€320' },
           { label: 'Autonomous Diver 20m (PA20) · 6 dives · certification + theory included', price: '€480' },
           { label: 'Nitrox · 2 dives · enriched air · certification + theory included', price: '€180' },
+          { label: 'Level 3 · autonomous diver 60m · contact us for more information', price: 'On request' },
+        ],
+      },
+      {
+        title: 'Whale & Dolphin Trips',
+        rows: [
+          { label: 'Low season · dolphins · 2h30 · 6 people max · per person', price: '€90' },
+          { label: 'Whale season · Jul–Sep · 3h · 6 people max · private trip possible', price: '€120' },
+        ],
+      },
+      {
+        title: 'Guided Exploration',
+        rows: [
+          { label: '1 dive', price: '€65' },
+          { label: '3 dives', price: '€180' },
+          { label: '6 dives', price: '€345' },
+          { label: '10 dives', price: '€550' },
         ],
       },
     ],

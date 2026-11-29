@@ -83,7 +83,7 @@ export default function Formations() {
                   </div>
                 </div>
                 {f.equivalent && <p className={styles.formationDetail__eq}><Icon name="globe" /> {L.equivalent} : {f.equivalent}</p>}
-                <WhatsappBtn>{ico(L.reserve)}</WhatsappBtn>
+                <WhatsappBtn>{L.reserve}</WhatsappBtn>
               </div>
             )}
           </div>
