@@ -85,6 +85,7 @@ export default function CetaceanBanner() {
           target="_blank"
           rel="noopener noreferrer"
           className={`${styles.btn} ${styles.cta}`}
+          onClick={() => waTrack(waUrl('cetaces', lang))}
         >
           <WaIcon />
           {t('cetacean.cta')}

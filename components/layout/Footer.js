@@ -38,6 +38,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               className={styles.waChip}
               aria-label="WhatsApp"
+              onClick={() => waTrack(waUrl('general', lang))}
             >
               <WaIcon />
               WhatsApp
