@@ -36,7 +36,7 @@ export default function Contact() {
 
           <div className={styles.info}>
             <a 
-              href="https://maps.google.com/?q=Port+de+plaisance+Saint-Gilles-les-Bains+La+Réunion"
+              href="https://www.google.com/maps/search/?api=1&query=-21.0556922,55.2235753"
               target="_blank"
               rel="noopener noreferrer"
               className={styles.emailLink}
@@ -56,7 +56,7 @@ export default function Contact() {
         <div className={styles.mapCol}>
           <iframe
             title="Whale Diving — Saint-Gilles-les-Bains"
-            src="https://maps.google.com/maps?q=Port%20de%20plaisance%2C%20Saint-Gilles-les-Bains%2C%20La%20R%C3%A9union&z=15&hl=fr&output=embed"
+            src="https://maps.google.com/maps?q=-21.0556922,55.2235753&z=17&hl=fr&output=embed"
             width="100%"
             height="100%"
             style={{ border: 0 }}
