@@ -45,7 +45,7 @@ export default function AnimatedLogo({ className = '', showHud = true }) {
     const lc = linesRef.current, lx = lc.getContext("2d");
     const DPR = Math.min(window.devicePixelRatio || 1, 2);
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let W, H, box, solid, groups = {}, P = [], T = [], running = true, visible = true, t0 = performance.now();
+    let pad = 0, phone = false, W, H, box, solid, groups = {}, P = [], T = [], running = true, visible = true, t0 = performance.now();
     const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x-a)/(b-a))); return t*t*(3-2*t); };
     const VIO = `rgb(${CFG.violet})`, ROSE = `rgb(${CFG.rose})`;
 
@@ -57,7 +57,12 @@ export default function AnimatedLogo({ className = '', showHud = true }) {
     function build(){
       const r = host.getBoundingClientRect(); W = r.width; H = r.height;
       for (const c of [cv, lc]) { c.width = Math.round(W*DPR); c.height = Math.round(H*DPR); }
-      ctx.setTransform(DPR,0,0,DPR,0,0); lx.setTransform(DPR,0,0,DPR,0,0);
+      // Téléphone : le calque des points GPS déborde de chaque côté du logo, pour écrire les lieux à côté et non dessus
+      phone = W < 300;
+      pad = phone && showHud ? Math.max(0, Math.min(100, (window.innerWidth - W)/2 - 8)) : 0;
+      lc.width = Math.round((W + 2*pad)*DPR);
+      lc.style.left = -pad + 'px'; lc.style.right = 'auto'; lc.style.width = (W + 2*pad) + 'px';
+      ctx.setTransform(DPR,0,0,DPR,0,0); lx.setTransform(DPR,0,0,DPR,pad*DPR,0);
       const narrow = W < 700;
       var lh = H*(narrow ? 0.6 : CFG.logoHeight), lw = lh*img.width/img.height;
       if (lw > W*0.92) { lw = W*0.92; lh = lw*img.height/img.width; }
@@ -130,9 +135,9 @@ export default function AnimatedLogo({ className = '', showHud = true }) {
 
     // lignes fines entre les points, crochets, coordonnées GPS qui défilent et nom du lieu dessous
     function hud(t){
-      lx.clearRect(0, 0, W, H);
+      lx.clearRect(-pad, 0, W + 2*pad, H);
       if (!showHud || T.length < 2) return;   // version compacte (pied de page) : sans les points GPS
-      const fs = W < 700 ? 9 : 11, pts = T.map(p => pos(p, t));
+      const fs = phone ? 7 : W < 700 ? 9 : 11, pts = T.map(p => pos(p, t));
       lx.textBaseline = "middle"; lx.lineWidth = 1;
       const ink = a => `rgba(255,255,255,${a})`;   // texte et lignes en blanc, sans cadre
       for (let m = 0; m < pts.length; m++) { const A = pts[m], B = pts[(m + 1) % pts.length];
@@ -147,7 +152,13 @@ export default function AnimatedLogo({ className = '', showHud = true }) {
         const lat = pl.lat - (q.y - T[n].hy)/box.h*0.004, lon = pl.lon + (q.x - T[n].hx)/box.w*0.004;
         const coords = `${Math.abs(lat).toFixed(4)}°S  ${lon.toFixed(4)}°E`;
         lx.font = `${fs}px "IBM Plex Mono", ui-monospace, Menlo, monospace`;
-        const w1 = lx.measureText(coords).width, tx = Math.max(12, Math.min(q.x + 14, W - w1 - 12));
+        const w1 = lx.measureText(coords).width;
+        let tx = Math.max(12, Math.min(q.x + 14, W - w1 - 12));
+        if (phone && pad > 40) {   // La Réunion et Saint-Gilles à gauche du logo, Cap La Houssaye à droite, reliés par un trait fin
+          const right = n === 2;
+          tx = right ? Math.min(box.x + box.w + 10, W + pad - w1 - 2) : Math.max(box.x - 10 - w1, -pad + 2);
+          lx.strokeStyle = ink(0.35*al); lx.beginPath(); lx.moveTo(q.x + (right ? 8 : -8), q.y); lx.lineTo(right ? tx - 3 : tx + w1 + 3, q.y); lx.stroke();
+        }
         lx.shadowColor = 'rgba(13,33,55,0.9)'; lx.shadowBlur = 4;   // ombre douce à la place du cadre gris
         lx.fillStyle = ink(0.62*al); lx.fillText(coords, tx, q.y - fs*0.65);
         lx.font = `500 ${fs}px "IBM Plex Mono", ui-monospace, Menlo, monospace`;
