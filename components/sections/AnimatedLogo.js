@@ -112,9 +112,11 @@ export default function AnimatedLogo({ className = '', showHud = true }) {
       const pick = (moving, y0, y1, x0, x1) => { const c = P.filter(p => (moving ? p.k > 0.35 : p.k === 0) &&
           p.hy > box.y + box.h*y0 && p.hy < box.y + box.h*y1 && p.hx > box.x + box.w*x0 && p.hx < box.x + box.w*x1);
         return c.length ? c[(Math.random()*c.length)|0] : null; };
-      // La Réunion : point fixe sur le logo · Saint-Gilles : s'envole du haut de WHALE · Cap La Houssaye : s'envole de la queue
-      const fixed = {hx: box.x + box.w*0.74, hy: box.y + box.h*0.80, k: 0, l: 1};   // en bas à droite : le triangle s'ouvre sur toute la largeur du logo
-      T = [fixed, pick(true, 0.38, 0.47, 0.1, 0.3), pick(true, 0, 0.1, 0.6, 0.8)];
+      // Saint-Gilles suit un grain qui s'envole du haut de WHALE.
+      // Cap La Houssaye glisse du haut de la queue jusqu'au coin du E de WHALE ; La Réunion va du D au g de Diving.
+      const glide = (x0, y0, x1, y1, period, ph) => ({hx: box.x + box.w*x0, hy: box.y + box.h*y0, k: 0, l: 1, sp: 1,
+        path: [box.x + box.w*x1, box.y + box.h*y1, period, ph]});
+      T = [glide(0.20, 0.66, 0.82, 0.67, 11, 0), pick(true, 0.38, 0.47, 0.1, 0.3), glide(0.66, 0.03, 0.89, 0.45, 8, 0.25)];
       if (T.some(p => !p)) T = T.filter(Boolean);
       T.forEach(p => { p.sp = Math.min(p.sp, 0.7); });
     }
@@ -122,6 +124,11 @@ export default function AnimatedLogo({ className = '', showHud = true }) {
     // position d'un grain à l'instant t (même calcul pour les grains et le viseur)
     function pos(p, t){
       let x = p.hx, y = p.hy, a = p.l;
+      if (p.path) {   // aller-retour doux entre deux endroits du logo
+        if (reduce) return {x, y, a};
+        const [x1, y1, period, ph] = p.path, u = (1 - Math.cos((t/period + ph)*6.283))/2;
+        return {x: x + (x1 - x)*u, y: y + (y1 - y)*u, a};
+      }
       if (p.k > 0 && !reduce) {
         const c = (t*CFG.speed*p.sp + p.ph) % 1;
         const travel = Math.pow(c, 2.2) * p.k;
