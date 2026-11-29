@@ -30,7 +30,7 @@ const fr = {
       ['🎓', 'Moniteur DEJEPS', "Diplôme d'État E3"],
       ['🛡️', 'Matériel fourni', 'Combinaison, masque, bouteille'],
     ],
-    faqTitle: 'Les réponses à vos questions',
+    faqTitle: 'Vos questions avant de vous lancer',
     faq: [
       ['Je ne sais pas bien nager', "Ce n'est pas un problème pour un baptême. Si l'eau vous impressionne, faites d'abord quelques séances en piscine pour vous sentir à l'aise."],
       ["J'ai peur", "C'est normal : on a peur de ce qu'on ne connaît pas. Avant de plonger, Paco vous explique tout, étape par étape. Quand on comprend ce qui va se passer, la peur retombe."],
@@ -189,7 +189,7 @@ const en = {
       ['🎓', 'DEJEPS instructor', 'French State Diploma E3'],
       ['🛡️', 'Equipment provided', 'Wetsuit, mask, tank'],
     ],
-    faqTitle: 'Answers to your questions',
+    faqTitle: 'Your questions before you start',
     faq: [
       ["I'm not a strong swimmer", "That's not a problem for a discovery dive. If water makes you nervous, try a few pool sessions first to feel comfortable."],
       ["I'm scared", "That's normal: we fear what we don't know. Before the dive, Paco explains everything step by step. Once you understand what will happen, the fear fades."],
@@ -348,7 +348,7 @@ const es = {
       ['🎓', 'Monitor DEJEPS', 'Diploma de Estado E3'],
       ['🛡️', 'Material incluido', 'Traje, máscara, botella'],
     ],
-    faqTitle: 'Respuestas a tus preguntas',
+    faqTitle: 'Tus preguntas antes de empezar',
     faq: [
       ['No sé nadar muy bien', 'No es un problema para un bautismo. Si el agua te impresiona, haz antes algunas sesiones en piscina para sentirte a gusto.'],
       ['Tengo miedo', 'Es normal: tememos lo que no conocemos. Antes de bucear, Paco te lo explica todo, paso a paso. Cuando entiendes lo que va a pasar, el miedo baja.'],
