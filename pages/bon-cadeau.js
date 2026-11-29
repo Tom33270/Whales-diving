@@ -73,11 +73,11 @@ export default function BonCadeau() {
       <main>
         <ActivityIntro c={c} />
 
-        <section className={`${styles.pricing} ${styles.section__alt}`}>
+        <section className={`${styles.pricing} ${styles.section__alt}`} style={{ paddingBottom: '2.5rem' }}>
           <div className={styles.container}>
             <p className={styles.eyebrow}>{c.eyebrow}</p>
             <h2 className={styles.section__title}>{c.cardsTitle}</h2>
-            <div className={styles.pricing__grid}>
+            <div className={styles.pricing__grid} style={{ marginBottom: 0 }}>
               {cards.map((card, i) => (
                 <div key={i} className={`${styles.pricing__card} ${card.featured ? styles.pricing__card__featured : ''}`}>
                   {card.featured && <div className={styles.pricing__badge}>{c.badge}</div>}
@@ -96,7 +96,7 @@ export default function BonCadeau() {
           </div>
         </section>
 
-        <section className={styles.faq} style={{ paddingTop: '3rem' }}>
+        <section className={styles.faq} style={{ paddingTop: '2.5rem' }}>
           <div className={styles.container}>
             <h2 className={styles.section__title}>{c.modelTitle}</h2>
             <p className={styles.lead}>{c.modelText}</p>
