@@ -79,8 +79,8 @@ const fr = {
       {
         title: 'Baptême & Initiation',
         rows: [
-          { label: 'Baptême · 20-30 min · 6m max · Découverte de la plongée', price: '90€' },
-          { label: "Initiation · 40-50 min · 6m max · alternative au baptême · compte comme la 1re plongée de votre PE12 ou de votre Niveau 1", price: '120€' },
+          { label: 'Baptême · 20-30 min · 6m max · seul avec Paco', price: '90€' },
+          { label: "Initiation · 40-50 min · 6m max · à 2 ou à plusieurs · compte comme la 1re plongée de votre PE12 ou de votre Niveau 1", price: '120€' },
         ],
       },
       {

@@ -79,8 +79,8 @@ const es = {
       {
         title: 'Bautismo e Iniciación',
         rows: [
-          { label: 'Bautismo · 20-30 min · 6m máx. · Descubrimiento del buceo', price: '90€' },
-          { label: 'Iniciación · 40-50 min · 6m máx. · alternativa al bautismo · cuenta como la 1.ª inmersión de tu PE12 o de tu Nivel 1', price: '120€' },
+          { label: 'Bautismo · 20-30 min · 6m máx. · a solas con Paco', price: '90€' },
+          { label: 'Iniciación · 40-50 min · 6m máx. · dos o más · cuenta como la 1.ª inmersión de tu PE12 o de tu Nivel 1', price: '120€' },
         ],
       },
       {

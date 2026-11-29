@@ -14,7 +14,7 @@ const fr = {
   bapteme: {
     eyebrow: '🤿 Baptême & Initiation',
     title: "Votre première respiration sous l'eau",
-    subtitle: 'Dès 8 ans · 6m de profondeur max · Encadrement privé avec Paco',
+    subtitle: 'Dès 8 ans · 6m de profondeur max · Seul ou à plusieurs',
     introTitle: 'Une découverte en toute sécurité',
     lead: "Votre première plongée, sans aucune expérience, avec Paco à vos côtés. Deux formules au choix : le baptême ou l'initiation.",
     points: [
@@ -40,8 +40,8 @@ const fr = {
     pricingTitle: 'Formules baptême',
     badge: 'Recommandé',
     cards: [
-      { name: 'Baptême', features: ['20 à 30 minutes en immersion', 'Profondeur max 6m', 'Matériel complet fourni', 'Briefing sécurité inclus', 'Accompagnement Paco'] },
-      { name: 'Initiation', features: ['40 à 50 minutes en immersion', 'Profondeur max 6m', 'Matériel complet fourni', 'Briefing sécurité inclus', 'Compte comme la 1re plongée de votre PE12 ou de votre Niveau 1', 'Plonger à 2 possible'] },
+      { name: 'Baptême', features: ['20 à 30 minutes en immersion', 'Profondeur max 6m', 'Matériel complet fourni', 'Briefing sécurité inclus', 'Seul avec Paco'] },
+      { name: 'Initiation', features: ['40 à 50 minutes en immersion', 'Profondeur max 6m', 'Matériel complet fourni', 'Briefing sécurité inclus', 'Compte comme la 1re plongée de votre PE12 ou de votre Niveau 1', 'Pour plonger à 2 ou à plusieurs'] },
     ],
   },
   exploration: {
@@ -172,7 +172,7 @@ const en = {
   bapteme: {
     eyebrow: '🤿 Discovery & First Dive',
     title: 'Your first breath underwater',
-    subtitle: 'From age 8 · 6m max depth · Private guiding with Paco',
+    subtitle: 'From age 8 · 6m max depth · Alone or together',
     introTitle: 'A safe first experience',
     lead: 'Your first dive, no experience needed, with Paco by your side. Two options: the discovery dive or the initiation.',
     points: [
@@ -198,8 +198,8 @@ const en = {
     pricingTitle: 'Discovery dive options',
     badge: 'Recommended',
     cards: [
-      { name: 'Discovery dive', features: ['20 to 30 minutes underwater', 'Max depth 6m', 'Full equipment provided', 'Safety briefing included', 'Guided by Paco'] },
-      { name: 'Initiation', features: ['40 to 50 minutes underwater', 'Max depth 6m', 'Full equipment provided', 'Safety briefing included', 'Counts as the first dive of your PE12 or Level 1', 'Can be done as a pair'] },
+      { name: 'Discovery dive', features: ['20 to 30 minutes underwater', 'Max depth 6m', 'Full equipment provided', 'Safety briefing included', 'One-to-one with Paco'] },
+      { name: 'Initiation', features: ['40 to 50 minutes underwater', 'Max depth 6m', 'Full equipment provided', 'Safety briefing included', 'Counts as the first dive of your PE12 or Level 1', 'To dive as two or more'] },
     ],
   },
   exploration: {
@@ -330,7 +330,7 @@ const es = {
   bapteme: {
     eyebrow: '🤿 Bautismo e Iniciación',
     title: 'Tu primera respiración bajo el agua',
-    subtitle: 'Desde 8 años · 6m de profundidad máx. · Atención privada con Paco',
+    subtitle: 'Desde 8 años · 6m de profundidad máx. · Solo o en grupo',
     introTitle: 'Un descubrimiento con total seguridad',
     lead: 'Tu primera inmersión, sin ninguna experiencia, con Paco a tu lado. Dos fórmulas a elegir: bautismo o iniciación.',
     points: [
@@ -356,8 +356,8 @@ const es = {
     pricingTitle: 'Opciones de bautismo',
     badge: 'Recomendado',
     cards: [
-      { name: 'Bautismo', features: ['20 a 30 minutos bajo el agua', 'Profundidad máx. 6m', 'Material completo incluido', 'Briefing de seguridad incluido', 'Acompañamiento de Paco'] },
-      { name: 'Iniciación', features: ['40 a 50 minutos bajo el agua', 'Profundidad máx. 6m', 'Material completo incluido', 'Briefing de seguridad incluido', 'Cuenta como la 1.ª inmersión de tu PE12 o de tu Nivel 1', 'Posible bucear en pareja'] },
+      { name: 'Bautismo', features: ['20 a 30 minutos bajo el agua', 'Profundidad máx. 6m', 'Material completo incluido', 'Briefing de seguridad incluido', 'A solas con Paco'] },
+      { name: 'Iniciación', features: ['40 a 50 minutos bajo el agua', 'Profundidad máx. 6m', 'Material completo incluido', 'Briefing de seguridad incluido', 'Cuenta como la 1.ª inmersión de tu PE12 o de tu Nivel 1', 'Para bucear dos o más'] },
     ],
   },
   exploration: {

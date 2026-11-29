@@ -79,8 +79,8 @@ const en = {
       {
         title: 'Discovery & First Dive',
         rows: [
-          { label: 'Discovery dive · 20-30 min · 6m max · Try scuba diving', price: '€90' },
-          { label: 'First dive (initiation) · 40-50 min · 6m max · alternative to the discovery dive · counts as the first dive of your PE12 or Level 1', price: '€120' },
+          { label: 'Discovery dive · 20-30 min · 6m max · one-to-one with Paco', price: '€90' },
+          { label: 'First dive (initiation) · 40-50 min · 6m max · for two or more · counts as the first dive of your PE12 or Level 1', price: '€120' },
         ],
       },
       {
