@@ -2,226 +2,220 @@ import { useEffect, useRef } from 'react';
 import styles from '../../styles/AnimatedLogo.module.css';
 
 /**
- * Logo Whale Diving animé : le haut de la queue et du mot WHALE part en particules
- * vers le haut (effet inspiré de Mood Prod), avec les points GPS
- * La Réunion · Saint-Gilles · Cap La Houssaye.
+ * Logo Whale Diving animé (version du 29/11/2026, validée par Paco) :
+ * - le logo reste entier et net, en violet et rose ;
+ * - de toutes petites bulles partent du haut de la queue, grossissent en montant et s'aplatissent ;
+ * - trois petits bateaux (La Réunion, Saint-Gilles, Cap La Houssaye) se déplacent comme sur un GPS,
+ *   reliés par un triangle fin, avec leurs coordonnées et un sillage qui s'efface.
  * Image utilisée : /public/images/logo-animation.png (fond transparent).
+ * showHud={false} : version compacte (pied de page), sans les bateaux.
  */
 export default function AnimatedLogo({ className = '', showHud = true }) {
   const hostRef = useRef(null);
-  const plogoRef = useRef(null);
-  const linesRef = useRef(null);
+  const logoRef = useRef(null);
+  const fxRef = useRef(null);
 
   useEffect(() => {
-    if (!hostRef.current || !plogoRef.current || !linesRef.current) return;
+    if (!hostRef.current || !logoRef.current || !fxRef.current) return;
     /* ================= RÉGLAGES ================= */
     const CFG = {
-      logo: "/images/logo-animation.png",   // logo violet et rose, fond transparent
-      violet: [69, 43, 103], rose: [238, 46, 96],
-      logoHeight: 0.66,     // taille du logo dans le cadre
-      logoBottom: 0.04,     // marge sous le logo (l'espace au-dessus sert aux particules)
-      gap: 2,               // écart entre deux grains (px) : plus petit = plus dense
-      size: [1.7, 2.3],     // taille des grains carrés (px)
-      tailCut: 0.19,        // haut de la queue qui part en poussière (part du logo)
-      texture: 0.7,         // bande de texture en grains sous la poussière (0.7 = 70 % de la zone qui part)
-      whaleBand: [0.31, 0.62], letterHeight: 0.157,
-      whaleCut: 0.25,       // part du haut des lettres WHALE qui part en particules (0.25 = un quart)
-      rise: 0.40,           // hauteur de montée (part du cadre)
-      spread: 0.10,         // léger écart gauche / droite
-      wave: 12,             // ondulation des trajectoires (px)
-      speed: 0.085,         // vitesse du flux
-      shimmer: 0.12,        // scintillement des grains au repos
-      // points GPS qui suivent les grains : coordonnées réelles + nom affiché dessous
+      logo: '/images/logo-animation.png',
+      logoWidth: 0.80,       // largeur du logo dans le cadre (le reste sert aux bulles et aux textes)
+      logoBottom: 0.03,      // marge sous le logo
+      bubbleRate: 4,         // bulles par seconde, en filet régulier
+      puff: [11, 4, 5.5],    // une « expiration » : nombre de bulles, puis pause mini / maxi (s)
+      period: 22,            // durée d'un aller-retour des bateaux (s) : la même pour les trois, ils ne se rejoignent jamais
+      wake: 5,               // durée de vie du sillage (s)
+      // trajets sur le logo (départ x, y → arrivée x, y, en part du logo) + décalage dans le cycle.
+      // La Réunion part à l'opposé des deux autres : ils restent écartés d'au moins la moitié du logo.
       places: [
-        {name: "La Réunion",      lat: -21.1151, lon: 55.5364},
-        {name: "Saint-Gilles",    lat: -21.0547, lon: 55.2219},
-        {name: "Cap La Houssaye", lat: -21.0186, lon: 55.2369},
+        { name: 'La Réunion',      lat: -21.1151, lon: 55.5364, path: [0.21, 0.57, 0.80, 0.96], ph: 0 },
+        { name: 'Saint-Gilles',    lat: -21.0547, lon: 55.2219, path: [0.14, 0.47, 0.24, 0.07], ph: 0.5 },
+        { name: 'Cap La Houssaye', lat: -21.0186, lon: 55.2369, path: [0.66, 0.03, 0.89, 0.45], ph: 0.5 },
       ],
     };
     /* ============================================ */
 
     const host = hostRef.current;
-    const cv = plogoRef.current, ctx = cv.getContext("2d");
-    const lc = linesRef.current, lx = lc.getContext("2d");
+    const cl = logoRef.current, xl = cl.getContext('2d');
+    const cb = fxRef.current, xb = cb.getContext('2d');
     const DPR = Math.min(window.devicePixelRatio || 1, 2);
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let pad = 0, phone = false, W, H, box, solid, groups = {}, P = [], T = [], running = true, visible = true, t0 = performance.now();
-    const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x-a)/(b-a))); return t*t*(3-2*t); };
-    const VIO = `rgb(${CFG.violet})`, ROSE = `rgb(${CFG.rose})`;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    let W, H, S, box, emit = [], B = [], lastT = 0, nextPuff = 1.2;
+    let running = true, visible = true, cancelled = false;
+    const t0 = performance.now();
 
     const img = new Image();
-    let cancelled = false;
     img.onload = () => { if (cancelled) return; build(); requestAnimationFrame(frame); };
     img.src = CFG.logo;
 
-    function build(){
+    function scale() { xl.setTransform(DPR, 0, 0, DPR, 0, 0); xb.setTransform(DPR, 0, 0, DPR, 0, 0); }
+
+    function build() {
       const r = host.getBoundingClientRect(); W = r.width; H = r.height;
-      for (const c of [cv, lc]) { c.width = Math.round(W*DPR); c.height = Math.round(H*DPR); }
-      // Téléphone : le calque des points GPS déborde de chaque côté du logo, pour écrire les lieux à côté et non dessus
-      phone = W < 300;
-      pad = phone && showHud ? Math.max(0, Math.min(100, (window.innerWidth - W)/2 - 8)) : 0;
-      lc.width = Math.round((W + 2*pad)*DPR);
-      lc.style.left = -pad + 'px'; lc.style.right = 'auto'; lc.style.width = (W + 2*pad) + 'px';
-      ctx.setTransform(DPR,0,0,DPR,0,0); lx.setTransform(DPR,0,0,DPR,pad*DPR,0);
-      const narrow = W < 700;
-      var lh = H*(narrow ? 0.6 : CFG.logoHeight), lw = lh*img.width/img.height;
-      if (lw > W*0.92) { lw = W*0.92; lh = lw*img.height/img.width; }
-      box = {x: (W-lw)/2, y: H - lh - H*CFG.logoBottom, w: lw, h: lh};
+      if (!W || !H) return;
+      S = Math.max(0.6, W / 360);   // échelle des traits, bulles, bateaux et textes
+      for (const c of [cl, cb]) { c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); }
+      scale();
+      let lw = W * CFG.logoWidth, lh = lw * img.height / img.width;
+      const maxH = H * (showHud ? 0.74 : 0.8);
+      if (lh > maxH) { lh = maxH; lw = lh * img.width / img.height; }
+      box = { x: (W - lw) / 2, y: H - lh - H * CFG.logoBottom, w: lw, h: lh };
+      drawLogo();
 
-      // v = 1 tout en haut, 0 là où la poussière commence, négatif en dessous (−texture = fin de la transition)
-      function zones(d, ow, s){
-        const isRose = i => { const [vr, vg, vb] = CFG.violet, [rr, rg, rb] = CFG.rose;
-          return (d[i]-rr)**2 + (d[i+1]-rg)**2 + (d[i+2]-rb)**2 < (d[i]-vr)**2 + (d[i+1]-vg)**2 + (d[i+2]-vb)**2; };
-        const wA = (box.y + lh*CFG.whaleBand[0])*s, wB = (box.y + lh*CFG.whaleBand[1])*s, tailB = (box.y + lh*0.36)*s;
-        const wTop = new Float32Array(ow).fill(-1);
-        for (let x = 0; x < ow; x++) for (let y = wA|0; y < wB; y++) { const i = (y*ow + x)*4; if (d[i+3] > 128 && isRose(i)) { wTop[x] = y; break; } }
-        return (x, y) => { const i = ((y|0)*ow + (x|0))*4, rose = isRose(i);
-          if (!rose && y < tailB) return {rose, v: 1 - (y - box.y*s)/(lh*CFG.tailCut*s)};
-          if (rose && y < wB && wTop[x|0] >= 0) return {rose, v: 1 - (y - wTop[x|0])/(lh*CFG.letterHeight*CFG.whaleCut*s)};
-          return {rose, v: -9}; };
-      }
-      const solidAlpha = v => v <= -CFG.texture ? 1 : v <= 0 ? 1 - 0.8*smooth(-CFG.texture, 0, v) : 0.2*(1 - smooth(0, 0.35, v));
-
-      // 1) le logo net, en couleurs pleines : il ne prend la texture qu'à l'approche de la poussière
-      const f = DPR, sw = Math.ceil(W*f), sh = Math.ceil(H*f);
-      solid = document.createElement("canvas"); solid.width = sw; solid.height = sh;
-      const sc = solid.getContext("2d", {willReadFrequently: true}); sc.drawImage(img, box.x*f, box.y*f, lw*f, lh*f);
-      const id = sc.getImageData(0, 0, sw, sh), sd = id.data, zs = zones(sd, sw, f);
-      for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) { const i = (y*sw + x)*4; if (sd[i+3] < 10) continue;
-        const z = zs(x, y); if (z.v > -CFG.texture) sd[i+3] *= solidAlpha(z.v); }
-      sc.putImageData(id, 0, 0);
-
-      // 2) les grains : seulement dans la transition (texture) et dans la poussière qui monte
+      // haut de la queue : c'est de là que partent les bulles
       const ow = Math.ceil(W), oh = Math.ceil(H);
-      const off = document.createElement("canvas"); off.width = ow; off.height = oh;
-      const o = off.getContext("2d", {willReadFrequently: true}); o.drawImage(img, box.x, box.y, lw, lh);
-      const d = o.getImageData(0, 0, ow, oh).data, z1 = zones(d, ow, 1);
-      const gap = narrow ? 1.6 : CFG.gap;
-      P = []; groups = {[ROSE]: [], [VIO]: []};   // le rose passe derrière la queue
-      for (let y = box.y; y < box.y + lh*0.62; y += gap) for (let x = box.x; x < box.x + lw; x += gap) {
-        const i = ((y|0)*ow + (x|0))*4; if (d[i+3] < 110) continue;
-        const z = z1(x, y); if (z.v <= -CFG.texture) continue;
-        const p = {hx: x, hy: y, l: d[i+3]/255 * smooth(-CFG.texture, 0, z.v), k: z.v > 0 ? smooth(0, 1, z.v) : 0,
-          s: (CFG.size[0] + Math.random()*(CFG.size[1]-CFG.size[0])) * (narrow ? 0.75 : 1),
-          ph: Math.random(), sp: 0.55 + Math.random()*0.9, w: Math.random()*6.283, f: 0.6 + Math.random()*2.4,
-          dx: Math.random(), dy: Math.random()};
-        P.push(p); groups[z.rose ? ROSE : VIO].push(p);
+      const off = document.createElement('canvas'); off.width = ow; off.height = oh;
+      const o = off.getContext('2d', { willReadFrequently: true }); o.drawImage(img, box.x, box.y, lw, lh);
+      const d = o.getImageData(0, 0, ow, oh).data;
+      emit = [];
+      for (let x = Math.ceil(box.x + lw * 0.2); x < box.x + lw * 0.72; x++) {
+        for (let y = Math.ceil(box.y); y < box.y + lh * 0.3; y++) { if (d[(y * ow + x) * 4 + 3] > 140) { emit.push([x, y]); break; } }
       }
-
-      // grains suivis par le viseur : 2 fixes, 4 qui s'envolent
-      const pick = (moving, y0, y1, x0, x1) => { const c = P.filter(p => (moving ? p.k > 0.35 : p.k === 0) &&
-          p.hy > box.y + box.h*y0 && p.hy < box.y + box.h*y1 && p.hx > box.x + box.w*x0 && p.hx < box.x + box.w*x1);
-        return c.length ? c[(Math.random()*c.length)|0] : null; };
-      // Saint-Gilles va du W de WHALE au haut de la queue, à gauche.
-      // Cap La Houssaye glisse du haut de la queue jusqu'au coin du E de WHALE ; La Réunion descend du haut du D au bas du g de Diving.
-      const glide = (x0, y0, x1, y1, period, ph) => ({hx: box.x + box.w*x0, hy: box.y + box.h*y0, k: 0, l: 1, sp: 1,
-        path: [box.x + box.w*x1, box.y + box.h*y1, period, ph]});
-      T = [glide(0.21, 0.57, 0.80, 0.96, 9, 0.1), glide(0.14, 0.47, 0.24, 0.07, 12, 0.6), glide(0.66, 0.03, 0.89, 0.45, 10.5, 0.25)];
-      if (T.some(p => !p)) T = T.filter(Boolean);
-      T.forEach(p => { p.sp = Math.min(p.sp, 0.7); });
     }
 
-    // position d'un grain à l'instant t (même calcul pour les grains et le viseur)
-    function pos(p, t){
-      let x = p.hx, y = p.hy, a = p.l;
-      if (p.path) {   // aller-retour doux entre deux endroits du logo
-        if (reduce) return {x, y, a};
-        const [x1, y1, period, ph] = p.path, u = (1 - Math.cos((t/period + ph)*6.283))/2;
-        return {x: x + (x1 - x)*u, y: y + (y1 - y)*u, a};
+    function drawLogo() { xl.clearRect(0, 0, W, H); xl.drawImage(img, box.x, box.y, box.w, box.h); }
+
+    /* ---------- bulles : minuscules au départ, elles grossissent en montant (la pression baisse)
+       et s'aplatissent en grossissant, comme de vraies bulles d'expiration ---------- */
+    function spawn(t, n) {
+      if (!emit.length) return;
+      for (let i = 0; i < n; i++) {
+        const [x, y] = emit[(Math.random() * emit.length) | 0];
+        B.push({ x0: x + rnd(-2, 2), y0: y - 1, t0: t + rnd(0, 0.5), life: rnd(4.5, 7.5),
+          big: Math.random() < 0.45 ? rnd(0.12, 0.3) : rnd(0.5, 1), w: rnd(0, 6.28), f: rnd(1.5, 3), dr: rnd(-1, 1) });
       }
-      if (p.k > 0 && !reduce) {
-        const c = (t*CFG.speed*p.sp + p.ph) % 1;
-        const travel = Math.pow(c, 2.2) * p.k;
-        y -= travel * H * CFG.rise * (0.35 + 0.65*p.dx);
-        x += travel * W * CFG.spread * (p.dy - 0.5) + Math.sin(c*6.283*1.5 + p.w) * CFG.wave * travel;
-        a *= Math.max(0, 1 - travel*1.15);
-        if (c < 0.05) a *= c/0.05;
+    }
+    function bubble(b, t) {
+      const u = (t - b.t0) / b.life; if (u < 0 || u > 1) return u <= 1;
+      const rise = box.y * 0.85 + box.h * 0.05;
+      const y = b.y0 - rise * Math.pow(u, 1.25);
+      const r = (0.4 + 5.6 * b.big * Math.pow(u, 1.35)) * S;             // 0,4 px au départ, jusqu'à ~6 px
+      const flat = sm(1.6 * S, 5.5 * S, r);                                // 0 = ronde, 1 = aplatie en chapeau
+      const x = b.x0 + b.dr * 14 * S * u + Math.sin(t * b.f + b.w) * (0.6 + 3.5 * flat) * S;
+      const wob = 1 + Math.sin(t * 9 + b.w) * 0.07 * flat;                 // la grosse bulle « respire »
+      const a = sm(0, 0.06, u) * (1 - sm(0.72, 1, u));
+      if (a < 0.02) return true;
+      if (r < 1.3 * S) {                                                   // toute petite : un simple point brillant
+        xb.fillStyle = `rgba(235,240,255,${0.75 * a})`; xb.beginPath(); xb.arc(x, y, r, 0, 6.283); xb.fill(); return true;
       }
-      return {x, y, a};
+      const rx = r * wob * (1 + 0.18 * flat), top = r * (1 - 0.4 * flat) / wob, bot = r * (1 - 0.85 * flat) / wob;
+      xb.save(); xb.translate(x, y); xb.rotate(Math.sin(t * b.f * 0.7 + b.w) * 0.15 * flat);
+      xb.beginPath(); xb.ellipse(0, 0, rx, top, 0, Math.PI, 2 * Math.PI);   // dôme, puis dessous presque plat
+      xb.bezierCurveTo(rx * 0.95, bot * 0.9, rx * 0.35, bot * (1 - 1.6 * flat), 0, bot * (1 - 1.7 * flat));
+      xb.bezierCurveTo(-rx * 0.35, bot * (1 - 1.6 * flat), -rx * 0.95, bot * 0.9, -rx, 0); xb.closePath();
+      // intérieur presque transparent, bord lumineux en haut et plus discret en bas
+      const g = xb.createLinearGradient(0, -top, 0, bot);
+      g.addColorStop(0, `rgba(255,255,255,${0.85 * a})`); g.addColorStop(0.55, `rgba(220,235,255,${0.35 * a})`); g.addColorStop(1, `rgba(190,215,255,${0.55 * a})`);
+      xb.fillStyle = `rgba(170,200,240,${0.07 * a})`; xb.fill();
+      xb.strokeStyle = g; xb.lineWidth = Math.max(0.5, 0.45 * S); xb.stroke();
+      xb.beginPath(); xb.ellipse(-rx * 0.32, -top * 0.52, rx * 0.22, top * 0.12, -0.45, 0, 6.283);   // petit reflet
+      xb.fillStyle = `rgba(255,255,255,${0.7 * a})`; xb.fill();
+      xb.restore();
+      return true;
     }
 
-    // lignes fines entre les points, crochets, coordonnées GPS qui défilent et nom du lieu dessous
-    function hud(t){
-      lx.clearRect(-pad, 0, W + 2*pad, H);
-      if (!showHud || T.length < 2) return;   // version compacte (pied de page) : sans les points GPS
-      const fs = phone ? 7 : W < 700 ? 9 : 11, pts = T.map(p => pos(p, t));
-      lx.textBaseline = "middle"; lx.lineWidth = 0.75;
-      const ink = a => `rgba(255,255,255,${a})`;   // texte et lignes en blanc, sans cadre
-      // tracé fin et plein, comme une route tirée au crayon sur une carte marine
-      for (let m = 0; m < pts.length; m++) { const A = pts[m], B = pts[(m + 1) % pts.length];
-        lx.strokeStyle = `rgba(255,255,255,${0.3*Math.min(A.a + 0.3, B.a + 0.3, 1)})`; lx.beginPath(); lx.moveTo(A.x, A.y); lx.lineTo(B.x, B.y); lx.stroke(); }
-      pts.forEach((q, n) => {
-        const pl = CFG.places[n], al = Math.min(1, q.a + 0.45); if (!pl || al < 0.1) return;
-        lx.fillStyle = ink(0.9*al); lx.fillRect(q.x - 1.5, q.y - 1.5, 3, 3);
-        lx.strokeStyle = ink(0.6*al); const s = 6;   // crochets [ ]
-        lx.beginPath(); lx.moveTo(q.x - s + 2, q.y - s); lx.lineTo(q.x - s, q.y - s); lx.lineTo(q.x - s, q.y + s); lx.lineTo(q.x - s + 2, q.y + s);
-        lx.moveTo(q.x + s - 2, q.y - s); lx.lineTo(q.x + s, q.y - s); lx.lineTo(q.x + s, q.y + s); lx.lineTo(q.x + s - 2, q.y + s); lx.stroke();
-        // les coordonnées bougent un peu avec le grain, autour du vrai lieu
-        const lat = pl.lat - (q.y - T[n].hy)/box.h*0.004, lon = pl.lon + (q.x - T[n].hx)/box.w*0.004;
-        const coords = `${Math.abs(lat).toFixed(4)}°S  ${lon.toFixed(4)}°E`;
-        lx.font = `${fs}px "IBM Plex Mono", ui-monospace, Menlo, monospace`;
-        const w1 = lx.measureText(coords).width;
-        let tx = Math.max(12, Math.min(q.x + 14, W - w1 - 12));
-        if (phone && pad > 40) {   // La Réunion et Saint-Gilles à gauche du logo, Cap La Houssaye à droite, reliés par un trait fin
-          const right = T[n].hx > box.x + box.w/2;   // le lieu s'écrit du côté où se trouve son point
-          tx = right ? Math.min(box.x + box.w + 10, W + pad - w1 - 2) : Math.max(box.x - 10 - w1, -pad + 2);
-          lx.strokeStyle = ink(0.22*al); lx.beginPath(); lx.moveTo(q.x + (right ? 8 : -8), q.y); lx.lineTo(right ? tx - 3 : tx + w1 + 3, q.y); lx.stroke();
+    /* ---------- les trois bateaux GPS ---------- */
+    function at(f, tt) {
+      const [x0, y0, x1, y1] = f.path, th = (tt / CFG.period + f.ph) * 6.283;
+      const u = (1 - Math.cos(th)) / 2, v = Math.sin(th);
+      const X0 = box.x + box.w * x0, Y0 = box.y + box.h * y0, X1 = box.x + box.w * x1, Y1 = box.y + box.h * y1;
+      const base = Math.atan2(Y1 - Y0, X1 - X0);
+      // le bateau fait demi-tour en douceur à chaque bout de son trajet
+      return { f, u, x: X0 + (X1 - X0) * u, y: Y0 + (Y1 - Y0) * u, base, ang: base + Math.PI * (1 - sm(-0.3, 0.3, v)) };
+    }
+    function fleet(t) {
+      const F = CFG.places, pts = F.map(f => at(f, t));
+      xb.lineCap = 'round';
+      // sillage : la trace reste sur l'eau là où le bateau est passé, s'élargit et s'efface
+      if (!reduce) F.forEach(f => {
+        const N = 44, tr = [];
+        for (let k = 0; k <= N; k++) { const age = k / N * CFG.wake, q = at(f, t - age); tr.push([q.x, q.y, age, q.base]); }
+        for (let k = 0; k < N; k++) {
+          const [xa, ya, age, base] = tr[k], [xc, yc, age2] = tr[k + 1], fade = Math.pow(1 - age / CFG.wake, 1.6);
+          const nx = -Math.sin(base), ny = Math.cos(base), oa = (1.6 + age * 1.5) * S, oc = (1.6 + age2 * 1.5) * S;
+          xb.strokeStyle = `rgba(90,225,225,${0.8 * fade})`; xb.lineWidth = 1.1;
+          for (const sg of [-1, 1]) { xb.beginPath(); xb.moveTo(xa + nx * oa * sg, ya + ny * oa * sg); xb.lineTo(xc + nx * oc * sg, yc + ny * oc * sg); xb.stroke(); }
+          if (age < CFG.wake * 0.45) {   // écume blanche juste derrière le bateau
+            xb.strokeStyle = `rgba(255,255,255,${0.65 * Math.pow(1 - age / (CFG.wake * 0.45), 1.3)})`; xb.lineWidth = 1.5;
+            xb.beginPath(); xb.moveTo(xa, ya); xb.lineTo(xc, yc); xb.stroke();
+          }
         }
-        lx.shadowColor = 'rgba(13,33,55,0.9)'; lx.shadowBlur = 4;   // ombre douce à la place du cadre gris
-        lx.fillStyle = ink(0.62*al); lx.fillText(coords, tx, q.y - fs*0.65);
-        lx.font = `500 ${fs}px "IBM Plex Mono", ui-monospace, Menlo, monospace`;
-        lx.fillStyle = ink(0.92*al); lx.fillText(pl.name.toUpperCase(), tx, q.y + fs*0.75);
-        lx.shadowBlur = 0;
+      });
+      // triangle fin et plein entre les trois bateaux, comme une route tirée au crayon sur une carte marine
+      xb.strokeStyle = 'rgba(255,255,255,.3)'; xb.lineWidth = 0.75;
+      xb.beginPath(); pts.forEach((q, k) => (k ? xb.lineTo(q.x, q.y) : xb.moveTo(q.x, q.y))); xb.closePath(); xb.stroke();
+      const fs = Math.max(7, 7.5 * S), font = '"IBM Plex Mono", ui-monospace, Menlo, monospace';
+      pts.forEach(q => {
+        // petite coque blanche vue de dessus, comme le curseur d'un GPS
+        const L = 6.5 * S, wd = 2.8 * S;
+        xb.save(); xb.translate(q.x, q.y); xb.rotate(q.ang);
+        xb.beginPath(); xb.moveTo(L, 0); xb.quadraticCurveTo(L * 0.2, -wd * 1.15, -L * 0.75, -wd * 0.8);
+        xb.lineTo(-L * 0.75, wd * 0.8); xb.quadraticCurveTo(L * 0.2, wd * 1.15, L, 0); xb.closePath();
+        xb.shadowColor = 'rgba(13,33,55,.95)'; xb.shadowBlur = 5; xb.fillStyle = 'rgba(255,255,255,.97)'; xb.fill(); xb.shadowBlur = 0;
+        xb.restore();
+        // coordonnées qui bougent un peu avec le bateau, autour du vrai lieu, et nom du lieu dessous
+        const [x0, y0, x1, y1] = q.f.path, lat = q.f.lat - (y1 - y0) * q.u * 0.004, lon = q.f.lon + (x1 - x0) * q.u * 0.004;
+        const coords = `${Math.abs(lat).toFixed(4)}°S  ${lon.toFixed(4)}°E`;
+        xb.font = `${fs}px ${font}`; xb.textAlign = 'left'; xb.textBaseline = 'alphabetic';
+        const w1 = xb.measureText(coords).width, fits = q.x + 11 * S + w1 <= W - 4;
+        // près du bord droit, le texte passe au-dessus du bateau au lieu de déborder ou de toucher un autre texte
+        const tx = fits ? q.x + 11 * S : W - 4 - w1, ty = fits ? q.y : q.y - 17 * S;
+        xb.shadowColor = 'rgba(13,33,55,1)'; xb.shadowBlur = 5;
+        for (let k = 0; k < 2; k++) {   // deux passes : ombre plus dense, lisible même sur le rose
+          xb.font = `${fs}px ${font}`; xb.fillStyle = 'rgba(255,255,255,.72)'; xb.fillText(coords, tx, ty - fs * 0.35);
+          xb.font = `500 ${fs}px ${font}`; xb.fillStyle = 'rgba(255,255,255,.96)'; xb.fillText(q.f.name.toUpperCase(), tx, ty + fs * 0.95);
+        }
+        xb.shadowBlur = 0;
       });
     }
 
-    function frame(now){
+    function frame(now) {
       if (cancelled || !(running && visible)) return;
-      requestAnimationFrame(frame);
-      const t = (now - t0)/1000;
-      // Sur téléphone, le navigateur peut vider le dessin quand la page passe en arrière-plan : l'échelle est alors
-      // remise à zéro et le logo se redessinait tout petit, décalé à gauche. On la repose donc à chaque image.
-      ctx.setTransform(DPR,0,0,DPR,0,0); lx.setTransform(DPR,0,0,DPR,pad*DPR,0);
-      ctx.clearRect(0, 0, W, H);
-      ctx.drawImage(solid, 0, 0, W, H);
-      for (const key in groups) {
-        ctx.fillStyle = key;
-        for (const p of groups[key]) {
-          const q = pos(p, t);
-          const a = q.a * (1 - CFG.shimmer + CFG.shimmer*Math.sin(t*p.f + p.w));   // grain qui scintille
-          if (a < 0.03) continue;
-          ctx.globalAlpha = a; ctx.fillRect(q.x, q.y, p.s, p.s);
-        }
+      if (!reduce) requestAnimationFrame(frame);
+      if (!box) return;
+      const t = (now - t0) / 1000;
+      // Sur téléphone, le navigateur peut vider le dessin quand la page passe en arrière-plan : on repose l'échelle
+      // et on redessine le logo à chaque image, sinon il réapparaissait tout petit, décalé à gauche.
+      scale(); drawLogo();
+      xb.clearRect(0, 0, W, H);
+      if (!reduce) {
+        // un filet régulier de bulles + une expiration (un bouquet de bulles) toutes les 4 à 5 s
+        const dt = Math.min(0.1, t - (lastT || t)); lastT = t;
+        const k = showHud ? 1 : 0.5;
+        if (Math.random() < dt * CFG.bubbleRate * k) spawn(t, 1);
+        if (t > nextPuff) { spawn(t, Math.round(CFG.puff[0] * k)); nextPuff = t + rnd(CFG.puff[1], CFG.puff[2]); }
+        B = B.filter(b => bubble(b, t));
       }
-      ctx.globalAlpha = 1;
-      hud(t);
+      if (showHud) fleet(reduce ? 0 : t);
     }
 
-    function resume(){ if (running && visible && box) requestAnimationFrame(frame); }
+    function resume() { if (running && visible && box) requestAnimationFrame(frame); }
     const io = new IntersectionObserver(([e]) => { const w = visible; visible = e.isIntersecting; if (visible && !w) resume(); });
     io.observe(host);
     const onVis = () => { const w = running; running = !document.hidden; if (running && !w) resume(); };
-    document.addEventListener("visibilitychange", onVis);
+    document.addEventListener('visibilitychange', onVis);
     let rt;
-    const onResize = () => { clearTimeout(rt); rt = setTimeout(() => img.complete && build(), 150); };
-    window.addEventListener("resize", onResize);
+    const onResize = () => { clearTimeout(rt); rt = setTimeout(() => { if (img.complete) { build(); if (reduce) resume(); } }, 150); };
+    window.addEventListener('resize', onResize);
     const onRestore = () => { if (img.complete) { build(); resume(); } };
-    cv.addEventListener("contextrestored", onRestore);
+    cl.addEventListener('contextrestored', onRestore);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!cancelled && reduce) resume(); });
     return () => {
       cancelled = true; running = false;
       io.disconnect(); clearTimeout(rt);
-      document.removeEventListener("visibilitychange", onVis);
-      window.removeEventListener("resize", onResize);
-      cv.removeEventListener("contextrestored", onRestore);
+      document.removeEventListener('visibilitychange', onVis);
+      window.removeEventListener('resize', onResize);
+      cl.removeEventListener('contextrestored', onRestore);
     };
   }, []);
 
   return (
-    <>
-      <div className={`${styles.wrap} ${className}`} ref={hostRef} role="img" aria-label="Whale Diving">
-        <canvas ref={plogoRef} className={styles.canvas} aria-hidden="true" />
-        <canvas ref={linesRef} className={styles.canvas} aria-hidden="true" />
-      </div>
-    </>
+    <div className={`${styles.wrap} ${showHud ? '' : styles.compact} ${className}`} ref={hostRef} role="img" aria-label="Whale Diving">
+      <canvas ref={logoRef} className={styles.canvas} aria-hidden="true" />
+      <canvas ref={fxRef} className={styles.canvas} aria-hidden="true" />
+    </div>
   );
 }
