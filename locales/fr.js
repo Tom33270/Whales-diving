@@ -46,13 +46,6 @@ const fr = {
         price: 'À partir de 90€',
       },
       {
-        slug: 'exploration',
-        emoji: '🌊',
-        title: 'Exploration encadrée',
-        description: `Explorez les plus beaux sites de plongée de La Réunion, en petits groupes et encadré par un moniteur diplômé d'État.`,
-        price: 'À partir de 65€',
-      },
-      {
         slug: 'formations',
         emoji: '📋',
         title: 'Formations',
@@ -66,6 +59,13 @@ const fr = {
         description: `Dauphins toute l'année et Baleines de juillet à septembre Sorties avec mise à l'eau dans le respect des animaux.`,
         price: 'À partir de 90€',
       },
+      {
+        slug: 'exploration',
+        emoji: '🌊',
+        title: 'Exploration encadrée',
+        description: `Explorez les plus beaux sites de plongée de La Réunion, en petits groupes et encadré par un moniteur diplômé d'État.`,
+        price: 'À partir de 65€',
+      },
     ],
   },
 
@@ -77,26 +77,10 @@ const fr = {
     note2: 'Tarifs en vigueur · Certification incluse dans les formations · Matériel fourni',
     categories: [
       {
-        title: 'Sortie Cétacés',
-        rows: [
-          { label: 'Basse saison · dauphins · 2h30 · 6 pers. max · par personne', price: '90€' },
-          { label: 'Haute saison baleines · juil.–sept. · 3h · 6 pers. max · sortie privée possible', price: '120€' },
-        ],
-      },
-      {
         title: 'Baptême & Initiation',
         rows: [
           { label: 'Baptême · 20-30 min · 6m max · Découverte de la plongée', price: '90€' },
           { label: "Initiation · 40-50 min · 6m max · alternative au baptême · compte comme la 1re plongée de votre PE12 ou de votre Niveau 1", price: '120€' },
-        ],
-      },
-      {
-        title: 'Exploration encadrée',
-        rows: [
-          { label: '1 plongée', price: '65€' },
-          { label: '3 plongées', price: '180€' },
-          { label: '6 plongées', price: '345€' },
-          { label: '10 plongées', price: '550€' },
         ],
       },
       {
@@ -109,6 +93,22 @@ const fr = {
           { label: 'Plongeur Autonome 20m (PA20) · 6 plongées  · certification + cours théoriques inclus', price: '480€' }, 
           { label: 'Nitrox Simple · 2 plongées · air enrichi  · certification + cours théoriques inclus', price: '180€' },
           { label: "Niveau 3 · plongeur autonome 60m · contactez-nous pour plus d'informations", price: 'Sur demande' },
+        ],
+      },
+      {
+        title: 'Sortie Cétacés',
+        rows: [
+          { label: 'Basse saison · dauphins · 2h30 · 6 pers. max · par personne', price: '90€' },
+          { label: 'Haute saison baleines · juil.–sept. · 3h · 6 pers. max · sortie privée possible', price: '120€' },
+        ],
+      },
+      {
+        title: 'Exploration encadrée',
+        rows: [
+          { label: '1 plongée', price: '65€' },
+          { label: '3 plongées', price: '180€' },
+          { label: '6 plongées', price: '345€' },
+          { label: '10 plongées', price: '550€' },
         ],
       },
     ],

@@ -46,13 +46,6 @@ const es = {
         price: 'Desde 90€',
       },
       {
-        slug: 'exploration',
-        emoji: '🌊',
-        title: 'Exploración guiada',
-        description: `Explora los mejores sitios de buceo de La Reunión, en grupos pequeños y con un monitor titulado de Estado.`,
-        price: 'Desde 65€',
-      },
-      {
         slug: 'formations',
         emoji: '📋',
         title: 'Formaciones',
@@ -66,6 +59,13 @@ const es = {
         description: `Delfines todo el año y ballenas de julio a septiembre. Salidas con inmersión, respetando a los animales.`,
         price: 'Desde 90€',
       },
+      {
+        slug: 'exploration',
+        emoji: '🌊',
+        title: 'Exploración guiada',
+        description: `Explora los mejores sitios de buceo de La Reunión, en grupos pequeños y con un monitor titulado de Estado.`,
+        price: 'Desde 65€',
+      },
     ],
   },
 
@@ -77,26 +77,10 @@ const es = {
     note2: 'Precios vigentes · Certificación incluida en las formaciones · Material incluido',
     categories: [
       {
-        title: 'Salidas con cetáceos',
-        rows: [
-          { label: 'Temporada baja · delfines · 2h30 · 6 personas máx. · por persona', price: '90€' },
-          { label: 'Temporada de ballenas · jul.–sept. · 3h · 6 personas máx. · salida privada posible', price: '120€' },
-        ],
-      },
-      {
         title: 'Bautismo e Iniciación',
         rows: [
           { label: 'Bautismo · 20-30 min · 6m máx. · Descubrimiento del buceo', price: '90€' },
           { label: 'Iniciación · 40-50 min · 6m máx. · alternativa al bautismo · cuenta como la 1.ª inmersión de tu PE12 o de tu Nivel 1', price: '120€' },
-        ],
-      },
-      {
-        title: 'Exploración guiada',
-        rows: [
-          { label: '1 inmersión', price: '65€' },
-          { label: '3 inmersiones', price: '180€' },
-          { label: '6 inmersiones', price: '345€' },
-          { label: '10 inmersiones', price: '550€' },
         ],
       },
       {
@@ -109,6 +93,22 @@ const es = {
           { label: 'Buceador Autónomo 20m (PA20) · 6 inmersiones · certificación + clases teóricas incluidas', price: '480€' },
           { label: 'Nitrox · 2 inmersiones · aire enriquecido · certificación + clases teóricas incluidas', price: '180€' },
           { label: 'Nivel 3 · buceador autónomo 60m · contáctanos para más información', price: 'Bajo petición' },
+        ],
+      },
+      {
+        title: 'Salidas con cetáceos',
+        rows: [
+          { label: 'Temporada baja · delfines · 2h30 · 6 personas máx. · por persona', price: '90€' },
+          { label: 'Temporada de ballenas · jul.–sept. · 3h · 6 personas máx. · salida privada posible', price: '120€' },
+        ],
+      },
+      {
+        title: 'Exploración guiada',
+        rows: [
+          { label: '1 inmersión', price: '65€' },
+          { label: '3 inmersiones', price: '180€' },
+          { label: '6 inmersiones', price: '345€' },
+          { label: '10 inmersiones', price: '550€' },
         ],
       },
     ],

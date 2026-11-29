@@ -171,6 +171,9 @@ export default function AnimatedLogo({ className = '', showHud = true }) {
       if (cancelled || !(running && visible)) return;
       requestAnimationFrame(frame);
       const t = (now - t0)/1000;
+      // Sur téléphone, le navigateur peut vider le dessin quand la page passe en arrière-plan : l'échelle est alors
+      // remise à zéro et le logo se redessinait tout petit, décalé à gauche. On la repose donc à chaque image.
+      ctx.setTransform(DPR,0,0,DPR,0,0); lx.setTransform(DPR,0,0,DPR,pad*DPR,0);
       ctx.clearRect(0, 0, W, H);
       ctx.drawImage(solid, 0, 0, W, H);
       for (const key in groups) {
@@ -194,11 +197,14 @@ export default function AnimatedLogo({ className = '', showHud = true }) {
     let rt;
     const onResize = () => { clearTimeout(rt); rt = setTimeout(() => img.complete && build(), 150); };
     window.addEventListener("resize", onResize);
+    const onRestore = () => { if (img.complete) { build(); resume(); } };
+    cv.addEventListener("contextrestored", onRestore);
     return () => {
       cancelled = true; running = false;
       io.disconnect(); clearTimeout(rt);
       document.removeEventListener("visibilitychange", onVis);
       window.removeEventListener("resize", onResize);
+      cv.removeEventListener("contextrestored", onRestore);
     };
   }, []);
 

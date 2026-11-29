@@ -46,13 +46,6 @@ const en = {
         price: 'From €90',
       },
       {
-        slug: 'exploration',
-        emoji: '🌊',
-        title: 'Guided Exploration',
-        description: `Explore the best dive sites of Réunion Island in small groups, guided by a state-certified instructor.`,
-        price: 'From €65',
-      },
-      {
         slug: 'formations',
         emoji: '📋',
         title: 'Courses',
@@ -66,6 +59,13 @@ const en = {
         description: `Dolphins all year round and humpback whales from July to September. In-water encounters with respect for the animals.`,
         price: 'From €90',
       },
+      {
+        slug: 'exploration',
+        emoji: '🌊',
+        title: 'Guided Exploration',
+        description: `Explore the best dive sites of Réunion Island in small groups, guided by a state-certified instructor.`,
+        price: 'From €65',
+      },
     ],
   },
 
@@ -77,26 +77,10 @@ const en = {
     note2: 'Current prices · Certification included in courses · Equipment provided',
     categories: [
       {
-        title: 'Whale & Dolphin Trips',
-        rows: [
-          { label: 'Low season · dolphins · 2h30 · 6 people max · per person', price: '€90' },
-          { label: 'Whale season · Jul–Sep · 3h · 6 people max · private trip possible', price: '€120' },
-        ],
-      },
-      {
         title: 'Discovery & First Dive',
         rows: [
           { label: 'Discovery dive · 20-30 min · 6m max · Try scuba diving', price: '€90' },
           { label: 'First dive (initiation) · 40-50 min · 6m max · alternative to the discovery dive · counts as the first dive of your PE12 or Level 1', price: '€120' },
-        ],
-      },
-      {
-        title: 'Guided Exploration',
-        rows: [
-          { label: '1 dive', price: '€65' },
-          { label: '3 dives', price: '€180' },
-          { label: '6 dives', price: '€345' },
-          { label: '10 dives', price: '€550' },
         ],
       },
       {
@@ -109,6 +93,22 @@ const en = {
           { label: 'Autonomous Diver 20m (PA20) · 6 dives · certification + theory included', price: '€480' },
           { label: 'Nitrox · 2 dives · enriched air · certification + theory included', price: '€180' },
           { label: 'Level 3 · autonomous diver 60m · contact us for more information', price: 'On request' },
+        ],
+      },
+      {
+        title: 'Whale & Dolphin Trips',
+        rows: [
+          { label: 'Low season · dolphins · 2h30 · 6 people max · per person', price: '€90' },
+          { label: 'Whale season · Jul–Sep · 3h · 6 people max · private trip possible', price: '€120' },
+        ],
+      },
+      {
+        title: 'Guided Exploration',
+        rows: [
+          { label: '1 dive', price: '€65' },
+          { label: '3 dives', price: '€180' },
+          { label: '6 dives', price: '€345' },
+          { label: '10 dives', price: '€550' },
         ],
       },
     ],
