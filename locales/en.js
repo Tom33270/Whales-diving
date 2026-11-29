@@ -9,8 +9,9 @@ const en = {
   },
 
   hero: {
-    noel_title: 'Give a dive for Christmas.',
-    noel_text: 'Gift voucher ready in 10 minutes',
+    gift_noel: 'Give an ocean experience for Christmas.',
+    gift_title: 'Give an ocean experience.',
+    gift_text: 'Gift voucher ready in 10 minutes',
     title: 'Dive into\nthe extraordinary',
     subtitle:
       'Dive centre in Saint-Gilles-les-Bains: first dives, courses and dolphin trips with a state-certified instructor.',

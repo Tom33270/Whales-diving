@@ -7,7 +7,7 @@ import AnimatedLogo from './AnimatedLogo';
 
 export default function Hero() {
   const { t, lang } = useLang();
-  // Bandeau bons cadeaux de Noël : affiché jusqu'au 24 décembre inclus, puis il disparaît tout seul
+  // Bouton bon cadeau : permanent. Jusqu'au 24 décembre inclus il parle de Noël, ensuite le texte change tout seul.
   const [noel, setNoel] = useState(false);
   useEffect(() => { setNoel(new Date() < new Date('2026-12-25T00:00:00+04:00')); }, []);
 
@@ -22,13 +22,10 @@ export default function Hero() {
           ))}
         </h1>
         <p className={styles.subtitle}>{t('hero.subtitle')}</p>
-        {noel && (
-          <a href={waUrl('cadeau', lang)} target="_blank" rel="noopener noreferrer" className={styles.noel}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4" rx="1" /><path d="M5 12v8.500h14V12M12 8v12.500M12 8c-1.500-3.500-5-4-5-1.800C7 7.500 9.500 8 12 8zM12 8c1.500-3.500 5-4 5-1.800C17 7.500 14.500 8 12 8z" /></svg>
-            <span><strong>{t('hero.noel_title')}</strong> {t('hero.noel_text')}</span>
-            <span className={styles.noel__arrow} aria-hidden="true">→</span>
-          </a>
-        )}
+        <a href={waUrl('cadeau', lang)} target="_blank" rel="noopener noreferrer" className={styles.noel}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4" rx="1" /><path d="M5 12v8.500h14V12M12 8v12.500M12 8c-1.500-3.500-5-4-5-1.800C7 7.500 9.500 8 12 8zM12 8c1.500-3.500 5-4 5-1.800C17 7.500 14.500 8 12 8z" /></svg>
+          <span><strong>{noel ? t('hero.gift_noel') : t('hero.gift_title')}</strong> {t('hero.gift_text')}</span>
+        </a>
         <div className={styles.ctas}>
           <a href="tel:+262693873336"  className={`${styles.btn} ${styles.btn__primary}`}>
   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">

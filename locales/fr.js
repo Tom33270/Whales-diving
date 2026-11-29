@@ -9,8 +9,9 @@ const fr = {
   },
 
   hero: {
-    noel_title: 'Offrez une plongée à Noël.',
-    noel_text: 'Bon cadeau prêt en 10 minutes',
+    gift_noel: 'Offrez une expérience en mer à Noël.',
+    gift_title: 'Offrez une expérience en mer.',
+    gift_text: 'Bon cadeau prêt en 10 minutes',
     title: 'Plongez dans\nl\'extraordinaire',
     subtitle:
       `Centre de plongée à Saint-Gilles-les-Bains : baptêmes, formations et sorties dauphins avec un moniteur diplômé d'État.`,

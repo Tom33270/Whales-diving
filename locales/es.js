@@ -9,8 +9,9 @@ const es = {
   },
 
   hero: {
-    noel_title: 'Regala una inmersión en Navidad.',
-    noel_text: 'Bono regalo listo en 10 minutos',
+    gift_noel: 'Regala una experiencia en el mar en Navidad.',
+    gift_title: 'Regala una experiencia en el mar.',
+    gift_text: 'Bono regalo listo en 10 minutos',
     title: 'Sumérgete en\nlo extraordinario',
     subtitle:
       'Centro de buceo en Saint-Gilles-les-Bains: bautismos, formaciones y salidas con delfines con un monitor titulado de Estado.',

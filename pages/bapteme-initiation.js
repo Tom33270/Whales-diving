@@ -34,6 +34,21 @@ export default function BaptemeInitiation() {
       <main>
         <ActivityIntro c={c} />
 
+        {/* Questions des débutants : réponses de Paco (29/11) */}
+        <section className={styles.faq}>
+          <div className={styles.container}>
+            <h2 className={styles.section__title}>{c.faqTitle}</h2>
+            <div className={styles.faq__list}>
+              {c.faq.map(([q, r], i) => (
+                <details key={i} className={styles.faq__item} open={i === 0}>
+                  <summary>{q}</summary>
+                  <p>{r}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className={`${styles.pricing} ${styles.section__alt}`}>
           <div className={styles.container}>
             <p className={styles.eyebrow}>{common.pricing}</p>
