@@ -113,8 +113,8 @@ export default function AnimatedLogo({ className = '', showHud = true }) {
           p.hy > box.y + box.h*y0 && p.hy < box.y + box.h*y1 && p.hx > box.x + box.w*x0 && p.hx < box.x + box.w*x1);
         return c.length ? c[(Math.random()*c.length)|0] : null; };
       // La Réunion : point fixe sur le logo · Saint-Gilles : s'envole du haut de WHALE · Cap La Houssaye : s'envole de la queue
-      const fixed = {hx: box.x + box.w*0.22, hy: box.y + box.h*0.70, k: 0, l: 1};
-      T = [fixed, pick(true, 0.38, 0.47, 0.3, 0.6), pick(true, 0, 0.1, 0.6, 0.8)];
+      const fixed = {hx: box.x + box.w*0.74, hy: box.y + box.h*0.80, k: 0, l: 1};   // en bas à droite : le triangle s'ouvre sur toute la largeur du logo
+      T = [fixed, pick(true, 0.38, 0.47, 0.1, 0.3), pick(true, 0, 0.1, 0.6, 0.8)];
       if (T.some(p => !p)) T = T.filter(Boolean);
       T.forEach(p => { p.sp = Math.min(p.sp, 0.7); });
     }
@@ -155,7 +155,7 @@ export default function AnimatedLogo({ className = '', showHud = true }) {
         const w1 = lx.measureText(coords).width;
         let tx = Math.max(12, Math.min(q.x + 14, W - w1 - 12));
         if (phone && pad > 40) {   // La Réunion et Saint-Gilles à gauche du logo, Cap La Houssaye à droite, reliés par un trait fin
-          const right = n === 2;
+          const right = T[n].hx > box.x + box.w/2;   // le lieu s'écrit du côté où se trouve son point
           tx = right ? Math.min(box.x + box.w + 10, W + pad - w1 - 2) : Math.max(box.x - 10 - w1, -pad + 2);
           lx.strokeStyle = ink(0.35*al); lx.beginPath(); lx.moveTo(q.x + (right ? 8 : -8), q.y); lx.lineTo(right ? tx - 3 : tx + w1 + 3, q.y); lx.stroke();
         }
