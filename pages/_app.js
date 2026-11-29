@@ -111,8 +111,8 @@ export default function App({ Component, pageProps }) {
               },
               "geo": {
                 "@type": "GeoCoordinates",
-                "latitude": -21.0554,
-                "longitude": 55.2231
+                "latitude": -21.0556922,
+                "longitude": 55.2235753
               },
               "sameAs": [
                 "https://www.instagram.com/whale.diving/"
