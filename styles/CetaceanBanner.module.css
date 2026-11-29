@@ -235,3 +235,6 @@
 }
 
 .fact__icon, .rule__icon, .route__whale { color: #fff; }
+
+/* Bloc C.A.P. centré : titre, icônes et phrase sur le même axe */
+.cap .cap__title, .cap .cap__note { text-align: center; }
