@@ -3,10 +3,10 @@
 
 const fr = {
   common: {
-    call: '📞 Appeler Paco',
-    whatsapp: '💬 WhatsApp',
+    call: 'Appeler Paco',
+    whatsapp: 'WhatsApp',
     reserve: 'Réserver',
-    bookWhatsapp: '💬 Réserver sur WhatsApp',
+    bookWhatsapp: 'Réserver sur WhatsApp',
     back: '← Voir toutes les activités',
     pricing: 'Tarifs',
     perDive: '/plongée',
@@ -112,7 +112,7 @@ const fr = {
       ['🗣️', 'Cours en français,', 'anglais ou espagnol'],
     ],
     chooseTitle: 'Choisissez votre formation',
-    labels: { pourQui: 'Pour qui', apprendre: 'Vous apprenez', inclus: 'Inclus', equivalent: 'Équivalent', reserve: '💬 Réserver cette formation' },
+    labels: { pourQui: 'Pour qui', apprendre: 'Vous apprenez', inclus: 'Inclus', equivalent: 'Équivalent', reserve: 'Réserver cette formation' },
     items: {
       n1: {
         title: 'Niveau 1 / Open Water 20m', duration: '5 plongées',
@@ -162,10 +162,10 @@ const fr = {
 
 const en = {
   common: {
-    call: '📞 Call Paco',
-    whatsapp: '💬 WhatsApp',
+    call: 'Call Paco',
+    whatsapp: 'WhatsApp',
     reserve: 'Book',
-    bookWhatsapp: '💬 Book on WhatsApp',
+    bookWhatsapp: 'Book on WhatsApp',
     back: '← See all activities',
     pricing: 'Pricing',
     perDive: '/dive',
@@ -271,7 +271,7 @@ const en = {
       ['🗣️', 'Taught in French,', 'English or Spanish'],
     ],
     chooseTitle: 'Choose your course',
-    labels: { pourQui: 'For whom', apprendre: 'You learn', inclus: 'Included', equivalent: 'Equivalent', reserve: '💬 Book this course' },
+    labels: { pourQui: 'For whom', apprendre: 'You learn', inclus: 'Included', equivalent: 'Equivalent', reserve: 'Book this course' },
     items: {
       n1: {
         title: 'Level 1 / Open Water 20m', duration: '5 dives',
@@ -321,10 +321,10 @@ const en = {
 
 const es = {
   common: {
-    call: '📞 Llamar a Paco',
-    whatsapp: '💬 WhatsApp',
+    call: 'Llamar a Paco',
+    whatsapp: 'WhatsApp',
     reserve: 'Reservar',
-    bookWhatsapp: '💬 Reservar por WhatsApp',
+    bookWhatsapp: 'Reservar por WhatsApp',
     back: '← Ver todas las actividades',
     pricing: 'Precios',
     perDive: '/inmersión',
@@ -430,7 +430,7 @@ const es = {
       ['🗣️', 'Clases en francés,', 'inglés o español'],
     ],
     chooseTitle: 'Elige tu formación',
-    labels: { pourQui: 'Para quién', apprendre: 'Aprendes', inclus: 'Incluido', equivalent: 'Equivalente', reserve: '💬 Reservar esta formación' },
+    labels: { pourQui: 'Para quién', apprendre: 'Aprendes', inclus: 'Incluido', equivalent: 'Equivalente', reserve: 'Reservar esta formación' },
     items: {
       n1: {
         title: 'Nivel 1 / Open Water 20m', duration: '5 inmersiones',

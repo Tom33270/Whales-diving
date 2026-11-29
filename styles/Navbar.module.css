@@ -302,3 +302,6 @@
     margin-left: 0.5rem;
   }
 }
+
+.mobileCta svg { vertical-align: -3px; margin-right: 0.3em; }
+.ctaBtn svg { vertical-align: -2px; margin-right: 0.35em; }

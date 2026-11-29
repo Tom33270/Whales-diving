@@ -7,6 +7,7 @@ import { useLang } from '../context/LangContext';
 import activites from '../locales/activites';
 import { ActivityHero, ActivityIntro, BackLink, WhatsappBtn } from '../components/activity/ActivityParts';
 import styles from '../styles/ActivityDetail.module.css';
+import { PhoneIcon } from '../components/BrandIcons';
 
 export default function Cetaces() {
   const { tarifs, contact } = content;
@@ -66,8 +67,8 @@ export default function Cetaces() {
               ))}
             </div>
             <div className={styles.pricing__cta}>
-              <a href={contact.telephone_url} className={`${styles.btn} ${styles.btn__primary}`}>{ico(common.call)}</a>
-              <WhatsappBtn>{ico(common.whatsapp)}</WhatsappBtn>
+              <a href={contact.telephone_url} className={`${styles.btn} ${styles.btn__primary}`}><PhoneIcon />{common.call}</a>
+              <WhatsappBtn>{common.whatsapp}</WhatsappBtn>
             </div>
           </div>
         </section>
