@@ -248,7 +248,7 @@
 }
 
 /* Responsive */
-@media (max-width: 900px) {
+@media (max-width: 940px) {
   .nav,
   .right {
     display: none;
@@ -307,7 +307,7 @@
 .ctaBtn svg { vertical-align: -2px; margin-right: 0.35em; }
 
 /* Tablette / petit ordinateur : 7 onglets (avec Shop), on resserre pour garder le bouton Contact visible */
-@media (min-width: 901px) and (max-width: 1180px) {
+@media (min-width: 941px) and (max-width: 1180px) {
   .inner { gap: 1rem; }
   .nav { gap: 1rem; }
   .navLink { font-size: 0.78rem; letter-spacing: 0.03em; }
