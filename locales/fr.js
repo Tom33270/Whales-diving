@@ -81,14 +81,14 @@ const fr = {
         title: 'Baptême & Initiation',
         rows: [
           { label: 'Baptême · 20-30 min · 6m max · seul avec Paco', price: '90€' },
-          { label: "Initiation · 40-50 min · 6m max · à 2 ou à plusieurs · compte comme la 1re plongée de votre PE12 ou de votre Niveau 1", price: '120€' },
+          { label: "Initiation · 40-50 min · 6m max · à 2 ou à plusieurs · compte comme la 1re plongée de votre PE12 ou de votre Niveau 1", price: '120€', star: "* Première immersion : toujours seul avec votre moniteur." },
         ],
       },
       {
         title: 'Formations',
         rows: [
-          { label: 'Plongeur Encadré 12m (PE12) · 3 plongées  · certification + cours théoriques inclus', price: '270€' },
-          { label: 'Niveau 1 (PE20) / Open Water 20m · 5 plongées · certification + cours théoriques inclus', price: '450€' },
+          { label: 'Plongeur Encadré 12m (PE12) · 3 plongées  · certification + cours théoriques inclus', price: '270€', star: "* Première immersion : toujours seul avec votre moniteur." },
+          { label: 'Niveau 1 (PE20) / Open Water 20m · 5 plongées · certification + cours théoriques inclus', price: '450€', star: "* Première immersion : toujours seul avec votre moniteur." },
           { label: 'Niveau 2 (PA20 + PE40) · 10 plongées · certification + carnet de plongée inclus', price: '800€' },
           { label: 'Plongeur Autonome 20m (PA20) · 6 plongées  · certification + cours théoriques inclus', price: '480€' }, 
           { label: 'Plongeur Encadré 40m (PE40) · 4 plongées  · certification + cours théoriques inclus', price: '320€' },

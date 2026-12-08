@@ -47,6 +47,7 @@ export default function Pricing() {
                       {details.map((d, k) => <li key={k}>{d}</li>)}
                     </ul>
                   )}
+                  {row.star && <p className={styles.itemStar}>{row.star}</p>}
                 </div>
                 <p className={`${styles.itemPrice} ${/\d/.test(row.price) ? '' : styles.itemPriceText}`}>{row.price}</p>
               </div>

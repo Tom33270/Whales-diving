@@ -288,3 +288,7 @@
   line-height: 1.15;
   padding: 0.6rem 0.6rem 0.5rem;
 }
+
+/* Mention réglementaire en petit sous la formule (Paco, 08/12/2026) */
+.itemStar { font-size: 0.75rem; line-height: 1.4; color: var(--color-grey); margin: 0.5rem 0 0; }
+.section[data-look='dark'] .itemStar { color: rgba(255, 255, 255, 0.6); }
