@@ -2,6 +2,7 @@ const en = {
   nav: {
     activities: 'Activities',
     pricing: 'Pricing',
+    shop: 'Shop',
     cetaceans: 'Whales',
     reviews: 'Reviews',
     about: 'Paco',
@@ -176,7 +177,7 @@ The encounter happens at their pace, never ours.`,
 
   reviews: {
     eyebrow: 'Google Reviews',
-    title: '5.0 ⭐ · 100+ Google reviews',
+    title: '5.0 ⭐ 100+ Google reviews',
     subtitle: 'What people who dived with Paco say.',
     see_all: 'See all 100+ Google reviews →',
     leave: 'Leave a Google review',

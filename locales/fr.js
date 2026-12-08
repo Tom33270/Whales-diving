@@ -2,6 +2,7 @@ const fr = {
   nav: {
     activities: 'Activités',
     pricing: 'Tarifs',
+    shop: 'Shop',
     cetaceans: 'Cétacés',
     reviews: 'Avis',
     about: 'Paco',
@@ -176,8 +177,8 @@ La rencontre se fait à leur rythme, jamais au nôtre.`,
 
   reviews: {
     eyebrow: 'Avis Google',
-    title: '5,0 ⭐ · +100 avis Google',
-    subtitle: 'Ce que disent ceux qui ont plongé avec Paco.',
+    title: '5,0 ⭐ +100 avis Google',
+    subtitle: 'Ils ont plongé avec Paco, ils racontent.',
     see_all: 'Voir les +100 avis Google →',
     leave: 'Laisser un avis Google',
     items: [
