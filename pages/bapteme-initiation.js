@@ -64,6 +64,7 @@ export default function BaptemeInitiation() {
                   <ul className={styles.pricing__features}>
                     {card.features.map((f, j) => <li key={j}><Icon name="check" /> {f}</li>)}
                   </ul>
+                  {card.star && <p className={styles.warning} style={{ margin: '-0.5rem 0 1rem' }}>{card.star}</p>}
                   <WhatsappBtn className={styles.btn__primary}>{common.reserve}</WhatsappBtn>
                 </div>
               ))}

@@ -35,6 +35,7 @@ export default function CGV() {
               <li>Formations et certifications (N1, N2, PE40, PA20, Nitrox)</li>
               <li>Sorties cétacés (dauphins et baleines)</li>
             </ul>
+            <p>Réglementation : la première immersion se fait toujours seul avec le moniteur. Baptême : seul avec le moniteur, 20 à 30 minutes, 6 m maximum. Initiation : à 2 ou à plusieurs, 40 à 50 minutes, 6 m maximum, dans le respect des effectifs fixés par le Code du sport. Le client choisit l'une ou l'autre formule.</p>
           </section>
 
           <section className={styles.section}>

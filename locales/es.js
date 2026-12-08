@@ -81,14 +81,14 @@ const es = {
         title: 'Bautismo e Iniciación',
         rows: [
           { label: 'Bautismo · 20-30 min · 6m máx. · a solas con Paco', price: '90€' },
-          { label: 'Iniciación · 40-50 min · 6m máx. · dos o más · cuenta como la 1.ª inmersión de tu PE12 o de tu Nivel 1', price: '120€' },
+          { label: 'Iniciación · 40-50 min · 6m máx. · dos o más · cuenta como la 1.ª inmersión de tu PE12 o de tu Nivel 1', price: '120€', star: "* Primera inmersión: siempre a solas con tu instructor." },
         ],
       },
       {
         title: 'Formaciones',
         rows: [
-          { label: 'Buceador Guiado 12m (PE12) · 3 inmersiones · certificación + clases teóricas incluidas', price: '270€' },
-          { label: 'Nivel 1 (PE20) / Open Water 20m · 5 inmersiones · certificación + clases teóricas incluidas', price: '450€' },
+          { label: 'Buceador Guiado 12m (PE12) · 3 inmersiones · certificación + clases teóricas incluidas', price: '270€', star: "* Primera inmersión: siempre a solas con tu instructor." },
+          { label: 'Nivel 1 (PE20) / Open Water 20m · 5 inmersiones · certificación + clases teóricas incluidas', price: '450€', star: "* Primera inmersión: siempre a solas con tu instructor." },
           { label: 'Nivel 2 (PA20 + PE40) · 10 inmersiones · certificación + cuaderno de buceo incluidos', price: '800€' },
           { label: 'Buceador Autónomo 20m (PA20) · 6 inmersiones · certificación + clases teóricas incluidas', price: '480€' },
           { label: 'Buceador Guiado 40m (PE40) · 4 inmersiones · certificación + clases teóricas incluidas', price: '320€' },

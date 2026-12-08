@@ -81,14 +81,14 @@ const en = {
         title: 'Discovery & First Dive',
         rows: [
           { label: 'Discovery dive · 20-30 min · 6m max · one-to-one with Paco', price: '€90' },
-          { label: 'First dive (initiation) · 40-50 min · 6m max · for two or more · counts as the first dive of your PE12 or Level 1', price: '€120' },
+          { label: 'First dive (initiation) · 40-50 min · 6m max · for two or more · counts as the first dive of your PE12 or Level 1', price: '€120', star: "* First immersion: always one-to-one with your instructor." },
         ],
       },
       {
         title: 'Courses',
         rows: [
-          { label: 'Supervised Diver 12m (PE12) · 3 dives · certification + theory included', price: '€270' },
-          { label: 'Level 1 (PE20) / Open Water 20m · 5 dives · certification + theory included', price: '€450' },
+          { label: 'Supervised Diver 12m (PE12) · 3 dives · certification + theory included', price: '€270', star: "* First immersion: always one-to-one with your instructor." },
+          { label: 'Level 1 (PE20) / Open Water 20m · 5 dives · certification + theory included', price: '€450', star: "* First immersion: always one-to-one with your instructor." },
           { label: 'Level 2 (PA20 + PE40) · 10 dives · certification + logbook included', price: '€800' },
           { label: 'Autonomous Diver 20m (PA20) · 6 dives · certification + theory included', price: '€480' },
           { label: 'Supervised Diver 40m (PE40) · 4 dives · certification + theory included', price: '€320' },

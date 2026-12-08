@@ -49,9 +49,9 @@ export default function BonCadeau() {
   const common = (activites[lang] || activites.fr).common;
   const cards = [
     { name: 'Baptême', price: `${tarifs.bapteme}€`, features: ['Seul avec Paco', '20 à 30 minutes, 6 m max', 'Dès 8 ans'] },
-    { name: 'Initiation', price: `${tarifs.initiation}€`, featured: true, features: ['Pour plonger à 2 ou à plusieurs', '40 à 50 minutes, 6 m max', 'Sans aucune expérience'] },
+    { name: 'Initiation', price: `${tarifs.initiation}€`, featured: true, features: ['Pour plonger à 2 ou à plusieurs', '40 à 50 minutes, 6 m max', 'Sans aucune expérience'], star: "* Première immersion : toujours seul avec votre moniteur." },
     { name: 'Sortie cétacés', price: `${tarifs.cetaces_hors_saison}€`, note: `* ${tarifs.cetaces_haute_saison}€ en haute saison, de juillet à septembre`, features: ["Dauphins toute l'année", 'Baleines de juillet à septembre', "Avec mise à l'eau"] },
-    { name: 'Niveau 1', price: `${tarifs.niveau_1}€`, features: ["5 plongées, jusqu'à 20 m", 'Certification internationale', 'Cours théorique et matériel inclus'] },
+    { name: 'Niveau 1', price: `${tarifs.niveau_1}€`, features: ["5 plongées, jusqu'à 20 m", 'Certification internationale', 'Cours théorique et matériel inclus'], star: "* Première immersion : toujours seul avec votre moniteur." },
   ];
 
   return (
@@ -89,6 +89,7 @@ export default function BonCadeau() {
                   <ul className={styles.pricing__features}>
                     {card.features.map((f, j) => <li key={j}><Icon name="check" /> {f}</li>)}
                   </ul>
+                  {card.star && <p className={styles.warning} style={{ margin: '-0.5rem 0 1rem' }}>{card.star}</p>}
                   <WhatsappBtn className={styles.btn__primary}>{c.cta}</WhatsappBtn>
                 </div>
               ))}

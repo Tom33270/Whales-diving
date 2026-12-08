@@ -41,7 +41,7 @@ const fr = {
     badge: 'Recommandé',
     cards: [
       { name: 'Baptême', features: ['20 à 30 minutes en immersion', 'Profondeur max 6m', 'Matériel complet fourni', 'Briefing sécurité inclus', 'Seul avec Paco'] },
-      { name: 'Initiation', features: ['40 à 50 minutes en immersion', 'Profondeur max 6m', 'Matériel complet fourni', 'Briefing sécurité inclus', 'Compte comme la 1re plongée de votre PE12 ou de votre Niveau 1', 'Pour plonger à 2 ou à plusieurs'] },
+      { name: 'Initiation', features: ['40 à 50 minutes en immersion', 'Profondeur max 6m', 'Matériel complet fourni', 'Briefing sécurité inclus', 'Compte comme la 1re plongée de votre PE12 ou de votre Niveau 1', 'Pour plonger à 2 ou à plusieurs'], star: "* Première immersion : toujours seul avec votre moniteur." },
     ],
   },
   exploration: {
@@ -119,6 +119,7 @@ const fr = {
         reserve: 'Demander des infos',
       },
       n1: {
+        star: "* Première immersion : toujours seul avec votre moniteur.",
         title: 'Niveau 1 (PE20) / Open Water 20m', duration: '5 plongées',
         pourQui: "Débutants : vos premières vraies plongées, jusqu'à 20 m avec un moniteur (PE20)",
         apprendre: ['Utiliser votre matériel', 'Maîtriser votre flottabilité', "Communiquer sous l'eau", 'Les bons réflexes de sécurité'],
@@ -147,6 +148,7 @@ const fr = {
         included: ['6 plongées en mer', 'Orientation sous-marine', 'Organisation et préparation de la plongée', 'Gestion de la sécurité en autonomie', 'Certification ANMP internationale', 'Cours théorique', 'Matériel fourni'],
       },
       pe12: {
+        star: "* Première immersion : toujours seul avec votre moniteur.",
         title: 'Plongeur Encadré 12m (PE12)', duration: '3 plongées',
         pourQui: "Peu de temps ? 3 plongées pour être certifié jusqu'à 12 m",
         apprendre: ['Les techniques de base', "Plonger encadré jusqu'à 12 m", 'Finir le Niveau 1 plus tard avec 2 plongées'],
@@ -204,7 +206,7 @@ const en = {
     badge: 'Recommended',
     cards: [
       { name: 'Discovery dive', features: ['20 to 30 minutes underwater', 'Max depth 6m', 'Full equipment provided', 'Safety briefing included', 'One-to-one with Paco'] },
-      { name: 'Initiation', features: ['40 to 50 minutes underwater', 'Max depth 6m', 'Full equipment provided', 'Safety briefing included', 'Counts as the first dive of your PE12 or Level 1', 'To dive as two or more'] },
+      { name: 'Initiation', features: ['40 to 50 minutes underwater', 'Max depth 6m', 'Full equipment provided', 'Safety briefing included', 'Counts as the first dive of your PE12 or Level 1', 'To dive as two or more'], star: "* First immersion: always one-to-one with your instructor." },
     ],
   },
   exploration: {
@@ -282,6 +284,7 @@ const en = {
         reserve: 'Ask for details',
       },
       n1: {
+        star: "* First immersion: always one-to-one with your instructor.",
         title: 'Level 1 (PE20) / Open Water 20m', duration: '5 dives',
         pourQui: 'Beginners: your first real dives, down to 20 m with an instructor (PE20)',
         apprendre: ['Using your equipment', 'Mastering your buoyancy', 'Communicating underwater', 'The right safety reflexes'],
@@ -310,6 +313,7 @@ const en = {
         included: ['6 sea dives', 'Underwater navigation', 'Dive planning and organisation', 'Independent safety management', 'International ANMP certification', 'Theory lessons', 'Equipment provided'],
       },
       pe12: {
+        star: "* First immersion: always one-to-one with your instructor.",
         title: 'Supervised Diver 12m (PE12)', duration: '3 dives',
         pourQui: 'Short on time? 3 dives to get certified down to 12 m',
         apprendre: ['The basic techniques', 'Guided diving down to 12 m', 'Finish your Level 1 later with 2 more dives'],
@@ -367,7 +371,7 @@ const es = {
     badge: 'Recomendado',
     cards: [
       { name: 'Bautismo', features: ['20 a 30 minutos bajo el agua', 'Profundidad máx. 6m', 'Material completo incluido', 'Briefing de seguridad incluido', 'A solas con Paco'] },
-      { name: 'Iniciación', features: ['40 a 50 minutos bajo el agua', 'Profundidad máx. 6m', 'Material completo incluido', 'Briefing de seguridad incluido', 'Cuenta como la 1.ª inmersión de tu PE12 o de tu Nivel 1', 'Para bucear dos o más'] },
+      { name: 'Iniciación', features: ['40 a 50 minutos bajo el agua', 'Profundidad máx. 6m', 'Material completo incluido', 'Briefing de seguridad incluido', 'Cuenta como la 1.ª inmersión de tu PE12 o de tu Nivel 1', 'Para bucear dos o más'], star: "* Primera inmersión: siempre a solas con tu instructor." },
     ],
   },
   exploration: {
@@ -445,6 +449,7 @@ const es = {
         reserve: 'Pedir información',
       },
       n1: {
+        star: "* Primera inmersión: siempre a solas con tu instructor.",
         title: 'Nivel 1 (PE20) / Open Water 20m', duration: '5 inmersiones',
         pourQui: 'Principiantes: tus primeras inmersiones de verdad, hasta 20 m con un monitor (PE20)',
         apprendre: ['Usar tu equipo', 'Dominar tu flotabilidad', 'Comunicarte bajo el agua', 'Los buenos reflejos de seguridad'],
@@ -473,6 +478,7 @@ const es = {
         included: ['6 inmersiones en el mar', 'Orientación submarina', 'Organización y preparación de la inmersión', 'Gestión autónoma de la seguridad', 'Certificación ANMP internacional', 'Clases teóricas', 'Material incluido'],
       },
       pe12: {
+        star: "* Primera inmersión: siempre a solas con tu instructor.",
         title: 'Buceador Guiado 12m (PE12)', duration: '3 inmersiones',
         pourQui: '¿Poco tiempo? 3 inmersiones para certificarte hasta 12 m',
         apprendre: ['Las técnicas básicas', 'Bucear guiado hasta 12 m', 'Terminar el Nivel 1 más tarde con 2 inmersiones'],

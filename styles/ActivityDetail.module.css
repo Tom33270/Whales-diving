@@ -682,3 +682,11 @@
   height: 1px;
   background: rgba(13, 33, 55, 0.15);
 }
+
+/* Mention réglementaire discrète (Paco, 08/12/2026) */
+.warning {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--color-grey);
+  margin: 0.9rem 0 0;
+}
