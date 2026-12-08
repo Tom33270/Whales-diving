@@ -312,3 +312,14 @@
   .nav { gap: 1rem; }
   .navLink { font-size: 0.78rem; letter-spacing: 0.03em; }
 }
+
+/* Essai : petites icônes devant chaque onglet */
+.navLink, .mobileLink { display: inline-flex; align-items: center; gap: 0.4rem; }
+.mobileLink { display: flex; gap: 0.7rem; }
+.navIcon { width: 1.1em; height: 1.1em; vertical-align: 0; }
+.nav { gap: 1.3rem; }
+.navLink { gap: 0.3rem; }
+@media (min-width: 941px) and (max-width: 1180px) {
+  .nav { gap: 0.8rem; }
+  .navLink { gap: 0.25rem; font-size: 0.74rem; letter-spacing: 0.02em; }
+}

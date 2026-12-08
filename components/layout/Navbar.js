@@ -17,13 +17,13 @@ export default function Navbar() {
   }, []);
 
   const links = [
-    { label: t('nav.activities'), href: '/#activites' },
-    { label: t('nav.pricing'),    href: '/#tarifs' },
-    { label: t('nav.shop'),       href: '/boutique' },
-    { label: t('nav.cetaceans'),  href: '/#cetaces' },
-    { label: t('nav.reviews'),    href: '/#avis' },
-    { label: t('nav.about'),      href: '/#paco' },
-    { label: t('nav.contact'),    href: '/#contact' },
+    { label: t('nav.activities'), href: '/#activites', icon: 'mask' },
+    { label: t('nav.pricing'),    href: '/#tarifs', icon: 'tag' },
+    { label: t('nav.shop'),       href: '/boutique', icon: 'shirt' },
+    { label: t('nav.cetaceans'),  href: '/#cetaces', icon: 'whale' },
+    { label: t('nav.reviews'),    href: '/#avis', icon: 'star' },
+    { label: t('nav.about'),      href: '/#paco', icon: 'smile' },
+    { label: t('nav.contact'),    href: '/#contact', icon: 'chat' },
   ];
 
   const LANGS = [
@@ -50,7 +50,7 @@ export default function Navbar() {
         <nav className={styles.nav}>
           {links.map((l) => (
             <a key={l.href} href={l.href} className={styles.navLink}>
-              {l.label}
+              <Icon name={l.icon} className={styles.navIcon} />{l.label}
             </a>
           ))}
         </nav>
@@ -99,7 +99,7 @@ export default function Navbar() {
               className={styles.mobileLink}
               onClick={() => setMenuOpen(false)}
             >
-              {l.label}
+              <Icon name={l.icon} className={styles.navIcon} />{l.label}
             </a>
           ))}
           <a href="tel:+262693873336" className={styles.mobileCta}>
