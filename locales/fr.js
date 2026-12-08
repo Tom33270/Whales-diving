@@ -177,9 +177,9 @@ La rencontre se fait à leur rythme, jamais au nôtre.`,
 
   reviews: {
     eyebrow: 'Avis Google',
-    title: '5,0 ⭐ Plus de 100 avis Google',
+    title: '5,0 ⭐ +100 avis Google',
     subtitle: 'Ils ont plongé avec Paco, ils racontent.',
-    see_all: 'Voir tous les avis Google →',
+    see_all: 'Voir les +100 avis Google →',
     leave: 'Laisser un avis Google',
     items: [
       {

@@ -177,9 +177,9 @@ El encuentro se hace a su ritmo, nunca al nuestro.`,
 
   reviews: {
     eyebrow: 'Opiniones Google',
-    title: '5,0 ⭐ Más de 100 opiniones Google',
+    title: '5,0 ⭐ +100 opiniones Google',
     subtitle: 'Lo que dicen quienes han buceado con Paco.',
-    see_all: 'Ver todas las opiniones de Google →',
+    see_all: 'Ver las +100 opiniones de Google →',
     leave: 'Dejar una opinión en Google',
     items: [
       {
