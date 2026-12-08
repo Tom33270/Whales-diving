@@ -62,6 +62,9 @@ export default function Footer() {
               <a className={styles.legalLink}>{l.label}</a>
             </Link>
           ))}
+          <a href="/espace/" className={styles.legalLink}>
+            {lang === 'en' ? 'Student area' : lang === 'es' ? 'Área alumno' : 'Espace élève'}
+          </a>
           <button
             type="button"
             className={styles.legalLink}

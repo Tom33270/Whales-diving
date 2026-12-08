@@ -165,6 +165,26 @@
   color: var(--color-white);
 }
 
+/* Espace élève */
+.espaceBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  color: var(--color-white);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s, border-color 0.2s;
+}
+.espaceBtn:hover { background: rgba(255, 255, 255, 0.14); border-color: var(--color-white); }
+.espaceBtn svg { flex: none; }
+.mobileLink svg { vertical-align: -2px; margin-right: 0.35em; }
+
 /* CTA desktop */
 .ctaBtn {
    background: linear-gradient(135deg, #007a7a 0%, #00B5B5 50%, #007a7a 100%);
@@ -268,6 +288,17 @@
     display: flex;
   }
 
+  /* Téléphone : rond avec le bonhomme, à gauche du burger */
+  .espaceBtn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    justify-content: center;
+    margin-left: -1.4rem; /* annule une partie de l'écart de 2rem de la barre */
+  }
+  .espaceBtn + .right + .burger { margin-left: -1.25rem; }
+  .espaceTxt { display: none; }
+
   .mobileMenu {
     display: flex;
   }
@@ -301,6 +332,20 @@
   .burger {
     margin-left: 0.5rem;
   }
+
+  .espaceBtn {
+    width: 32px;
+    height: 32px;
+  }
+  /* Petit téléphone : on resserre la barre pour garder logo, langues, bonhomme et burger */
+  .inner { gap: 0.6rem; padding: 0 1rem; }
+  .espaceBtn,
+  .espaceBtn + .right + .burger { margin-left: 0; }
+}
+
+/* Très petit téléphone : le bonhomme reste dans le menu et en bas de page */
+@media (max-width: 350px) {
+  .espaceBtn { display: none; }
 }
 
 .mobileCta svg { vertical-align: -3px; margin-right: 0.3em; }
@@ -311,4 +356,16 @@
   .inner { gap: 1rem; }
   .nav { gap: 1rem; }
   .navLink { font-size: 0.78rem; letter-spacing: 0.03em; }
+}
+
+/* Jusqu'à 1340 px : « Espace élève » devient un rond avec le bonhomme pour que tout tienne */
+@media (min-width: 941px) and (max-width: 1400px) {
+  .espaceTxt { display: none; }
+  .espaceBtn { width: 36px; height: 36px; padding: 0; justify-content: center; }
+}
+
+/* 941 à 1000 px : on resserre un peu plus pour garder le bouton Contact */
+@media (min-width: 941px) and (max-width: 1000px) {
+  .inner { gap: 0.75rem; }
+  .nav { gap: 0.7rem; }
 }

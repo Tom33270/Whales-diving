@@ -5,6 +5,17 @@ import { useLang } from '../../context/LangContext';
 import styles from '../../styles/Navbar.module.css';
 import { PhoneIcon } from '../BrandIcons';
 
+const ESPACE = { fr: 'Espace élève', en: 'Student area', es: 'Área alumno' };
+
+function PersonIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+    </svg>
+  );
+}
+
 export default function Navbar() {
   const { t, lang, setLang } = useLang();
   const [scrolled, setScrolled] = useState(false);
@@ -70,6 +81,12 @@ export default function Navbar() {
           ))}
         </div>
 
+        {/* Espace élève : bouton avec bonhomme (texte caché sur téléphone) */}
+        <a href="/espace/" className={styles.espaceBtn} aria-label={ESPACE[lang] || ESPACE.fr} title={ESPACE[lang] || ESPACE.fr}>
+          <PersonIcon />
+          <span className={styles.espaceTxt}>{ESPACE[lang] || ESPACE.fr}</span>
+        </a>
+
         {/* Droite : CTA */}
         <div className={styles.right}>
           <a href="tel:+262693873336" className={styles.ctaBtn}>
@@ -102,6 +119,9 @@ export default function Navbar() {
               {l.label}
             </a>
           ))}
+          <a href="/espace/" className={styles.mobileLink} onClick={() => setMenuOpen(false)}>
+            <PersonIcon /> {ESPACE[lang] || ESPACE.fr}
+          </a>
           <a href="tel:+262693873336" className={styles.mobileCta}>
             <PhoneIcon /> Appeler Paco
           </a>
