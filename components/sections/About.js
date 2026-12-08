@@ -14,7 +14,7 @@ export default function About() {
         <div className={styles.imageCol}>
           <div className={styles.photoWrap}>
             {/* Placeholder — remplacer par next/image quand photo dispo */}
-             <img src="/images/paco.jpg" alt="Paco — moniteur Whale Diving" className={styles.photo} />
+             <img src="/images/paco.jpg" alt={t('about.photo_alt')} className={styles.photo} />
           </div>
           <p className={styles.languages}>
             <img src="https://flagcdn.com/w40/fr.png" alt="Français" className={styles.langFlag} />

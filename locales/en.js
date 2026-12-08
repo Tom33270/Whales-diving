@@ -7,6 +7,7 @@ const en = {
     reviews: 'Reviews',
     about: 'Paco',
     contact: 'Contact',
+    sub: 'Dive centre',
   },
 
   hero: {
@@ -42,7 +43,7 @@ const en = {
       {
         slug: 'bapteme-initiation',
         emoji: '🤿',
-        title: 'Discovery & First Dive',
+        title: 'Discovery Dive & Initiation',
         description: `Try scuba diving with two experiences tailored to what you want, open from age 8.`,
         price: 'From €90',
       },
@@ -78,10 +79,10 @@ const en = {
     note2: 'Current prices · Certification included in courses · Equipment provided',
     categories: [
       {
-        title: 'Discovery & First Dive',
+        title: 'Discovery Dive & Initiation',
         rows: [
           { label: 'Discovery dive · 20-30 min · 6m max · one-to-one with Paco', price: '€90' },
-          { label: 'First dive (initiation) · 40-50 min · 6m max · for two or more · counts as the first dive of your PE12 or Level 1', price: '€120', star: "* First immersion: always one-to-one with your instructor." },
+          { label: 'Initiation dive · 40-50 min · 6m max · for two or more · counts as the first dive of your PE12 or Level 1', price: '€120', star: "* First immersion: always one-to-one with your instructor." },
         ],
       },
       {
@@ -147,7 +148,7 @@ After their stay in the warm waters of the Indian Ocean, the whales head back to
 
 
 
-Understand • Approach • Protect
+Comprehend • Approach • Protect
 
 
 
@@ -155,7 +156,7 @@ At Whale Diving, we chose to put observation and respect for the animals first.
 
 
 
-Before every in-water encounter, a briefing explains how cetaceans behave and the rules of approach. We follow the C.A.P. protocol — Understand, Approach, Protect — to keep disturbance to a minimum and encourage respectful observation.
+Before every in-water encounter, a briefing explains how cetaceans behave and the rules of approach. We follow the C.A.P. protocol — Comprehend, Approach, Protect — to keep disturbance to a minimum and encourage respectful observation.
 
 
 
@@ -205,6 +206,7 @@ The encounter happens at their pace, never ours.`,
   about: {
     eyebrow: 'The instructor',
     title: 'Paco',
+    photo_alt: 'Paco, Whale Diving instructor',
     quote: `"True luxury today is calm, the quality of the experience and respect for the ocean."`,
     bio: `My name is François, but everyone calls me Paco. Born in Réunion Island, I am a state-certified E3 diving instructor (DEJEPS) and a PADI Master Scuba Diver Trainer (MSDT).
 
@@ -246,7 +248,7 @@ Whether it is a first dive, a cetacean trip, a course or an exploration dive, ev
     location: 'Saint-Gilles-les-Bains · Réunion Island',
     links: [
       { label: 'Legal notice', href: '/mentions-legales' },
-      { label: 'Terms', href: '/cgv' },
+      { label: 'Terms of sale', href: '/cgv' },
       { label: 'Privacy policy', href: '/politique-confidentialite' },
     ],
     copyright: '© 2026 Whale Diving. All rights reserved.',

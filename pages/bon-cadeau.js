@@ -8,51 +8,135 @@ import activites from '../locales/activites';
 import { ActivityHero, ActivityIntro, BackLink, WhatsappBtn } from '../components/activity/ActivityParts';
 import styles from '../styles/ActivityDetail.module.css';
 
-// Page bon cadeau (exemple du 29/11/2026, en français pour l'instant).
+// Page bon cadeau (29/11/2026), traduite en anglais et espagnol le 08/12/2026.
 // Règles de Paco : « offrir une rencontre avec l'océan », prêt en 24 h, valable 12 mois, report sans frais,
 // paiement par virement bancaire ou Wero, baptême puis initiation (Paco, 29/11).
-const c = {
-  eyebrow: 'Bon cadeau',
-  title: "Offrez une rencontre avec l'océan",
-  subtitle: 'Prêt en 24 h · Valable 12 mois · Report sans frais si la météo est mauvaise',
-  introTitle: 'Comment ça marche',
-  lead: 'Pour Noël, un anniversaire ou sans raison. Trois étapes, tout se fait sur WhatsApp.',
-  points: [
-    ['💬', '1. Vous écrivez à Paco', 'sur WhatsApp'],
-    ['🧭', '2. Paco vous conseille la bonne activité', 'et vous dit comment payer (virement ou Wero)'],
-    ['✉', '3. Vous recevez le bon en 24 h,', 'à imprimer ou à envoyer'],
-  ],
-  highlights: [
-    ['📅', 'Valable 12 mois', 'La personne choisit sa date'],
-    ['🌊', 'Report sans frais', 'Si la météo est mauvaise'],
-    ['⏱️', 'Prêt en 24 h', 'À son nom, de votre part'],
-    ['👶', 'Dès 8 ans', 'Pour le baptême et l\'initiation'],
-  ],
-  cardsTitle: 'Ce que vous pouvez offrir',
-  badge: 'Le conseil de Paco',
-  cta: 'Offrir ce bon',
-  heroCta: 'Demander un bon cadeau',
-  modelTitle: 'Le bon que vous recevez',
-  modelText: 'Paco le remplit avec le prénom de la personne, le vôtre et l\'activité choisie.',
-  faqTitle: 'Vos questions',
-  faq: [
-    ['Je suis pressé, c\'est pour bientôt', 'Le bon est prêt en 24 h après le paiement. Vous le recevez sur WhatsApp, à imprimer ou à transférer.'],
-    ['Comment je paie ?', 'Par virement bancaire ou par Wero.'],
-    ['Combien de temps est-il valable ?', '12 mois. La personne choisit sa date avec Paco.'],
-    ["Et s'il fait mauvais le jour prévu ?", 'On reporte, sans frais.'],
-  ],
+const TXT = {
+  fr: {
+    eyebrow: 'Bon cadeau',
+    title: "Offrez une rencontre avec l'océan",
+    subtitle: 'Prêt en 24 h · Valable 12 mois · Report sans frais si la météo est mauvaise',
+    introTitle: 'Comment ça marche',
+    lead: 'Pour Noël, un anniversaire ou sans raison. Trois étapes, tout se fait sur WhatsApp.',
+    points: [
+      ['💬', '1. Vous écrivez à Paco', 'sur WhatsApp'],
+      ['🧭', '2. Paco vous conseille la bonne activité', 'et vous dit comment payer (virement ou Wero)'],
+      ['✉', '3. Vous recevez le bon en 24 h,', 'à imprimer ou à envoyer'],
+    ],
+    highlights: [
+      ['📅', 'Valable 12 mois', 'La personne choisit sa date'],
+      ['🌊', 'Report sans frais', 'Si la météo est mauvaise'],
+      ['⏱️', 'Prêt en 24 h', 'À son nom, de votre part'],
+      ['👶', 'Dès 8 ans', 'Pour le baptême et l\'initiation'],
+    ],
+    cardsTitle: 'Ce que vous pouvez offrir',
+    badge: 'Le conseil de Paco',
+    cta: 'Offrir ce bon',
+    heroCta: 'Demander un bon cadeau',
+    modelTitle: 'Le bon que vous recevez',
+    modelText: 'Paco le remplit avec le prénom de la personne, le vôtre et l\'activité choisie.',
+    modelAlt: 'Modèle du bon cadeau Whale Diving',
+    faqTitle: 'Vos questions',
+    faq: [
+      ['Je suis pressé, c\'est pour bientôt', 'Le bon est prêt en 24 h après le paiement. Vous le recevez sur WhatsApp, à imprimer ou à transférer.'],
+      ['Comment je paie ?', 'Par virement bancaire ou par Wero.'],
+      ['Combien de temps est-il valable ?', '12 mois. La personne choisit sa date avec Paco.'],
+      ["Et s'il fait mauvais le jour prévu ?", 'On reporte, sans frais.'],
+    ],
+    star: '* Première immersion : toujours seul avec votre moniteur.',
+    cards: (t) => [
+      { name: 'Baptême', price: `${t.bapteme}€`, features: ['Seul avec Paco', '20 à 30 minutes, 6 m max', 'Dès 8 ans'] },
+      { name: 'Initiation', price: `${t.initiation}€`, featured: true, features: ['Pour plonger à 2 ou à plusieurs', '40 à 50 minutes, 6 m max', 'Sans aucune expérience'], star: true },
+      { name: 'Sortie cétacés', price: `${t.cetaces_hors_saison}€`, note: `* ${t.cetaces_haute_saison}€ en haute saison, de juillet à septembre`, features: ["Dauphins toute l'année", 'Baleines de juillet à septembre', "Avec mise à l'eau"] },
+      { name: 'Niveau 1', price: `${t.niveau_1}€`, features: ["5 plongées, jusqu'à 20 m", 'Certification internationale', 'Cours théorique et matériel inclus'], star: true },
+    ],
+  },
+  en: {
+    eyebrow: 'Gift voucher',
+    title: 'Give an encounter with the ocean',
+    subtitle: 'Ready within 24 hours · Valid for 12 months · Free rescheduling in bad weather',
+    introTitle: 'How it works',
+    lead: 'For Christmas, a birthday or just because. Three steps, all on WhatsApp.',
+    points: [
+      ['💬', '1. You message Paco', 'on WhatsApp'],
+      ['🧭', '2. Paco suggests the right activity', 'and tells you how to pay (bank transfer or Wero)'],
+      ['✉', '3. You receive the voucher within 24 hours,', 'to print or to send'],
+    ],
+    highlights: [
+      ['📅', 'Valid for 12 months', 'They choose their date'],
+      ['🌊', 'Free rescheduling', 'If the weather is bad'],
+      ['⏱️', 'Ready within 24 hours', 'In their name, from you'],
+      ['👶', 'From age 8', 'For the discovery dive and the initiation'],
+    ],
+    cardsTitle: 'What you can give',
+    badge: "Paco's tip",
+    cta: 'Give this voucher',
+    heroCta: 'Ask for a gift voucher',
+    modelTitle: 'The voucher you receive',
+    modelText: "Paco fills it in with the person's first name, yours and the chosen activity.",
+    modelAlt: 'Whale Diving gift voucher sample',
+    faqTitle: 'Your questions',
+    faq: [
+      ["I'm in a hurry, it's for soon", 'The voucher is ready within 24 hours of payment. You receive it on WhatsApp, to print or to forward.'],
+      ['How do I pay?', 'By bank transfer or with Wero.'],
+      ['How long is it valid?', '12 months. The person chooses their date with Paco.'],
+      ["What if the weather is bad on the day?", 'We reschedule, at no cost.'],
+    ],
+    star: '* First immersion: always one-to-one with your instructor.',
+    cards: (t) => [
+      { name: 'Discovery dive', price: `€${t.bapteme}`, features: ['One-to-one with Paco', '20 to 30 minutes, 6 m max', 'From age 8'] },
+      { name: 'Initiation', price: `€${t.initiation}`, featured: true, features: ['To dive as two or more', '40 to 50 minutes, 6 m max', 'No experience needed'], star: true },
+      { name: 'Whale & dolphin trip', price: `€${t.cetaces_hors_saison}`, note: `* €${t.cetaces_haute_saison} in high season, July to September`, features: ['Dolphins all year round', 'Whales from July to September', 'With an in-water encounter'] },
+      { name: 'Level 1', price: `€${t.niveau_1}`, features: ['5 dives, down to 20 m', 'International certification', 'Theory lessons and equipment included'], star: true },
+    ],
+  },
+  es: {
+    eyebrow: 'Bono regalo',
+    title: 'Regala un encuentro con el océano',
+    subtitle: 'Listo en 24 h · Válido 12 meses · Cambio de fecha gratis si hace mal tiempo',
+    introTitle: 'Cómo funciona',
+    lead: 'Para Navidad, un cumpleaños o porque sí. Tres pasos, todo por WhatsApp.',
+    points: [
+      ['💬', '1. Escribes a Paco', 'por WhatsApp'],
+      ['🧭', '2. Paco te aconseja la actividad adecuada', 'y te explica cómo pagar (transferencia o Wero)'],
+      ['✉', '3. Recibes el bono en 24 h,', 'para imprimir o enviar'],
+    ],
+    highlights: [
+      ['📅', 'Válido 12 meses', 'La persona elige su fecha'],
+      ['🌊', 'Cambio de fecha gratis', 'Si hace mal tiempo'],
+      ['⏱️', 'Listo en 24 h', 'A su nombre, de tu parte'],
+      ['👶', 'Desde 8 años', 'Para el bautismo y la iniciación'],
+    ],
+    cardsTitle: 'Lo que puedes regalar',
+    badge: 'El consejo de Paco',
+    cta: 'Regalar este bono',
+    heroCta: 'Pedir un bono regalo',
+    modelTitle: 'El bono que recibes',
+    modelText: 'Paco lo rellena con el nombre de la persona, el tuyo y la actividad elegida.',
+    modelAlt: 'Modelo del bono regalo Whale Diving',
+    faqTitle: 'Tus preguntas',
+    faq: [
+      ['Tengo prisa, es para pronto', 'El bono está listo 24 h después del pago. Lo recibes por WhatsApp, para imprimir o reenviar.'],
+      ['¿Cómo pago?', 'Por transferencia bancaria o con Wero.'],
+      ['¿Cuánto tiempo es válido?', '12 meses. La persona elige su fecha con Paco.'],
+      ['¿Y si hace mal tiempo el día previsto?', 'Se aplaza, sin coste.'],
+    ],
+    star: '* Primera inmersión: siempre a solas con tu monitor.',
+    cards: (t) => [
+      { name: 'Bautismo', price: `${t.bapteme}€`, features: ['A solas con Paco', '20 a 30 minutos, 6 m máx.', 'Desde 8 años'] },
+      { name: 'Iniciación', price: `${t.initiation}€`, featured: true, features: ['Para bucear dos o más', '40 a 50 minutos, 6 m máx.', 'Sin ninguna experiencia'], star: true },
+      { name: 'Salida con cetáceos', price: `${t.cetaces_hors_saison}€`, note: `* ${t.cetaces_haute_saison}€ en temporada alta, de julio a septiembre`, features: ['Delfines todo el año', 'Ballenas de julio a septiembre', 'Con entrada al agua'] },
+      { name: 'Nivel 1', price: `${t.niveau_1}€`, features: ['5 inmersiones, hasta 20 m', 'Certificación internacional', 'Clases teóricas y material incluidos'], star: true },
+    ],
+  },
 };
 
 export default function BonCadeau() {
   const { tarifs } = content;
   const { lang } = useLang();
   const common = (activites[lang] || activites.fr).common;
-  const cards = [
-    { name: 'Baptême', price: `${tarifs.bapteme}€`, features: ['Seul avec Paco', '20 à 30 minutes, 6 m max', 'Dès 8 ans'] },
-    { name: 'Initiation', price: `${tarifs.initiation}€`, featured: true, features: ['Pour plonger à 2 ou à plusieurs', '40 à 50 minutes, 6 m max', 'Sans aucune expérience'], star: "* Première immersion : toujours seul avec votre moniteur." },
-    { name: 'Sortie cétacés', price: `${tarifs.cetaces_hors_saison}€`, note: `* ${tarifs.cetaces_haute_saison}€ en haute saison, de juillet à septembre`, features: ["Dauphins toute l'année", 'Baleines de juillet à septembre', "Avec mise à l'eau"] },
-    { name: 'Niveau 1', price: `${tarifs.niveau_1}€`, features: ["5 plongées, jusqu'à 20 m", 'Certification internationale', 'Cours théorique et matériel inclus'], star: "* Première immersion : toujours seul avec votre moniteur." },
-  ];
+  const c = TXT[lang] || TXT.fr;
+  const cards = c.cards(tarifs).map((card) => ({ ...card, star: card.star ? c.star : undefined }));
 
   return (
     <>
@@ -101,7 +185,7 @@ export default function BonCadeau() {
           <div className={styles.container}>
             <h2 className={styles.section__title}>{c.modelTitle}</h2>
             <p className={styles.lead}>{c.modelText}</p>
-            <img src="/images/bon-cadeau-modele.jpg" alt="Modèle du bon cadeau Whale Diving" loading="lazy" style={{ width: '100%', maxWidth: 560, borderRadius: 14, boxShadow: '0 10px 30px rgba(13,33,55,.18)', display: 'block' }} />
+            <img src="/images/bon-cadeau-modele.jpg" alt={c.modelAlt} loading="lazy" style={{ width: '100%', maxWidth: 560, borderRadius: 14, boxShadow: '0 10px 30px rgba(13,33,55,.18)', display: 'block' }} />
           </div>
         </section>
 

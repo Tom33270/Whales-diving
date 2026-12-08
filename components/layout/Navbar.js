@@ -41,7 +41,7 @@ export default function Navbar() {
             <img src="/images/logo.png" alt="Whale Diving" className={styles.logo__img} />
             <div className={styles.logo__textWrap}>
               <span className={styles.logo__text}>Whale Diving</span>
-              <span className={styles.logo__sub}>Centre de plongée</span>
+              <span className={styles.logo__sub}>{t('nav.sub')}</span>
             </div>
           </a>
         </Link> 
