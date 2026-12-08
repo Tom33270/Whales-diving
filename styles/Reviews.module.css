@@ -157,3 +157,6 @@
     grid-template-columns: 1fr;
   }
 }
+/* Vrai logo Google (G) devant le titre et le bouton */
+.googleG { width: 0.9em; height: 0.9em; margin-right: 0.35em; vertical-align: -0.08em; background: #fff; border-radius: 50%; padding: 0.08em; box-sizing: content-box; }
+.bigBtn .googleG { width: 1.1em; height: 1.1em; }
