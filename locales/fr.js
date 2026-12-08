@@ -2,6 +2,7 @@ const fr = {
   nav: {
     activities: 'Activités',
     pricing: 'Tarifs',
+    shop: 'Shop',
     cetaceans: 'Cétacés',
     reviews: 'Avis',
     about: 'Paco',

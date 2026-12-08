@@ -19,6 +19,7 @@ export default function Navbar() {
   const links = [
     { label: t('nav.activities'), href: '/#activites' },
     { label: t('nav.pricing'),    href: '/#tarifs' },
+    { label: t('nav.shop'),       href: '/boutique' },
     { label: t('nav.cetaceans'),  href: '/#cetaces' },
     { label: t('nav.reviews'),    href: '/#avis' },
     { label: t('nav.about'),      href: '/#paco' },
