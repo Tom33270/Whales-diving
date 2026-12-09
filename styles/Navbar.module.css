@@ -359,13 +359,20 @@
 }
 
 /* Jusqu'à 1340 px : « Espace élève » devient un rond avec le bonhomme pour que tout tienne */
-@media (min-width: 941px) and (max-width: 1400px) {
+@media (min-width: 941px) and (max-width: 1520px) {
   .espaceTxt { display: none; }
   .espaceBtn { width: 36px; height: 36px; padding: 0; justify-content: center; }
 }
 
-/* 941 à 1000 px : on resserre un peu plus pour garder le bouton Contact */
-@media (min-width: 941px) and (max-width: 1000px) {
-  .inner { gap: 0.75rem; }
+/* 941 à 1260 px : on resserre (les menus anglais et espagnol sont plus longs) pour garder le bouton Contact */
+@media (min-width: 941px) and (max-width: 1380px) {
+  .inner { gap: 0.75rem; padding: 0 1rem; }
   .nav { gap: 0.7rem; }
+  .navLink { font-size: 0.74rem; letter-spacing: 0.02em; }
+  .logo__sub { display: none; }
+}
+
+@media (min-width: 941px) and (max-width: 1040px) {
+  .nav { gap: 0.5rem; }
+  .navLink { font-size: 0.7rem; letter-spacing: 0; }
 }
