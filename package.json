@@ -2,14 +2,16 @@
   "name": "nextjs-template",
   "version": "1.0.0",
   "private": true,
- "scripts": {
-  "dev": "next dev -p 3001",
-  "build": "next build",
-  "export": "next export",
-  "deploy": "next build && next export"
-},
+  "scripts": {
+    "dev": "next dev -p 3001",
+    "build": "next build",
+    "export": "next export",
+    "deploy": "next build && next export"
+  },
   "dependencies": {
+    "@supabase/supabase-js": "2.56.0",
     "next": "12.1.6",
+    "qrcode": "^1.5.0",
     "react": "18.1.0",
     "react-dom": "18.1.0"
   },
@@ -18,6 +20,8 @@
     "@testing-library/react": "^13.2.0",
     "jest": "^28.1.0",
     "jest-environment-jsdom": "^28.1.0"
+  },
+  "resolutions": {
+    "@supabase/storage-js": "2.11.0"
   }
-  
 }
