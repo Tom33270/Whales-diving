@@ -83,7 +83,7 @@ const en = {
       ['🚫', 'Marine reserve', 'no swimming with whales · no approach closer than 100 m'],
     ],
     capTitle: 'Our C.A.P. protocol',
-    cap: [['bulb', 'Understand'], ['compass', 'Approach'], ['shield', 'Protect']],
+    cap: [['bulb', 'Comprehend'], ['compass', 'Approach'], ['shield', 'Protect']],
     capNote: 'We offer an encounter. The animals decide: we never chase them.',
   },
   paco: {
@@ -131,7 +131,7 @@ const es = {
     rulesSub: 'Orden prefectoral de La Reunión · 2025',
     rules: [
       ['📅', '1 de julio → 30 de septiembre', 'Periodo de observación de ballenas'],
-      ['🕘', 'Inmersión 9h – 13h', 'Observación en el mar 9h – 16h'],
+      ['🕘', 'Entrada al agua 9h – 13h', 'Observación en el mar 9h – 16h'],
       ['🚤', '3 barcos máx.', 'alrededor de los cetáceos'],
       ['🐢', '4 nudos máx.', 'a menos de 300 m de los animales'],
       ['👥', '6 personas máx. en el agua', '+ el monitor · boya de señalización en superficie · 30 min'],

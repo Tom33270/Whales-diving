@@ -7,6 +7,7 @@ const es = {
     reviews: 'Opiniones',
     about: 'Paco',
     contact: 'Contacto',
+    sub: 'Centro de buceo',
   },
 
   hero: {
@@ -37,7 +38,7 @@ const es = {
   activities: {
     eyebrow: 'Nuestras actividades',
     title: '¿Qué aventura va contigo?',
-    subtitle: `Elige la experiencia que te corresponde. Descubre el buceo, sal al encuentro de los cetáceos con una inmersión, fórmate o explora los mejores sitios de buceo de La Reunión.`,
+    subtitle: `Elige la experiencia que más te guste. Descubre el buceo, sal al encuentro de los cetáceos con una entrada al agua, fórmate o explora los mejores sitios de buceo de La Reunión.`,
     items: [
       {
         slug: 'bapteme-initiation',
@@ -57,7 +58,7 @@ const es = {
         slug: 'cetaces',
         emoji: '🐋',
         title: 'Salidas con cetáceos',
-        description: `Delfines todo el año y ballenas de julio a septiembre. Salidas con inmersión, respetando a los animales.`,
+        description: `Delfines todo el año y ballenas de julio a septiembre. Salidas con entrada al agua, respetando a los animales.`,
         price: 'Desde 90€',
       },
       {
@@ -81,14 +82,14 @@ const es = {
         title: 'Bautismo e Iniciación',
         rows: [
           { label: 'Bautismo · 20-30 min · 6m máx. · a solas con Paco', price: '90€' },
-          { label: 'Iniciación · 40-50 min · 6m máx. · dos o más · cuenta como la 1.ª inmersión de tu PE12 o de tu Nivel 1', price: '120€', star: "* Primera inmersión: siempre a solas con tu instructor." },
+          { label: 'Iniciación · 40-50 min · 6m máx. · dos o más · cuenta como la 1.ª inmersión de tu PE12 o de tu Nivel 1', price: '120€', star: "* Primera inmersión: siempre a solas con tu monitor." },
         ],
       },
       {
         title: 'Formaciones',
         rows: [
-          { label: 'Buceador Guiado 12m (PE12) · 3 inmersiones · certificación + clases teóricas incluidas', price: '270€', star: "* Primera inmersión: siempre a solas con tu instructor." },
-          { label: 'Nivel 1 (PE20) / Open Water 20m · 5 inmersiones · certificación + clases teóricas incluidas', price: '450€', star: "* Primera inmersión: siempre a solas con tu instructor." },
+          { label: 'Buceador Guiado 12m (PE12) · 3 inmersiones · certificación + clases teóricas incluidas', price: '270€', star: "* Primera inmersión: siempre a solas con tu monitor." },
+          { label: 'Nivel 1 (PE20) / Open Water 20m · 5 inmersiones · certificación + clases teóricas incluidas', price: '450€', star: "* Primera inmersión: siempre a solas con tu monitor." },
           { label: 'Nivel 2 (PA20 + PE40) · 10 inmersiones · certificación + cuaderno de buceo incluidos', price: '800€' },
           { label: 'Buceador Autónomo 20m (PA20) · 6 inmersiones · certificación + clases teóricas incluidas', price: '480€' },
           { label: 'Buceador Guiado 40m (PE40) · 4 inmersiones · certificación + clases teóricas incluidas', price: '320€' },
@@ -116,7 +117,7 @@ const es = {
   },
 
   cetacean: {
-    eyebrow: 'Temporada alta · Julio a Septiembre',
+    eyebrow: 'Temporada alta · Julio a septiembre',
     title: 'La temporada de las ballenas',
     text: `Cada invierno austral, las ballenas jorobadas migran desde sus zonas de alimentación de la Antártida hacia las aguas tropicales del océano Índico, especialmente alrededor de La Reunión.
 
@@ -143,7 +144,7 @@ Los ballenatos son amamantados por su madre durante su estancia en las aguas tro
 
 
 Tras su estancia en las aguas cálidas del océano Índico, las ballenas regresan a sus zonas de alimentación australes.`,
-    text2: `PROTOCOLO DE INMERSIÓN C.A.P.:
+    text2: `PROTOCOLO C.A.P. DE ENTRADA AL AGUA:
 
 
 
@@ -155,7 +156,7 @@ En Whale Diving hemos elegido dar prioridad a la observación y al respeto de lo
 
 
 
-Antes de cada inmersión, un briefing explica el comportamiento de los cetáceos y las reglas de aproximación. Aplicamos el protocolo C.A.P. — Comprender, Acercarse, Proteger — para limitar al máximo la molestia a los animales y favorecer una observación respetuosa.
+Antes de cada entrada al agua, un briefing explica el comportamiento de los cetáceos y las reglas de aproximación. Aplicamos el protocolo C.A.P. — Comprender, Acercarse, Proteger — para limitar al máximo la molestia a los animales y favorecer una observación respetuosa.
 
 
 
@@ -205,6 +206,7 @@ El encuentro se hace a su ritmo, nunca al nuestro.`,
   about: {
     eyebrow: 'El monitor',
     title: 'Paco',
+    photo_alt: 'Paco, monitor de Whale Diving',
     quote: `«El verdadero lujo hoy es la calma, la calidad de la experiencia y el respeto por el océano.»`,
     bio: `Me llamo François, pero todo el mundo me llama Paco. Originario de La Reunión, soy monitor de buceo titulado de Estado E3 (DEJEPS) y PADI Master Scuba Diver Trainer (MSDT).
 
@@ -246,7 +248,7 @@ Ya sea un bautismo, una salida con cetáceos, una formación o una inmersión de
     location: 'Saint-Gilles-les-Bains · Isla de la Reunión',
     links: [
       { label: 'Aviso legal', href: '/mentions-legales' },
-      { label: 'CGV', href: '/cgv' },
+      { label: 'Condiciones de venta', href: '/cgv' },
       { label: 'Política de privacidad', href: '/politique-confidentialite' },
     ],
     copyright: '© 2026 Whale Diving. Todos los derechos reservados.',

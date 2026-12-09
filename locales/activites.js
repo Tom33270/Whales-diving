@@ -177,7 +177,7 @@ const en = {
     perDive: '/dive',
   },
   bapteme: {
-    eyebrow: '🤿 Discovery & First Dive',
+    eyebrow: '🤿 Discovery Dive & Initiation',
     title: 'Your first breath underwater',
     subtitle: 'From age 8 · 6m max depth · Alone or together',
     introTitle: 'A safe first experience',
@@ -253,13 +253,13 @@ const en = {
     capEyebrow: 'Ethics & respect',
     capTitle: 'The C.A.P. protocol',
     cap: [
-      ['U', 'Understand', 'Briefing before the trip: cetacean behaviour and approach rules.'],
+      ['C', 'Comprehend', 'Briefing before the trip: cetacean behaviour and approach rules.'],
       ['A', 'Approach', 'Gently, engine off, at the regulatory distance. No chasing: the animals choose the contact.'],
       ['P', 'Protect', 'At the first sign of stress, we move away. The animal comes first.'],
     ],
     pricingTitle: 'Book your trip',
     rows: [
-      { label: 'Low whale season', sub: '1 person · 2h30 · 6 people max · Dolphins' },
+      { label: 'Outside whale season', sub: '1 person · 2h30 · 6 people max · Dolphins' },
       { label: 'High whale season', sub: 'July to September · Private trip possible' },
     ],
   },
@@ -371,7 +371,7 @@ const es = {
     badge: 'Recomendado',
     cards: [
       { name: 'Bautismo', features: ['20 a 30 minutos bajo el agua', 'Profundidad máx. 6m', 'Material completo incluido', 'Briefing de seguridad incluido', 'A solas con Paco'] },
-      { name: 'Iniciación', features: ['40 a 50 minutos bajo el agua', 'Profundidad máx. 6m', 'Material completo incluido', 'Briefing de seguridad incluido', 'Cuenta como la 1.ª inmersión de tu PE12 o de tu Nivel 1', 'Para bucear dos o más'], star: "* Primera inmersión: siempre a solas con tu instructor." },
+      { name: 'Iniciación', features: ['40 a 50 minutos bajo el agua', 'Profundidad máx. 6m', 'Material completo incluido', 'Briefing de seguridad incluido', 'Cuenta como la 1.ª inmersión de tu PE12 o de tu Nivel 1', 'Para bucear dos o más'], star: "* Primera inmersión: siempre a solas con tu monitor." },
     ],
   },
   exploration: {
@@ -424,7 +424,7 @@ const es = {
     ],
     pricingTitle: 'Reserva tu salida',
     rows: [
-      { label: 'Temporada baja de ballenas', sub: '1 persona · 2h30 · 6 personas máx. · Delfines' },
+      { label: 'Fuera de temporada de ballenas', sub: '1 persona · 2h30 · 6 personas máx. · Delfines' },
       { label: 'Temporada alta de ballenas', sub: 'Julio a septiembre · Salida privada posible' },
     ],
   },
@@ -449,7 +449,7 @@ const es = {
         reserve: 'Pedir información',
       },
       n1: {
-        star: "* Primera inmersión: siempre a solas con tu instructor.",
+        star: "* Primera inmersión: siempre a solas con tu monitor.",
         title: 'Nivel 1 (PE20) / Open Water 20m', duration: '5 inmersiones',
         pourQui: 'Principiantes: tus primeras inmersiones de verdad, hasta 20 m con un monitor (PE20)',
         apprendre: ['Usar tu equipo', 'Dominar tu flotabilidad', 'Comunicarte bajo el agua', 'Los buenos reflejos de seguridad'],
@@ -478,7 +478,7 @@ const es = {
         included: ['6 inmersiones en el mar', 'Orientación submarina', 'Organización y preparación de la inmersión', 'Gestión autónoma de la seguridad', 'Certificación ANMP internacional', 'Clases teóricas', 'Material incluido'],
       },
       pe12: {
-        star: "* Primera inmersión: siempre a solas con tu instructor.",
+        star: "* Primera inmersión: siempre a solas con tu monitor.",
         title: 'Buceador Guiado 12m (PE12)', duration: '3 inmersiones',
         pourQui: '¿Poco tiempo? 3 inmersiones para certificarte hasta 12 m',
         apprendre: ['Las técnicas básicas', 'Bucear guiado hasta 12 m', 'Terminar el Nivel 1 más tarde con 2 inmersiones'],
