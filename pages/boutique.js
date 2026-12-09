@@ -2,11 +2,14 @@ import { useEffect } from 'react';
 import Head from 'next/head';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
-import { MARKUP, CSS, initShop } from '../components/boutique/shop';
+import { markupFor, CSS, initShop } from '../components/boutique/shop';
+import { useLang } from '../context/LangContext';
 
 // Page boutique « Diving Shop » : t-shirts et casquettes, retrait au club, commande sur WhatsApp.
 export default function Boutique() {
-  useEffect(() => initShop(), []);
+  const { lang } = useLang();
+  // La boutique est refaite dans la bonne langue à chaque changement FR / EN / ES.
+  useEffect(() => initShop(lang), [lang]);
   return (
     <>
       <Head>
@@ -19,7 +22,7 @@ export default function Boutique() {
         <link rel="canonical" href="https://www.whale-diving.re/boutique" />
       </Head>
       <Navbar />
-      <main className="wdshop" dangerouslySetInnerHTML={{ __html: MARKUP }} />
+      <main key={lang} className="wdshop" dangerouslySetInnerHTML={{ __html: markupFor(lang) }} />
       <Footer />
       <style jsx global>{CSS}</style>
     </>
