@@ -159,6 +159,19 @@ begin
 end $$;
 
 -- ============================================================
+--  Droits d'accès par l'API : seuls les comptes connectés, jamais les visiteurs
+-- ============================================================
+grant usage on schema public to authenticated;
+revoke all on public.profils, public.plongees, public.progression, public.quiz,
+  public.paiements, public.reglages from anon;
+grant select, insert, update, delete on public.profils, public.plongees, public.progression,
+  public.quiz, public.paiements, public.reglages to authenticated;
+revoke execute on function public.est_moniteur(), public.carnet_ouvert(uuid),
+  public.deposer_caci(text) from public, anon;
+grant execute on function public.est_moniteur(), public.carnet_ouvert(uuid),
+  public.deposer_caci(text) to authenticated;
+
+-- ============================================================
 --  Règles de sécurité (RLS)
 -- ============================================================
 alter table public.profils enable row level security;
