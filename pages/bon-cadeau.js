@@ -45,10 +45,10 @@ const TXT = {
     ],
     star: '* Première immersion : toujours seul avec votre moniteur.',
     cards: (t) => [
-      { name: 'Baptême', price: `${t.bapteme}€`, features: ['Seul avec Paco', '20 à 30 minutes, 6 m max', 'Dès 8 ans'] },
-      { name: 'Initiation', price: `${t.initiation}€`, featured: true, features: ['Pour plonger à 2 ou à plusieurs', '40 à 50 minutes, 6 m max', 'Sans aucune expérience'], star: true },
-      { name: 'Sortie cétacés', price: `${t.cetaces_hors_saison}€`, note: `* ${t.cetaces_haute_saison}€ en haute saison, de juillet à septembre`, features: ["Dauphins toute l'année", 'Baleines de juillet à septembre', "Avec mise à l'eau"] },
-      { name: 'Niveau 1', price: `${t.niveau_1}€`, features: ["5 plongées, jusqu'à 20 m", 'Certification internationale', 'Cours théorique et matériel inclus'], star: true },
+      { name: 'Baptême', price: `${t.bapteme}€`, wa: `Bonjour Paco, je voudrais offrir un bon cadeau Baptême (${t.bapteme} €).`, features: ['Seul avec Paco', '20 à 30 minutes, 6 m max', 'Dès 8 ans'] },
+      { name: 'Initiation', price: `${t.initiation}€`, wa: `Bonjour Paco, je voudrais offrir un bon cadeau Initiation (${t.initiation} €).`, featured: true, features: ['Pour plonger à 2 ou à plusieurs', '40 à 50 minutes, 6 m max', 'Sans aucune expérience'], star: true },
+      { name: 'Sortie cétacés', price: `${t.cetaces_hors_saison}€`, wa: `Bonjour Paco, je voudrais offrir un bon cadeau Sortie cétacés (${t.cetaces_hors_saison} €, ${t.cetaces_haute_saison} € de juillet à septembre).`, note: `* ${t.cetaces_haute_saison}€ en haute saison, de juillet à septembre`, features: ["Dauphins toute l'année", 'Baleines de juillet à septembre', "Avec mise à l'eau"] },
+      { name: 'Niveau 1', price: `${t.niveau_1}€`, wa: `Bonjour Paco, je voudrais offrir un bon cadeau Niveau 1 (${t.niveau_1} €).`, features: ["5 plongées, jusqu'à 20 m", 'Certification internationale', 'Cours théorique et matériel inclus'], star: true },
     ],
   },
   en: {
@@ -84,10 +84,10 @@ const TXT = {
     ],
     star: '* First immersion: always one-to-one with your instructor.',
     cards: (t) => [
-      { name: 'Discovery dive', price: `€${t.bapteme}`, features: ['One-to-one with Paco', '20 to 30 minutes, 6 m max', 'From age 8'] },
-      { name: 'Initiation', price: `€${t.initiation}`, featured: true, features: ['To dive as two or more', '40 to 50 minutes, 6 m max', 'No experience needed'], star: true },
-      { name: 'Whale & dolphin trip', price: `€${t.cetaces_hors_saison}`, note: `* €${t.cetaces_haute_saison} in high season, July to September`, features: ['Dolphins all year round', 'Whales from July to September', 'With an in-water encounter'] },
-      { name: 'Level 1', price: `€${t.niveau_1}`, features: ['5 dives, down to 20 m', 'International certification', 'Theory lessons and equipment included'], star: true },
+      { name: 'Discovery dive', price: `€${t.bapteme}`, wa: `Hello Paco, I'd like to give a Discovery dive gift voucher (€${t.bapteme}).`, features: ['One-to-one with Paco', '20 to 30 minutes, 6 m max', 'From age 8'] },
+      { name: 'Initiation', price: `€${t.initiation}`, wa: `Hello Paco, I'd like to give an Initiation dive gift voucher (€${t.initiation}).`, featured: true, features: ['To dive as two or more', '40 to 50 minutes, 6 m max', 'No experience needed'], star: true },
+      { name: 'Whale & dolphin trip', price: `€${t.cetaces_hors_saison}`, wa: `Hello Paco, I'd like to give a Whale & dolphin trip gift voucher (€${t.cetaces_hors_saison}, €${t.cetaces_haute_saison} July to September).`, note: `* €${t.cetaces_haute_saison} in high season, July to September`, features: ['Dolphins all year round', 'Whales from July to September', 'With an in-water encounter'] },
+      { name: 'Level 1', price: `€${t.niveau_1}`, wa: `Hello Paco, I'd like to give a Level 1 gift voucher (€${t.niveau_1}).`, features: ['5 dives, down to 20 m', 'International certification', 'Theory lessons and equipment included'], star: true },
     ],
   },
   es: {
@@ -123,10 +123,10 @@ const TXT = {
     ],
     star: '* Primera inmersión: siempre a solas con tu monitor.',
     cards: (t) => [
-      { name: 'Bautismo', price: `${t.bapteme}€`, features: ['A solas con Paco', '20 a 30 minutos, 6 m máx.', 'Desde 8 años'] },
-      { name: 'Iniciación', price: `${t.initiation}€`, featured: true, features: ['Para bucear dos o más', '40 a 50 minutos, 6 m máx.', 'Sin ninguna experiencia'], star: true },
-      { name: 'Salida con cetáceos', price: `${t.cetaces_hors_saison}€`, note: `* ${t.cetaces_haute_saison}€ en temporada alta, de julio a septiembre`, features: ['Delfines todo el año', 'Ballenas de julio a septiembre', 'Con entrada al agua'] },
-      { name: 'Nivel 1', price: `${t.niveau_1}€`, features: ['5 inmersiones, hasta 20 m', 'Certificación internacional', 'Clases teóricas y material incluidos'], star: true },
+      { name: 'Bautismo', price: `${t.bapteme}€`, wa: `Hola Paco, me gustaría regalar un bono regalo Bautismo (${t.bapteme} €).`, features: ['A solas con Paco', '20 a 30 minutos, 6 m máx.', 'Desde 8 años'] },
+      { name: 'Iniciación', price: `${t.initiation}€`, wa: `Hola Paco, me gustaría regalar un bono regalo Iniciación (${t.initiation} €).`, featured: true, features: ['Para bucear dos o más', '40 a 50 minutos, 6 m máx.', 'Sin ninguna experiencia'], star: true },
+      { name: 'Salida con cetáceos', price: `${t.cetaces_hors_saison}€`, wa: `Hola Paco, me gustaría regalar un bono regalo Salida con cetáceos (${t.cetaces_hors_saison} €, ${t.cetaces_haute_saison} € de julio a septiembre).`, note: `* ${t.cetaces_haute_saison}€ en temporada alta, de julio a septiembre`, features: ['Delfines todo el año', 'Ballenas de julio a septiembre', 'Con entrada al agua'] },
+      { name: 'Nivel 1', price: `${t.niveau_1}€`, wa: `Hola Paco, me gustaría regalar un bono regalo Nivel 1 (${t.niveau_1} €).`, features: ['5 inmersiones, hasta 20 m', 'Certificación internacional', 'Clases teóricas y material incluidos'], star: true },
     ],
   },
 };
@@ -174,7 +174,7 @@ export default function BonCadeau() {
                     {card.features.map((f, j) => <li key={j}><Icon name="check" /> {f}</li>)}
                   </ul>
                   {card.star && <p className={styles.warning} style={{ margin: '-0.5rem 0 1rem' }}>{card.star}</p>}
-                  <WhatsappBtn className={styles.btn__primary}>{c.cta}</WhatsappBtn>
+                  <WhatsappBtn className={styles.btn__primary} message={card.wa}>{c.cta}</WhatsappBtn>
                 </div>
               ))}
             </div>

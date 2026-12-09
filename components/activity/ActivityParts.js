@@ -3,15 +3,16 @@ import { PhoneIcon, WaIcon } from '../BrandIcons';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useLang } from '../../context/LangContext';
-import { waUrl, waTopic, waTrack } from '../../lib/whatsapp';
+import { waUrl, waText, waTopic, waTrack } from '../../lib/whatsapp';
 import content from '../../content.config';
 import styles from '../../styles/ActivityDetail.module.css';
 
 const { contact } = content;
-export function WhatsappBtn({ children, className }) {
+export function WhatsappBtn({ children, className, message }) {
   const { lang } = useLang();
   const { pathname } = useRouter();
-  const url = waUrl(waTopic(pathname), lang);
+  // message : texte WhatsApp précis (ex. bouton « Offrir ce bon » d'une formule), sinon le message de la page
+  const url = message ? waText(message) : waUrl(waTopic(pathname), lang);
   return (
     <a href={url} target="_blank" rel="noopener noreferrer" className={`${styles.btn} ${className || styles.btn__whatsapp}`} onClick={() => waTrack(url)}>
       <WaIcon />
