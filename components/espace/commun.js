@@ -44,7 +44,11 @@ export function useCompte() {
     if (!espacePret) return setEtat({ charge: false, session: null, profil: null });
     let actif = true;
     sb().auth.getSession().then(({ data }) => actif && chargerProfil(data.session));
-    const { data: sub } = sb().auth.onAuthStateChange((_e, session) => actif && chargerProfil(session));
+    // Ne jamais appeler Supabase directement dans ce rappel : il tourne pendant que
+    // Supabase garde son verrou de session, et la page resterait en « Chargement… ».
+    const { data: sub } = sb().auth.onAuthStateChange((_e, session) => {
+      setTimeout(() => actif && chargerProfil(session), 0);
+    });
     return () => { actif = false; sub.subscription.unsubscribe(); };
   }, []);
 
