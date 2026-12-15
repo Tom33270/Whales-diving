@@ -101,7 +101,7 @@ const fr = {
         title: 'Sorties cétacés',
         rows: [
           { label: 'Basse saison · dauphins · 2h30 · 6 pers. max · par personne', price: '90€' },
-          { label: 'Haute saison baleines · juil.–sept. · 3h · 6 pers. max · sortie privée possible', price: '120€' },
+          { label: 'Haute saison baleines · juil.–sept. · 3h · 6 pers. max · sortie privée possible', price: '120€', star: 'Plus nombreux ? Groupe sur demande.' },
         ],
       },
       {

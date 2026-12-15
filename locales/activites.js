@@ -93,6 +93,7 @@ const fr = {
       ['P', 'Protéger', "Au moindre signe de stress, on s'éloigne. L'animal passe avant tout."],
     ],
     pricingTitle: 'Réservez votre sortie',
+    groupNote: 'Plus nombreux ? Groupe sur demande.',
     rows: [
       { label: 'Hors saison baleine', sub: '1 personne · 2h30 · 6 pers. max · Dauphins' },
       { label: 'Haute saison baleine', sub: 'Juillet à septembre · Sortie privée possible' },
@@ -106,7 +107,7 @@ const fr = {
     lead: 'Des certifications ANMP reconnues dans le monde entier.',
     points: [
       ['🌍', 'Valable partout :', 'certification ANMP reconnue à l\'international'],
-      ['👥', 'Petit groupe :', '6 personnes max'],
+      ['👥', 'Petit groupe :', '4 élèves max par moniteur'],
       ['🐢', 'À votre rythme,', 'sans pression'],
       ['🗣️', 'Cours en français,', 'anglais ou espagnol'],
     ],
@@ -258,6 +259,7 @@ const en = {
       ['P', 'Protect', 'At the first sign of stress, we move away. The animal comes first.'],
     ],
     pricingTitle: 'Book your trip',
+    groupNote: 'More of you? Groups on request.',
     rows: [
       { label: 'Outside whale season', sub: '1 person · 2h30 · 6 people max · Dolphins' },
       { label: 'High whale season', sub: 'July to September · Private trip possible' },
@@ -271,7 +273,7 @@ const en = {
     lead: 'ANMP certifications recognised worldwide.',
     points: [
       ['🌍', 'Valid everywhere:', 'internationally recognised ANMP certification'],
-      ['👥', 'Small group:', '6 people max'],
+      ['👥', 'Small group:', '4 students max per instructor'],
       ['🐢', 'At your own pace,', 'no pressure'],
       ['🗣️', 'Taught in French,', 'English or Spanish'],
     ],
@@ -423,6 +425,7 @@ const es = {
       ['P', 'Proteger', 'A la menor señal de estrés, nos alejamos. El animal es lo primero.'],
     ],
     pricingTitle: 'Reserva tu salida',
+    groupNote: '¿Sois más? Grupo bajo petición.',
     rows: [
       { label: 'Fuera de temporada de ballenas', sub: '1 persona · 2h30 · 6 personas máx. · Delfines' },
       { label: 'Temporada alta de ballenas', sub: 'Julio a septiembre · Salida privada posible' },
@@ -436,7 +439,7 @@ const es = {
     lead: 'Certificaciones ANMP reconocidas en todo el mundo.',
     points: [
       ['🌍', 'Válida en todas partes:', 'certificación ANMP reconocida internacionalmente'],
-      ['👥', 'Grupo pequeño:', '6 personas máx.'],
+      ['👥', 'Grupo pequeño:', '4 alumnos máx. por monitor'],
       ['🐢', 'A tu ritmo,', 'sin presión'],
       ['🗣️', 'Clases en francés,', 'inglés o español'],
     ],

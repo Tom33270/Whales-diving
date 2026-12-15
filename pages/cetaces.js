@@ -66,6 +66,7 @@ export default function Cetaces() {
                 </div>
               ))}
             </div>
+            {c.groupNote && <p className={styles.table__sublabel} style={{ maxWidth: 640, textAlign: 'center', margin: '-1.25rem 0 1.5rem' }}>{c.groupNote}</p>}
             <div className={styles.pricing__cta}>
               <a href={contact.telephone_url} className={`${styles.btn} ${styles.btn__primary}`}><PhoneIcon />{common.call}</a>
               <WhatsappBtn>{common.whatsapp}</WhatsappBtn>
