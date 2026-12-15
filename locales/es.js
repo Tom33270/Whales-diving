@@ -101,7 +101,7 @@ const es = {
         title: 'Salidas con cetáceos',
         rows: [
           { label: 'Temporada baja · delfines · 2h30 · 6 personas máx. · por persona', price: '90€' },
-          { label: 'Temporada de ballenas · jul.–sept. · 3h · 6 personas máx. · salida privada posible', price: '120€' },
+          { label: 'Temporada de ballenas · jul.–sept. · 3h · 6 personas máx. · salida privada posible', price: '120€', star: '¿Sois más? Grupo bajo petición.' },
         ],
       },
       {
