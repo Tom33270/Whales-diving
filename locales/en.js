@@ -101,7 +101,7 @@ const en = {
         title: 'Whale & Dolphin Trips',
         rows: [
           { label: 'Low season · dolphins · 2h30 · 6 people max · per person', price: '€90' },
-          { label: 'Whale season · Jul–Sep · 3h · 6 people max · private trip possible', price: '€120', star: 'More of you? Groups on request.' },
+          { label: 'Whale season · Jul–Sep · 3h · 6 people max · private trip possible', price: '€120', star: 'More than 6 people? On request.' },
         ],
       },
       {
