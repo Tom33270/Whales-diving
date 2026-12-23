@@ -10,7 +10,7 @@ import styles from '../styles/ActivityDetail.module.css';
 
 // Page bon cadeau (29/11/2026), traduite en anglais et espagnol le 08/12/2026.
 // Règles de Paco : « offrir une rencontre avec l'océan », prêt en 24 h, valable 12 mois, report sans frais,
-// paiement par virement bancaire ou Wero, baptême puis initiation (Paco, 29/11).
+// paiement par virement bancaire uniquement (Paco, 17/12/2026), baptême puis initiation (Paco, 29/11).
 const TXT = {
   fr: {
     eyebrow: 'Bon cadeau',
@@ -20,7 +20,7 @@ const TXT = {
     lead: 'Pour Noël, un anniversaire ou sans raison. Trois étapes, tout se fait sur WhatsApp.',
     points: [
       ['💬', '1. Vous écrivez à Paco', 'sur WhatsApp'],
-      ['🧭', '2. Paco vous conseille la bonne activité', 'et vous dit comment payer (virement ou Wero)'],
+      ['🧭', '2. Paco vous conseille la bonne activité', 'et vous envoie le RIB (virement uniquement)'],
       ['✉', '3. Vous recevez le bon en 24 h,', 'à imprimer ou à envoyer'],
     ],
     highlights: [
@@ -39,7 +39,7 @@ const TXT = {
     faqTitle: 'Vos questions',
     faq: [
       ['Je suis pressé, c\'est pour bientôt', 'Le bon est prêt en 24 h après le paiement. Vous le recevez sur WhatsApp, à imprimer ou à transférer.'],
-      ['Comment je paie ?', 'Par virement bancaire ou par Wero.'],
+      ['Comment je paie ?', 'Par virement bancaire uniquement. Paco vous envoie le RIB.'],
       ['Combien de temps est-il valable ?', '12 mois. La personne choisit sa date avec Paco.'],
       ["Et s'il fait mauvais le jour prévu ?", 'On reporte, sans frais.'],
     ],
@@ -59,7 +59,7 @@ const TXT = {
     lead: 'For Christmas, a birthday or just because. Three steps, all on WhatsApp.',
     points: [
       ['💬', '1. You message Paco', 'on WhatsApp'],
-      ['🧭', '2. Paco suggests the right activity', 'and tells you how to pay (bank transfer or Wero)'],
+      ['🧭', '2. Paco suggests the right activity', 'and sends you the bank details (bank transfer only)'],
       ['✉', '3. You receive the voucher within 24 hours,', 'to print or to send'],
     ],
     highlights: [
@@ -78,7 +78,7 @@ const TXT = {
     faqTitle: 'Your questions',
     faq: [
       ["I'm in a hurry, it's for soon", 'The voucher is ready within 24 hours of payment. You receive it on WhatsApp, to print or to forward.'],
-      ['How do I pay?', 'By bank transfer or with Wero.'],
+      ['How do I pay?', 'By bank transfer only. Paco sends you the bank details.'],
       ['How long is it valid?', '12 months. The person chooses their date with Paco.'],
       ["What if the weather is bad on the day?", 'We reschedule, at no cost.'],
     ],
@@ -98,7 +98,7 @@ const TXT = {
     lead: 'Para Navidad, un cumpleaños o porque sí. Tres pasos, todo por WhatsApp.',
     points: [
       ['💬', '1. Escribes a Paco', 'por WhatsApp'],
-      ['🧭', '2. Paco te aconseja la actividad adecuada', 'y te explica cómo pagar (transferencia o Wero)'],
+      ['🧭', '2. Paco te aconseja la actividad adecuada', 'y te envía los datos bancarios (solo transferencia)'],
       ['✉', '3. Recibes el bono en 24 h,', 'para imprimir o enviar'],
     ],
     highlights: [
@@ -117,7 +117,7 @@ const TXT = {
     faqTitle: 'Tus preguntas',
     faq: [
       ['Tengo prisa, es para pronto', 'El bono está listo 24 h después del pago. Lo recibes por WhatsApp, para imprimir o reenviar.'],
-      ['¿Cómo pago?', 'Por transferencia bancaria o con Wero.'],
+      ['¿Cómo pago?', 'Solo por transferencia bancaria. Paco te envía los datos bancarios.'],
       ['¿Cuánto tiempo es válido?', '12 meses. La persona elige su fecha con Paco.'],
       ['¿Y si hace mal tiempo el día previsto?', 'Se aplaza, sin coste.'],
     ],
