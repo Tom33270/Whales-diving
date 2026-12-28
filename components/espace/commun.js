@@ -37,8 +37,9 @@ export function useCompte() {
 
   async function chargerProfil(session) {
     if (!session) return setEtat({ charge: false, session: null, profil: null });
-    const { data } = await sb().from('profils').select('*').eq('id', session.user.id).maybeSingle();
-    setEtat({ charge: false, session, profil: data || null });
+    const { data, error } = await sb().from('profils').select('*').eq('id', session.user.id).maybeSingle();
+    // Lecture ratée (réseau) : on garde le profil déjà affiché, jamais un faux « en attente »
+    setEtat((av) => ({ charge: false, session, profil: error ? av.profil : data || null, erreur: !!error && !av.profil }));
   }
 
   useEffect(() => {
@@ -200,6 +201,18 @@ export function ChoisirMdp({ titre, compte }) {
   );
 }
 // « local » : se déconnecter ici ne ferme pas l'espace sur les autres appareils
+export function Injoignable({ titre, reessayer }) {
+  return (
+    <Cadre titre={titre} etroit>
+      <h1 className={s.title}>{titre}</h1>
+      <div className={s.card}>
+        <p className={s.mut}>Ton espace n&apos;a pas pu se charger. Rien n&apos;est effacé. Vérifie ta connexion internet, puis réessaie.</p>
+        <button className={`${s.btn} ${s.mt}`} onClick={reessayer}>Réessayer</button>
+      </div>
+    </Cadre>
+  );
+}
+
 export function Deconnexion() {
   return (
     <button className={s.btnGhost} onClick={async () => { await sb().auth.signOut({ scope: 'local' }); window.location.href = '/'; }}>
