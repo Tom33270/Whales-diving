@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 import QRCode from 'qrcode';
-import { Cadre, PasPret, Connexion, Deconnexion, Profil, useCompte, s } from '../components/espace/commun';
+import { Cadre, PasPret, Connexion, ChoisirMdp, Deconnexion, Profil, useCompte, s } from '../components/espace/commun';
 import {
   sb, espacePret, FORMATIONS, PLONGEES, PRIX, MOYENS, SAVOIR_FAIRE, QUIZ,
   eur, fr, aujourdhui, finCaci, caciOk, age, bilanPaiement, plongeesComptees,
@@ -18,6 +18,7 @@ export default function Pro() {
       </Cadre>
     );
   }
+  if (compte.choisirMdp) return <ChoisirMdp titre="Espace moniteur" compte={compte} />;
   if (!compte.profil || compte.profil.role !== 'moniteur') {
     return (
       <Cadre titre="Espace moniteur" etroit>

@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
-import { Cadre, PasPret, Connexion, Deconnexion, Profil, useCompte, s } from '../components/espace/commun';
+import { Cadre, PasPret, Connexion, ChoisirMdp, Deconnexion, Profil, useCompte, s } from '../components/espace/commun';
 import {
   sb, espacePret, PLONGEES, LIVRETS, SAVOIR_FAIRE, QUIZ, AVIS_GOOGLE,
   eur, fr, aujourdhui, finCaci, caciOk, bilanPaiement, plongeesComptees,
@@ -25,6 +25,8 @@ export default function Espace() {
       </Cadre>
     );
   }
+
+  if (compte.choisirMdp) return <ChoisirMdp titre="Espace élève" compte={compte} />;
 
   const p = compte.profil;
   if (p && p.role === 'moniteur') {
