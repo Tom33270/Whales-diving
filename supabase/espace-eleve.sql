@@ -135,12 +135,14 @@ drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users
   for each row execute function public.nouveau_compte();
 
--- Carnet ouvert ? Sans certificat validé, le carnet se bloque à partir de la
+-- Carnet ouvert ? Le certificat déposé suffit (Paco, 28/12/2026), sans attendre sa
+-- validation. Sans certificat déposé, le carnet se bloque à partir de la
 -- plongée n° « blocage » (réglable par Paco, de 1 à 3).
 create or replace function public.carnet_ouvert(e uuid) returns boolean
 language sql stable security definer set search_path = public as $$
   select
-    (p.caci_statut = 'valide' and p.caci_date is not null
+    p.caci_statut = 'envoye'
+    or (p.caci_statut = 'valide' and p.caci_date is not null
       and p.caci_date + interval '1 year' > coalesce(p.formation_debut, current_date))
     or (select count(*) from plongees x where x.eleve = e and x.formation = p.formation)
        < (select blocage from reglages where id = 1) - 1
