@@ -56,7 +56,7 @@ export default function Inscription() {
         <h1 className={s.title}>C&apos;est presque fini !</h1>
         <div className={s.card}>
           <p className={s.h3}>1. Ouvre tes e-mails 📩</p>
-          <p className={s.mut}>Clique sur le lien envoyé à <b>{f.email}</b> (regarde aussi dans les spams).</p>
+          <p className={s.mut}>Clique sur le lien envoyé à <b>{f.email}</b> (regarde aussi dans les spams), puis choisis ton mot de passe.</p>
           <p className={`${s.h3} ${s.mt}`}>2. Paco valide ton inscription</p>
           <p className={s.mut}>Ton espace s&apos;ouvre dès que Paco a accepté ta demande.</p>
           <p className={`${s.h3} ${s.mt}`}>3. Dépose ton certificat médical</p>
