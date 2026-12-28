@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 import QRCode from 'qrcode';
-import { Cadre, PasPret, Connexion, ChoisirMdp, Deconnexion, Profil, useCompte, s } from '../components/espace/commun';
+import { Cadre, PasPret, Connexion, ChoisirMdp, Injoignable, Deconnexion, Profil, useCompte, s } from '../components/espace/commun';
 import {
   sb, espacePret, FORMATIONS, PLONGEES, PRIX, MOYENS, SAVOIR_FAIRE, QUIZ,
   eur, fr, aujourdhui, finCaci, caciOk, age, bilanPaiement, plongeesComptees,
@@ -18,6 +18,7 @@ export default function Pro() {
       </Cadre>
     );
   }
+  if (compte.erreur) return <Injoignable titre="Espace moniteur" reessayer={compte.recharger} />;
   if (compte.choisirMdp) return <ChoisirMdp titre="Espace moniteur" compte={compte} />;
   if (!compte.profil || compte.profil.role !== 'moniteur') {
     return (
@@ -122,7 +123,7 @@ function Tableau() {
 
       <div className={s.card}>
         <p className={s.h3}>Réglage du carnet</p>
-        <p className={s.mut}>Sans certificat validé, le carnet de l&apos;élève se bloque à partir de la plongée :</p>
+        <p className={s.mut}>Sans certificat déposé, le carnet de l&apos;élève se bloque à partir de la plongée :</p>
         <select className={`${s.select} ${s.mt}`} style={{ maxWidth: 220 }} value={d.blocage} onChange={(e) => blocage(e.target.value)}>
           <option value="1">Plongée 1 (conseillé)</option>
           <option value="2">Plongée 2</option>
@@ -176,7 +177,7 @@ function Demande({ e, charger }) {
 }
 
 function badgeCaci(e) {
-  if (e.caci_statut === 'envoye') return [s.bWait, 'Certificat à vérifier'];
+  if (e.caci_statut === 'envoye') return [s.bWait, 'Certificat à ranger'];
   if (e.caci_statut === 'valide') return caciOk(e) ? [s.bOk, 'Certificat OK'] : [s.bKo, 'Certificat périmé'];
   if (e.caci_statut === 'refuse') return [s.bKo, 'Certificat refusé'];
   return [s.bKo, 'Pas de certificat'];
@@ -284,7 +285,7 @@ function CertificatPro({ e, maj, charger }) {
     if (!window.confirm(`As-tu bien rangé le certificat dans ta BeeStation (Élèves/${e.prenom} ${e.nom}/Certificat) ? Il va être effacé du site.`)) return;
     if (e.caci_fichier) await sb().storage.from('certificats').remove([e.caci_fichier]);
     await maj({ caci_statut: 'valide', caci_date: date, caci_fichier: null, caci_note: null });
-    setMsg('Certificat validé et effacé du site.');
+    setMsg('Certificat rangé et effacé du site.');
   }
   async function refuser() {
     if (e.caci_fichier) await sb().storage.from('certificats').remove([e.caci_fichier]);
@@ -315,11 +316,11 @@ function CertificatPro({ e, maj, charger }) {
             <div><span className={s.label}>Valable jusqu&apos;au</span><p style={{ paddingTop: 10 }}><b>{fin ? fr(fin) : '—'}</b></p></div>
           </div>
           <div className={`${s.row} ${s.mt}`}>
-            <button className={s.btn} onClick={valider} disabled={!date}>Valider (rangé dans la BeeStation) et effacer du site</button>
+            <button className={s.btn} onClick={valider} disabled={!date}>Rangé dans la BeeStation : effacer du site</button>
           </div>
           <div className={`${s.row} ${s.mt}`}>
-            <input className={s.input} style={{ flex: 1, minWidth: 200 }} placeholder="Pourquoi le refuser ? (l'élève le lit)" value={note} onChange={(x) => setNote(x.target.value)} />
-            <button className={s.btnRed} onClick={refuser}>Refuser</button>
+            <input className={s.input} style={{ flex: 1, minWidth: 200 }} placeholder="Pourquoi un nouveau certificat ? (l'élève le lit)" value={note} onChange={(x) => setNote(x.target.value)} />
+            <button className={s.btnRed} onClick={refuser}>Demander un nouveau certificat</button>
           </div>
         </>
       )}

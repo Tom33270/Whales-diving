@@ -1,9 +1,9 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useRef, useState, useCallback } from 'react';
 import Link from 'next/link';
-import { Cadre, PasPret, Connexion, ChoisirMdp, Deconnexion, Profil, useCompte, s } from '../components/espace/commun';
+import { Cadre, PasPret, Connexion, ChoisirMdp, Injoignable, Deconnexion, Profil, useCompte, s } from '../components/espace/commun';
 import {
   sb, espacePret, PLONGEES, LIVRETS, SAVOIR_FAIRE, QUIZ, AVIS_GOOGLE,
-  eur, fr, aujourdhui, finCaci, caciOk, bilanPaiement, plongeesComptees,
+  eur, fr, aujourdhui, finCaci, caciOk, certificatRecu, bilanPaiement, plongeesComptees,
 } from '../lib/espace';
 
 const ONGLETS = [
@@ -26,6 +26,7 @@ export default function Espace() {
     );
   }
 
+  if (compte.erreur) return <Injoignable titre="Espace élève" reessayer={compte.recharger} />;
   if (compte.choisirMdp) return <ChoisirMdp titre="Espace élève" compte={compte} />;
 
   const p = compte.profil;
@@ -58,7 +59,13 @@ function EspaceEleve({ profil: p, recharger }) {
   const [d, setD] = useState({ plongees: [], progression: [], quiz: [], paiements: [], blocage: 2 });
   const [modal, setModal] = useState(p.caci_statut === 'aucun' || p.caci_statut === 'refuse');
 
+  const [etat, setEtat] = useState('charge'); // charge | ok | erreur
+  const [pret, setPret] = useState(false); // données lues au moins une fois
+  const numero = useRef(0);
+
   const charger = useCallback(async () => {
+    numero.current += 1;
+    const n = numero.current;
     const c = sb();
     const [pl, pr, qz, pa, rg] = await Promise.all([
       c.from('plongees').select('*').eq('eleve', p.id).order('date'),
@@ -67,6 +74,11 @@ function EspaceEleve({ profil: p, recharger }) {
       c.from('paiements').select('*').eq('eleve', p.id).order('date'),
       c.from('reglages').select('blocage').eq('id', 1).maybeSingle(),
     ]);
+    if (n !== numero.current) return; // une lecture plus récente est partie
+    // Lecture ratée : on garde ce qui est affiché et on le dit, jamais des cases vides
+    if (pl.error || pr.error || qz.error || pa.error) return setEtat('erreur');
+    setEtat('ok');
+    setPret(true);
     setD({
       plongees: pl.data || [], progression: pr.data || [], quiz: qz.data || [],
       paiements: pa.data || [], blocage: (rg.data && rg.data.blocage) || 2,
@@ -95,10 +107,17 @@ function EspaceEleve({ profil: p, recharger }) {
         ))}
       </div>
 
-      {onglet === 'accueil' && <Accueil p={p} d={d} aller={aller} />}
-      {onglet === 'cours' && <Cours p={p} d={d} charger={charger} />}
-      {onglet === 'carnet' && <Carnet p={p} d={d} charger={charger} />}
-      {onglet === 'progression' && <Progression p={p} d={d} charger={charger} />}
+      {etat === 'erreur' && (
+        <div className={s.alertRed} role="alert">
+          Tes données n&apos;ont pas pu se charger. Rien n&apos;est effacé.
+          {' '}<button className={s.btnPink} style={{ marginLeft: 8, minHeight: 36, padding: '6px 14px' }} onClick={charger}>Réessayer</button>
+        </div>
+      )}
+      {etat === 'charge' && <p className={s.mut}>Chargement…</p>}
+      {pret && onglet === 'accueil' && <Accueil p={p} d={d} aller={aller} />}
+      {pret && onglet === 'cours' && <Cours p={p} d={d} charger={charger} />}
+      {pret && onglet === 'carnet' && <Carnet p={p} d={d} charger={charger} />}
+      {pret && onglet === 'progression' && <Progression p={p} d={d} charger={charger} />}
       {onglet === 'certificat' && <Certificat p={p} recharger={recharger} />}
       {onglet === 'photos' && <Photos p={p} />}
 
@@ -108,7 +127,7 @@ function EspaceEleve({ profil: p, recharger }) {
         <div className={s.modalBg} role="dialog" aria-modal="true">
           <div className={s.modal}>
             <p className={s.h3} style={{ color: '#B0102F' }}>Ton certificat médical n&apos;est pas encore déposé</p>
-            <p className={s.mut}>Sans certificat validé, Paco ne peut pas te certifier, et ton carnet se bloque.</p>
+            <p className={s.mut}>Sans certificat, Paco ne peut pas te certifier, et ton carnet se bloque.</p>
             <div className={`${s.row} ${s.mt}`}>
               <button className={s.btnPink} onClick={() => { setModal(false); aller('certificat'); }}>Déposer</button>
               <button className={s.btnGhost} onClick={() => setModal(false)}>Plus tard</button>
@@ -126,6 +145,7 @@ function Accueil({ p, d, aller }) {
   const b = bilanPaiement(p, d.paiements, faites);
   const sf = SAVOIR_FAIRE[p.formation] || [];
   const valides = d.progression.filter((x) => x.valide).length;
+  const coches = d.progression.filter((x) => x.coche_eleve && !x.valide).length;
   return (
     <div className={s.grid}>
       <div className={s.card}>
@@ -140,6 +160,7 @@ function Accueil({ p, d, aller }) {
         <div className={s.counter}>{valides} / {sf.length}</div>
         <div className={s.bar}><div className={s.barIn} style={{ width: `${sf.length ? (valides / sf.length) * 100 : 0}%` }} /></div>
         <p className={`${s.small} ${s.mt}`}>Savoir-faire validés par Paco.</p>
+        {coches > 0 && <p className={`${s.note} ${s.mt}`}>Tu en as coché {coches}, c&apos;est enregistré. Paco les valide en mer.</p>}
         <button className={`${s.btnSec} ${s.mt}`} onClick={() => aller('progression')}>Voir la fiche</button>
       </div>
       <div className={s.card}>
@@ -163,14 +184,17 @@ function Cours({ p, d, charger }) {
   const questions = QUIZ[p.formation];
   const [rep, setRep] = useState({});
   const [res, setRes] = useState(null);
+  const [err, setErr] = useState('');
   const [occupe, setOccupe] = useState(false);
 
   async function envoyer() {
     const reponses = questions.map((_, i) => (rep[i] === undefined ? null : rep[i]));
     const score = questions.filter((q, i) => reponses[i] === q.a).length;
     setOccupe(true);
-    await sb().from('quiz').insert({ eleve: p.id, formation: p.formation, reponses, score, total: questions.length });
+    setErr('');
+    const { error } = await sb().from('quiz').insert({ eleve: p.id, formation: p.formation, reponses, score, total: questions.length });
     setOccupe(false);
+    if (error) return setErr('Ton quiz n\'a pas pu partir. Tes réponses sont toujours là : réessaie.');
     setRes({ score, reponses });
     charger();
   }
@@ -204,6 +228,7 @@ function Cours({ p, d, charger }) {
             <button className={s.btnPink} disabled={occupe || Object.keys(rep).length < questions.length} onClick={envoyer}>
               {Object.keys(rep).length < questions.length ? `Réponds aux ${questions.length} questions` : 'Envoyer à Paco'}
             </button>
+            {err && <p className={s.err} role="alert">{err}</p>}
           </>
         )}
         {questions && res && (
@@ -247,7 +272,7 @@ function Carnet({ p, d, charger }) {
   const [ouvert, setOuvert] = useState(false);
   const [err, setErr] = useState('');
   const mesPlongees = d.plongees.filter((x) => x.formation === p.formation);
-  const ok = caciOk(p);
+  const ok = certificatRecu(p);
   const bloque = !ok && mesPlongees.length >= d.blocage - 1;
   const need = PLONGEES[p.formation] || 5;
   const faites = plongeesComptees(p, d.plongees);
@@ -266,7 +291,8 @@ function Carnet({ p, d, charger }) {
     const dejaValides = new Set(d.progression.filter((x) => x.valide).map((x) => x.idx));
     const lignes = f.exercices.filter((i) => !dejaValides.has(i))
       .map((idx) => ({ eleve: p.id, formation: p.formation, idx, coche_eleve: true }));
-    if (lignes.length) await sb().from('progression').upsert(lignes);
+    const pr = lignes.length ? await sb().from('progression').upsert(lignes) : {};
+    if (pr.error) setErr('Ta plongée est enregistrée, mais pas les exercices dans « Ma progression ». Coche-les là-bas.');
     setF(vide); setOuvert(false); charger();
   }
 
@@ -285,7 +311,7 @@ function Carnet({ p, d, charger }) {
           <div><p className={s.h3}>Mon carnet de plongée</p><p className={s.small}>{faites} / {need} plongées signées par Paco{p.formation === 'Niveau 1' ? ' (les plongées du PE12 comptent, 3 au plus)' : ''}</p></div>
           {!bloque && !ouvert && <button className={s.btnPink} onClick={() => setOuvert(true)}>+ Ajouter une plongée</button>}
         </div>
-        {bloque && <p className={`${s.alertRed} ${s.mt}`}>Carnet bloqué : dépose ton certificat médical pour continuer. Paco doit le valider.</p>}
+        {bloque && <p className={`${s.alertRed} ${s.mt}`}>Carnet bloqué : dépose ton certificat médical pour continuer.</p>}
         {ouvert && (
           <form onSubmit={ajouter} className={s.mt}>
             <div className={s.form}>
@@ -331,22 +357,30 @@ function Carnet({ p, d, charger }) {
 function Progression({ p, d, charger }) {
   const sf = SAVOIR_FAIRE[p.formation] || [];
   const ligne = (i) => d.progression.find((x) => x.idx === i) || {};
+  const [enCours, setEnCours] = useState({}); // cases en train de s'enregistrer
+  const [err, setErr] = useState('');
   async function cocher(i, v) {
-    await sb().from('progression').upsert({ eleve: p.id, formation: p.formation, idx: i, coche_eleve: v });
-    charger();
+    setErr('');
+    setEnCours((x) => ({ ...x, [i]: v }));
+    const { error } = await sb().from('progression').upsert({ eleve: p.id, formation: p.formation, idx: i, coche_eleve: v });
+    if (error) setErr(`« ${sf[i]} » n'a pas pu être enregistré. Vérifie ta connexion internet, puis réessaie.`);
+    else await charger();
+    setEnCours((x) => { const y = { ...x }; delete y[i]; return y; });
   }
   return (
     <div className={s.card}>
       <p className={s.h3}>Ma fiche de progression · {p.formation}</p>
-      <p className={s.small}>Coche ce que tu penses savoir faire. Paco valide en mer.</p>
+      <p className={s.small}>Coche ce que tu penses savoir faire : c&apos;est enregistré tout de suite. Paco valide en mer.</p>
+      {err && <p className={s.err} role="alert">{err}</p>}
       {sf.map((n, i) => {
         const l = ligne(i);
+        const coche = i in enCours ? enCours[i] : !!l.coche_eleve;
         return (
           <div key={i} className={s.sk}>
             <label className={s.opt} style={{ padding: 0 }}>
-              <input type="checkbox" checked={!!(l.coche_eleve || l.valide)} disabled={!!l.valide} onChange={(e) => cocher(i, e.target.checked)} />{n}
+              <input type="checkbox" checked={coche || !!l.valide} disabled={!!l.valide || i in enCours} onChange={(e) => cocher(i, e.target.checked)} />{n}
             </label>
-            {l.valide ? <span className={`${s.badge} ${s.bOk}`}>Validé ✓</span> : l.coche_eleve ? <span className={`${s.badge} ${s.bWait}`}>À valider</span> : null}
+            {l.valide ? <span className={`${s.badge} ${s.bOk}`}>Validé ✓</span> : coche ? <span className={`${s.badge} ${s.bWait}`}>À valider</span> : null}
           </div>
         );
       })}
@@ -376,8 +410,8 @@ function Certificat({ p, recharger }) {
 
   const etat = {
     aucun: ['Pas encore déposé', s.bKo],
-    envoye: ['Déposé, Paco le vérifie', s.bWait],
-    valide: ['Vérifié par Paco', s.bOk],
+    envoye: ['Déposé ✓', s.bOk],
+    valide: caciOk(p) ? ['Déposé ✓', s.bOk] : ['À refaire', s.bKo],
     refuse: ['À refaire', s.bKo],
   }[p.caci_statut];
 
@@ -395,7 +429,7 @@ function Certificat({ p, recharger }) {
           </p>
         )}
         {p.caci_statut === 'refuse' && p.caci_note && <p className={s.note}>Paco : {p.caci_note}</p>}
-        <p className={`${s.mut} ${s.mt}`}>Il faut un certificat médical de moins d&apos;un an au début de chaque formation. Sans certificat validé, pas de certification.</p>
+        <p className={`${s.mut} ${s.mt}`}>Il faut un certificat médical de moins d&apos;un an au début de chaque formation. Sans certificat, pas de certification.</p>
         <ol className={s.mut} style={{ paddingLeft: 20, marginTop: 10 }}>
           <li>Télécharge le modèle et apporte-le à ton médecin.</li>
           <li>Prends-le en photo ou scanne-le une fois signé.</li>
@@ -403,7 +437,7 @@ function Certificat({ p, recharger }) {
         </ol>
         <div className={`${s.row} ${s.mt}`}>
           <a className={s.btnSec} href="/docs/modele-certificat-medical.pdf" download>Télécharger le modèle</a>
-          {p.caci_statut !== 'valide' && (
+          {!caciOk(p) && (
             <label className={s.btnPink} style={{ cursor: occupe ? 'default' : 'pointer' }}>
               {occupe ? 'Envoi…' : p.caci_statut === 'envoye' ? 'Remplacer mon certificat' : 'Déposer mon certificat'}
               <input type="file" accept="application/pdf,image/*" onChange={deposer} disabled={occupe} style={{ display: 'none' }} />
