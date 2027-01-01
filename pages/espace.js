@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Cadre, PasPret, Connexion, ChoisirMdp, Injoignable, Deconnexion, Profil, useCompte, s } from '../components/espace/commun';
 import {
   sb, espacePret, PLONGEES, LIVRETS, SAVOIR_FAIRE, QUIZ, AVIS_GOOGLE,
-  eur, fr, aujourdhui, finCaci, caciOk, certificatRecu, bilanPaiement, plongeesComptees,
+  eur, fr, aujourdhui, finCaci, caciOk, certificatRecu, bilanPaiement, plongeesComptees, erreursQuiz,
 } from '../lib/espace';
 
 const ONGLETS = [
@@ -145,22 +145,20 @@ function Accueil({ p, d, aller }) {
   const b = bilanPaiement(p, d.paiements, faites);
   const sf = SAVOIR_FAIRE[p.formation] || [];
   const valides = d.progression.filter((x) => x.valide).length;
-  const coches = d.progression.filter((x) => x.coche_eleve && !x.valide).length;
   return (
     <div className={s.grid}>
       <div className={s.card}>
         <p className={s.h3}>Mes plongées</p>
         <div className={s.counter}>{Math.min(faites, need)} / {need}</div>
         <div className={s.bar}><div className={s.barIn} style={{ width: `${Math.min(100, (faites / need) * 100)}%` }} /></div>
-        <p className={`${s.small} ${s.mt}`}>Plongées signées par Paco.</p>
+        <p className={`${s.small} ${s.mt}`}>Plongées de ma formation.</p>
         <button className={`${s.btnSec} ${s.mt}`} onClick={() => aller('carnet')}>Mon carnet</button>
       </div>
       <div className={s.card}>
         <p className={s.h3}>Ma progression</p>
         <div className={s.counter}>{valides} / {sf.length}</div>
         <div className={s.bar}><div className={s.barIn} style={{ width: `${sf.length ? (valides / sf.length) * 100 : 0}%` }} /></div>
-        <p className={`${s.small} ${s.mt}`}>Savoir-faire validés par Paco.</p>
-        {coches > 0 && <p className={`${s.note} ${s.mt}`}>Tu en as coché {coches}, c&apos;est enregistré. Paco les valide en mer.</p>}
+        <p className={`${s.small} ${s.mt}`}>Savoir-faire validés.</p>
         <button className={`${s.btnSec} ${s.mt}`} onClick={() => aller('progression')}>Voir la fiche</button>
       </div>
       <div className={s.card}>
@@ -186,6 +184,8 @@ function Cours({ p, d, charger }) {
   const [res, setRes] = useState(null);
   const [err, setErr] = useState('');
   const [occupe, setOccupe] = useState(false);
+  // Le quiz qu'on vient de finir est déjà affiché juste au-dessus
+  const anciens = d.quiz.slice(res ? 1 : 0);
 
   async function envoyer() {
     const reponses = questions.map((_, i) => (rep[i] === undefined ? null : rep[i]));
@@ -195,7 +195,7 @@ function Cours({ p, d, charger }) {
     const { error } = await sb().from('quiz').insert({ eleve: p.id, formation: p.formation, reponses, score, total: questions.length });
     setOccupe(false);
     if (error) return setErr('Ton quiz n\'a pas pu partir. Tes réponses sont toujours là : réessaie.');
-    setRes({ score, reponses });
+    setRes({ score, reponses, formation: p.formation });
     charger();
   }
 
@@ -214,7 +214,7 @@ function Cours({ p, d, charger }) {
         {!questions && <p className={s.mut}>Le quiz de cette formation arrive bientôt.</p>}
         {questions && !res && (
           <>
-            <p className={s.mut}>Ce n&apos;est pas un examen : Paco lit tes réponses et te dit quoi revoir.</p>
+            <p className={s.mut}>Ce n&apos;est pas un examen : ta correction s&apos;affiche dès que tu as fini.</p>
             {questions.map((q, i) => (
               <fieldset key={i} className={`${s.q} ${s.mt}`} style={{ border: 0 }}>
                 <legend style={{ fontWeight: 600 }}>{i + 1}. {q.t}</legend>
@@ -226,42 +226,54 @@ function Cours({ p, d, charger }) {
               </fieldset>
             ))}
             <button className={s.btnPink} disabled={occupe || Object.keys(rep).length < questions.length} onClick={envoyer}>
-              {Object.keys(rep).length < questions.length ? `Réponds aux ${questions.length} questions` : 'Envoyer à Paco'}
+              {Object.keys(rep).length < questions.length ? `Réponds aux ${questions.length} questions` : 'Voir ma correction'}
             </button>
             {err && <p className={s.err} role="alert">{err}</p>}
           </>
         )}
         {questions && res && (
           <>
-            <p className={s.good}>Envoyé à Paco ! Tu as {res.score} / {questions.length}.</p>
-            {questions.some((q, i) => res.reponses[i] !== q.a) && (
-              <>
-                <p className={`${s.h3} ${s.mt}`}>À revoir dans ton livret</p>
-                {questions.map((q, i) => res.reponses[i] !== q.a && (
-                  <div key={i} className={s.sk}><span>{q.t}</span><span className={`${s.badge} ${s.bInfo}`}>{q.c}</span></div>
-                ))}
-              </>
-            )}
+            <p className={s.good}>Tu as {res.score} / {questions.length}.</p>
+            <Correction quiz={res} />
             <button className={`${s.btnGhost} ${s.mt}`} onClick={() => { setRes(null); setRep({}); }}>Refaire le quiz</button>
           </>
         )}
       </div>
 
-      {d.quiz.length > 0 && (
+      {anciens.length > 0 && (
         <div className={s.card}>
-          <p className={s.h3}>Mes quiz envoyés</p>
-          {d.quiz.map((q) => (
+          <p className={s.h3}>Mes quiz corrigés</p>
+          {anciens.map((q) => (
             <div key={q.id} className={s.sk} style={{ display: 'block' }}>
               <div className={s.row} style={{ justifyContent: 'space-between' }}>
                 <span>{fr(q.cree_le)} · {q.formation} · <b>{q.score} / {q.total}</b></span>
-                <span className={`${s.badge} ${q.corrige ? s.bOk : s.bWait}`}>{q.corrige ? 'Corrigé par Paco' : 'En attente'}</span>
+                <span className={`${s.badge} ${s.bOk}`}>Corrigé ✓</span>
               </div>
+              <Correction quiz={q} />
               {q.commentaire && <p className={`${s.note} ${s.mt}`}>Paco : {q.commentaire}</p>}
             </div>
           ))}
         </div>
       )}
     </>
+  );
+}
+
+// Correction affichée tout de suite : la réponse donnée, la bonne, et le chapitre à relire
+function Correction({ quiz }) {
+  const faux = erreursQuiz(quiz);
+  if (!faux.length) return <p className={`${s.small} ${s.mt}`}>Bravo, tout est bon !</p>;
+  return (
+    <div className={s.mt}>
+      {faux.map((q, i) => (
+        <div key={i} className={s.mt}>
+          <p style={{ fontWeight: 600 }}>{q.t}</p>
+          <p className={s.small}>Ta réponse : {q.o[q.r] === undefined ? '—' : q.o[q.r]}</p>
+          <p className={s.small}>Bonne réponse : <b>{q.o[q.a]}</b></p>
+          <p className={s.small}>À revoir dans ton livret : {q.c}</p>
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -298,7 +310,9 @@ function Carnet({ p, d, charger }) {
 
   async function supprimer(id) {
     if (!window.confirm('Supprimer cette plongée ?')) return;
-    await sb().from('plongees').delete().eq('id', id);
+    setErr('');
+    const { error } = await sb().from('plongees').delete().eq('id', id);
+    if (error) return setErr('La plongée n\'a pas pu être supprimée. Réessaie.');
     charger();
   }
 
@@ -308,7 +322,7 @@ function Carnet({ p, d, charger }) {
     <>
       <div className={s.card}>
         <div className={s.row} style={{ justifyContent: 'space-between' }}>
-          <div><p className={s.h3}>Mon carnet de plongée</p><p className={s.small}>{faites} / {need} plongées signées par Paco{p.formation === 'Niveau 1' ? ' (les plongées du PE12 comptent, 3 au plus)' : ''}</p></div>
+          <div><p className={s.h3}>Mon carnet de plongée</p><p className={s.small}>{faites} / {need} plongées{p.formation === 'Niveau 1' ? ' (les plongées du PE12 comptent, 3 au plus)' : ''}</p></div>
           {!bloque && !ouvert && <button className={s.btnPink} onClick={() => setOuvert(true)}>+ Ajouter une plongée</button>}
         </div>
         {bloque && <p className={`${s.alertRed} ${s.mt}`}>Carnet bloqué : dépose ton certificat médical pour continuer.</p>}
@@ -332,22 +346,22 @@ function Carnet({ p, d, charger }) {
               <button className={s.btnPink}>Enregistrer</button>
               <button type="button" className={s.btnGhost} onClick={() => setOuvert(false)}>Annuler</button>
             </div>
-            {err && <p className={s.err}>{err}</p>}
           </form>
         )}
+        {err && <p className={s.err} role="alert">{err}</p>}
       </div>
 
       {[...d.plongees].reverse().map((x, i) => (
         <div key={x.id} className={s.dive} style={{ background: '#fff' }}>
           <div className={s.row} style={{ justifyContent: 'space-between' }}>
             <b>Plongée {d.plongees.length - i} · {fr(x.date)}{x.formation !== p.formation ? ` · ${x.formation}` : ''}</b>
-            <span className={`${s.badge} ${x.signee ? s.bOk : s.bWait}`}>{x.signee ? 'Signée par Paco' : 'À signer par Paco'}</span>
+            <span className={`${s.badge} ${x.signee ? s.bOk : s.bWait}`}>{x.signee ? 'Validée ✓' : 'Retirée par Paco'}</span>
           </div>
           <p className={s.small}>{[x.site, x.prof && `${x.prof} m`, x.duree && `${x.duree} min`, x.temp && `${x.temp} °C`].filter(Boolean).join(' · ')}</p>
           <Profil prof={x.prof} duree={x.duree} />
           {x.exercices && x.exercices.length > 0 && <p className={s.small}>Exercices : {x.exercices.map((k) => (SAVOIR_FAIRE[x.formation] || [])[k]).filter(Boolean).join(', ')}</p>}
           {x.remarque && <p className={s.small}>« {x.remarque} »</p>}
-          {!x.signee && <button className={`${s.btnRed} ${s.mt}`} onClick={() => supprimer(x.id)}>Supprimer</button>}
+          <button className={`${s.btnRed} ${s.mt}`} onClick={() => supprimer(x.id)}>Supprimer</button>
         </div>
       ))}
     </>
@@ -370,17 +384,17 @@ function Progression({ p, d, charger }) {
   return (
     <div className={s.card}>
       <p className={s.h3}>Ma fiche de progression · {p.formation}</p>
-      <p className={s.small}>Coche ce que tu penses savoir faire : c&apos;est enregistré tout de suite. Paco valide en mer.</p>
+      <p className={s.small}>Coche ce que tu sais faire : c&apos;est validé tout de suite.</p>
       {err && <p className={s.err} role="alert">{err}</p>}
       {sf.map((n, i) => {
         const l = ligne(i);
-        const coche = i in enCours ? enCours[i] : !!l.coche_eleve;
+        const coche = i in enCours ? enCours[i] : !!l.valide;
         return (
           <div key={i} className={s.sk}>
             <label className={s.opt} style={{ padding: 0 }}>
-              <input type="checkbox" checked={coche || !!l.valide} disabled={!!l.valide || i in enCours} onChange={(e) => cocher(i, e.target.checked)} />{n}
+              <input type="checkbox" checked={coche} disabled={i in enCours} onChange={(e) => cocher(i, e.target.checked)} />{n}
             </label>
-            {l.valide ? <span className={`${s.badge} ${s.bOk}`}>Validé ✓</span> : coche ? <span className={`${s.badge} ${s.bWait}`}>À valider</span> : null}
+            {l.valide && <span className={`${s.badge} ${s.bOk}`}>Validé ✓</span>}
           </div>
         );
       })}
