@@ -2,8 +2,8 @@ import { useEffect, useState, useCallback } from 'react';
 import QRCode from 'qrcode';
 import { Cadre, PasPret, Connexion, ChoisirMdp, Injoignable, Deconnexion, Profil, useCompte, s } from '../components/espace/commun';
 import {
-  sb, espacePret, FORMATIONS, PLONGEES, PRIX, MOYENS, SAVOIR_FAIRE, QUIZ,
-  eur, fr, aujourdhui, finCaci, caciOk, age, bilanPaiement, plongeesComptees,
+  sb, espacePret, FORMATIONS, PLONGEES, PRIX, MOYENS, SAVOIR_FAIRE,
+  eur, fr, aujourdhui, finCaci, caciOk, age, bilanPaiement, plongeesComptees, erreursQuiz,
 } from '../lib/espace';
 
 export default function Pro() {
@@ -183,11 +183,9 @@ function badgeCaci(e) {
   return [s.bKo, 'Pas de certificat'];
 }
 
-function LigneEleve({ e, plongees, quiz, paiements, ouvrir }) {
+function LigneEleve({ e, plongees, paiements, ouvrir }) {
   const need = PLONGEES[e.formation] || 5;
   const faites = plongeesComptees(e, plongees);
-  const aSigner = plongees.filter((x) => !x.signee).length;
-  const aCorriger = quiz.filter((x) => !x.corrige).length;
   const b = bilanPaiement(e, paiements, faites);
   const [cc, cl] = badgeCaci(e);
   return (
@@ -195,8 +193,6 @@ function LigneEleve({ e, plongees, quiz, paiements, ouvrir }) {
       <span><b>{e.prenom} {e.nom}</b><br /><span className={s.small}>{e.formation} · {Math.min(faites, need)} / {need} plongées</span></span>
       <span className={s.badges}>
         <span className={`${s.badge} ${cc}`}>{cl}</span>
-        {aSigner > 0 && <span className={`${s.badge} ${s.bWait}`}>{aSigner} plongée{aSigner > 1 ? 's' : ''} à signer</span>}
-        {aCorriger > 0 && <span className={`${s.badge} ${s.bWait}`}>Quiz à corriger</span>}
         <span className={`${s.badge} ${b.retard ? s.bKo : s.bOk}`}>{b.retard ? `Reste ${eur(b.retard)}` : 'Paiement à jour'}</span>
       </span>
     </button>
@@ -213,7 +209,7 @@ function FicheEleve({ e, plongees, quiz, paiements, charger }) {
   return (
     <>
       <h1 className={`${s.title} ${s.mt}`}>{e.prenom} {e.nom}</h1>
-      <p className={s.sub}>{e.formation} · {Math.min(faites, need)} / {need} plongées signées</p>
+      <p className={s.sub}>{e.formation} · {Math.min(faites, need)} / {need} plongées validées</p>
 
       <div className={s.quick}>
         <button className={s.btnPink} onClick={() => saut('paiements')}>+ Paiement</button>
@@ -237,7 +233,7 @@ function FicheEleve({ e, plongees, quiz, paiements, charger }) {
       <div id="certificat"><CertificatPro e={e} maj={maj} charger={charger} /></div>
       <div id="carnet"><CarnetPro e={e} plongees={plongees} charger={charger} /></div>
       <ProgressionPro e={e} />
-      <QuizPro e={e} quiz={quiz} charger={charger} />
+      <QuizPro quiz={quiz} />
       <div id="paiements"><PaiementsPro e={e} paiements={paiements} faites={faites} maj={maj} charger={charger} /></div>
       <div id="photos"><PhotosPro e={e} maj={maj} /></div>
 
@@ -353,15 +349,15 @@ function CarnetPro({ e, plongees, charger }) {
           <div className={s.row} style={{ justifyContent: 'space-between' }}>
             <b>Plongée {plongees.length - i} · {fr(x.date)} · {x.formation}</b>
             {x.signee
-              ? <span className={`${s.badge} ${s.bOk}`}>Signée ✓</span>
-              : <button className={s.btn} onClick={() => signer(x.id, true)}>Signer</button>}
+              ? <span className={`${s.badge} ${s.bOk}`}>Validée ✓</span>
+              : <button className={s.btn} onClick={() => signer(x.id, true)}>Valider</button>}
           </div>
           <p className={s.small}>{[x.site, x.prof && `${x.prof} m`, x.duree && `${x.duree} min`, x.temp && `${x.temp} °C`].filter(Boolean).join(' · ')}</p>
           <Profil prof={x.prof} duree={x.duree} />
           {x.exercices && x.exercices.length > 0 && <p className={s.small}>Exercices : {x.exercices.map((k) => (SAVOIR_FAIRE[x.formation] || [])[k]).filter(Boolean).join(', ')}</p>}
           {x.remarque && <p className={s.small}>« {x.remarque} »</p>}
           <div className={`${s.row} ${s.mt}`}>
-            {x.signee && <button className={s.btnGhost} onClick={() => signer(x.id, false)}>Retirer ma signature</button>}
+            {x.signee && <button className={s.btnGhost} onClick={() => signer(x.id, false)}>Retirer la validation</button>}
             <button className={s.btnRed} onClick={() => supprimer(x.id)}>Supprimer</button>
           </div>
         </div>
@@ -399,39 +395,23 @@ function ProgressionPro({ e }) {
   );
 }
 
-function QuizPro({ e, quiz, charger }) {
-  const [com, setCom] = useState({});
-  async function corriger(q) {
-    await sb().from('quiz').update({ corrige: true, commentaire: (com[q.id] || '').trim() || null }).eq('id', q.id);
-    charger();
-  }
+function QuizPro({ quiz }) {
   return (
     <div className={s.card}>
       <p className={s.h3}>Quiz</p>
       {quiz.length === 0 && <p className={s.mut}>Aucun quiz envoyé.</p>}
       {quiz.map((q) => {
-        const qs = QUIZ[q.formation] || [];
-        const faux = qs.map((x, i) => ({ ...x, r: q.reponses[i] })).filter((x) => x.r !== x.a);
-        const revoir = [...new Set(faux.map((x) => x.c))].join(', ');
+        const faux = erreursQuiz(q);
         return (
           <div key={q.id} className={s.dive}>
             <div className={s.row} style={{ justifyContent: 'space-between' }}>
               <b>{fr(q.cree_le)} · {q.formation} · {q.score} / {q.total}</b>
-              <span className={`${s.badge} ${q.corrige ? s.bOk : s.bWait}`}>{q.corrige ? 'Corrigé' : 'À corriger'}</span>
+              <span className={`${s.badge} ${s.bOk}`}>Corrigé ✓</span>
             </div>
             {faux.map((x, i) => (
               <p key={i} className={s.small}>✗ {x.t} · a répondu « {x.r === null || x.r === undefined ? '—' : x.o[x.r]} » au lieu de « {x.o[x.a]} »</p>
             ))}
-            {q.corrige
-              ? q.commentaire && <p className={`${s.note} ${s.mt}`}>Ta correction : {q.commentaire}</p>
-              : (
-                <div className={`${s.row} ${s.mt}`}>
-                  <input className={s.input} style={{ flex: 1, minWidth: 200 }} placeholder={revoir ? `À revoir : ${revoir}` : 'Bravo, rien à revoir !'}
-                    value={com[q.id] === undefined ? (revoir ? `Revois : ${revoir}.` : 'Bravo, tout est bon !') : com[q.id]}
-                    onChange={(x) => setCom({ ...com, [q.id]: x.target.value })} />
-                  <button className={s.btn} onClick={() => corriger(q)}>Envoyer la correction</button>
-                </div>
-              )}
+            {q.commentaire && <p className={`${s.note} ${s.mt}`}>Ton mot : {q.commentaire}</p>}
           </div>
         );
       })}
